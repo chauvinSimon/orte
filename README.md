@@ -103,6 +103,38 @@ Save this as a script and start it with `uv run my_script.py`.
 - City and Landkreis can share a name (e.g. München). Use `ags.str[:5]` to tell them apart.
 - A plate code is not a unique Landkreis ID.
 
+## Interesting queries
+
+```
+# South and south-west
+uv run placemap.py 'ingen$'          # Baden-Württemberg, Bavarian Swabia
+uv run placemap.py 'ing$'            # Upper and Lower Bavaria
+uv run placemap.py 'weiler$'         # south-west
+uv run placemap.py 'heim$'           # Rhine, Main and Franconia
+
+# East
+uv run placemap.py 'ow$'             # Mecklenburg-Vorpommern, Brandenburg
+uv run placemap.py 'itz$'            # Slavic origin, mostly east
+uv run placemap.py 'leben$'          # Saxony-Anhalt, Thuringia
+
+# North and coast
+uv run placemap.py 'büll$'           # North Frisia
+uv run placemap.py 'büttel$'         # around Braunschweig, western Holstein
+uv run placemap.py 'koog$'           # reclaimed land on the North Sea
+uv run placemap.py '(fehn|vehn)$'    # moor settlements in the north-west
+
+# Forests and clearings
+uv run placemap.py 'reuth$'          # north-eastern Bavaria
+uv run placemap.py 'grün$'           # Vogtland, Upper Franconia
+uv run placemap.py 'scheid$'         # western uplands
+uv run placemap.py 'rod[ea]$'        # around the Harz, Thuringia
+
+# Prefixes
+uv run placemap.py '^Bad '           # spa towns (the space excludes "Baden")
+uv run placemap.py '^Unter'          # compare with the next one
+uv run placemap.py '^Nieder'
+```
+
 ## Data licence
 
 Place data and background map: © Bundesamt für Kartographie und Geodäsie, [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0). The plate code data also comes from the Kraftfahrt-Bundesamt. The build script converts the coordinates and joins the two datasets.
