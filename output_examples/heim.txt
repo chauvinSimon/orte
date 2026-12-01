@@ -1,0 +1,42 @@
+
+1323 of 45858 places match 'heim$' (2.9 %)
+
+Per Bundesland
+                 state  matches  places  share_%
+                Bayern      360   10189      3.5
+       Rheinland-Pfalz      298    3145      9.5
+     Baden-Württemberg      284    4605      6.2
+                Hessen      143    2776      5.2
+   Nordrhein-Westfalen      125    4830      2.6
+         Niedersachsen       42    5562      0.8
+             Thüringen       25    2340      1.1
+              Saarland       20     394      5.1
+               Sachsen        9    2543      0.4
+        Sachsen-Anhalt        8    2227      0.4
+           Brandenburg        8    2572      0.3
+Mecklenburg-Vorpommern        1    2349      0.0
+
+Per Landkreis (20 of 229 with matches)
+                        district kfz               state  matches  places  share_%
+                     Alzey-Worms  AZ     Rheinland-Pfalz       60      79     75.9
+                    Mainz-Bingen  MZ     Rheinland-Pfalz       49      84     58.3
+Neustadt a.d.Aisch-Bad Windsheim NEA              Bayern       47     225     20.9
+                      Donau-Ries DON              Bayern       43     169     25.4
+                   Bad Kreuznach  KH     Rheinland-Pfalz       32     134     23.9
+                       Kitzingen  KT              Bayern       26     106     24.5
+         Weißenburg-Gunzenhausen WUG              Bayern       26     151     17.2
+                      Euskirchen  EU Nordrhein-Westfalen       26     208     12.5
+                   Wetteraukreis  FB              Hessen       24     148     16.2
+                    Bad Dürkheim DÜW     Rheinland-Pfalz       23      67     34.3
+                        Würzburg  WÜ              Bayern       22     115     19.1
+               Main-Tauber-Kreis TBB   Baden-Württemberg       22     175     12.6
+             Dillingen a.d.Donau DLG              Bayern       20     103     19.4
+                           Düren  DN Nordrhein-Westfalen       19     157     12.1
+                    Ortenaukreis  OG   Baden-Württemberg       19     202      9.4
+                     Ludwigsburg  LB   Baden-Württemberg       18      92     19.6
+              Rhein-Neckar-Kreis  HD   Baden-Württemberg       18     129     14.0
+   Frankfurt am Main (kreisfrei)   F              Hessen       17      40     42.5
+                     Schweinfurt  SW              Bayern       17     118     14.4
+                 Saarpfalz-Kreis HOM            Saarland       16      68     23.5
+
+Map saved to output/maps/heim.html

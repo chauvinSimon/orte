@@ -1,0 +1,32 @@
+
+72 of 45858 places match 'büttel$' (0.2 %)
+
+Per Bundesland
+             state  matches  places  share_%
+     Niedersachsen       40    5562      0.7
+Schleswig-Holstein       27    2168      1.2
+           Hamburg        5     115      4.3
+
+Per Landkreis (19 of 19 with matches)
+                district kfz              state  matches  places  share_%
+                 Gifhorn  GF      Niedersachsen       20     148     13.5
+            Dithmarschen HEI Schleswig-Holstein       12     178      6.7
+     Hamburg (kreisfrei)  HH            Hamburg        5     115      4.3
+               Steinburg  IZ Schleswig-Holstein        5     148      3.4
+                Cuxhaven CUX      Niedersachsen        4     234      1.7
+   Rendsburg-Eckernförde  RD Schleswig-Holstein        4     269      1.5
+               Osterholz OHZ      Niedersachsen        3      95      3.2
+                Stormarn  OD Schleswig-Holstein        3     109      2.8
+                 Harburg  WL      Niedersachsen        3     169      1.8
+Braunschweig (kreisfrei)  BS      Niedersachsen        2      37      5.4
+             Wesermarsch BRA      Niedersachsen        2     100      2.0
+                Lüneburg  LG      Niedersachsen        2     166      1.2
+               Pinneberg  PI Schleswig-Holstein        1      82      1.2
+            Wolfenbüttel  WF      Niedersachsen        1     106      0.9
+                  Verden VER      Niedersachsen        1     109      0.9
+                   Stade STD      Niedersachsen        1     153      0.7
+                    Plön PLÖ Schleswig-Holstein        1     173      0.6
+                  Uelzen  UE      Niedersachsen        1     216      0.5
+           Nordfriesland  NF Schleswig-Holstein        1     247      0.4
+
+Map saved to output/maps/buettel.html

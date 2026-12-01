@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_a12598882503d9f4e9aeb70e576c4693 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumpopup {
+                            margin: auto;
+                        }
+                       .foliumpopup table{
+                            margin: auto;
+                        }
+                        .foliumpopup tr{
+                            text-align: left;
+                        }
+                        .foliumpopup th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_a12598882503d9f4e9aeb70e576c4693" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_a12598882503d9f4e9aeb70e576c4693 = L.map(
+                "map_a12598882503d9f4e9aeb70e576c4693",
+                {
+                    center: [51.2, 10.4],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_b7b1a1512cd0b6d2da2c6e49bed55f5f = L.tileLayer(
+                "https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web_grau/default/WEBMERCATOR/{z}/{y}/{x}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; BKG (dl-de/by-2-0), \u003ca href=\u0027https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/Datenquellen_TopPlusOpen.html\u0027\u003edata sources\u003c/a\u003e",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_b7b1a1512cd0b6d2da2c6e49bed55f5f.addTo(map_a12598882503d9f4e9aeb70e576c4693);
+        
+    
+            var feature_group_b666a0c92a596cb03fd41bc82222a504 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_1b55c85f3761467a06d39490ee38951e_styler(feature) {
+            switch(feature.properties.label) {
+                case "1 of 35 places (2.9 %)": 
+                    return {"color": "#666", "fillColor": "#ffd367ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "1 of 22 places (4.5 %)": 
+                    return {"color": "#666", "fillColor": "#feb44fff", "fillOpacity": 0.75, "weight": 0.3};
+                case "4 of 62 places (6.5 %)": 
+                    return {"color": "#666", "fillColor": "#fe8f3dff", "fillOpacity": 0.75, "weight": 0.3};
+                case "1 of 80 places (1.2 %)": 
+                    return {"color": "#666", "fillColor": "#ffec91ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "2 of 88 places (2.3 %)": 
+                    return {"color": "#666", "fillColor": "#ffdc76ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "1 of 89 places (1.1 %)": 
+                    return {"color": "#666", "fillColor": "#ffee95ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "1 of 85 places (1.2 %)": 
+                    return {"color": "#666", "fillColor": "#ffed93ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "1 of 82 places (1.2 %)": 
+                    return {"color": "#666", "fillColor": "#ffec92ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "13 of 88 places (14.8 %)": case "11 of 64 places (17.2 %)": 
+                    return {"color": "#666", "fillColor": "#800026ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "3 of 91 places (3.3 %)": 
+                    return {"color": "#666", "fillColor": "#fecc5cff", "fillOpacity": 0.75, "weight": 0.3};
+                case "1 of 95 places (1.1 %)": 
+                    return {"color": "#666", "fillColor": "#ffef96ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "2 of 112 places (1.8 %)": 
+                    return {"color": "#666", "fillColor": "#ffe483ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "2 of 91 places (2.2 %)": 
+                    return {"color": "#666", "fillColor": "#ffdd78ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "1 of 105 places (1.0 %)": 
+                    return {"color": "#666", "fillColor": "#fff199ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "2 of 107 places (1.9 %)": 
+                    return {"color": "#666", "fillColor": "#ffe281ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "3 of 97 places (3.1 %)": 
+                    return {"color": "#666", "fillColor": "#ffcf61ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "1 of 71 places (1.4 %)": 
+                    return {"color": "#666", "fillColor": "#ffe98dff", "fillOpacity": 0.75, "weight": 0.3};
+                case "2 of 133 places (1.5 %)": 
+                    return {"color": "#666", "fillColor": "#ffe88bff", "fillOpacity": 0.75, "weight": 0.3};
+                case "4 of 104 places (3.8 %)": 
+                    return {"color": "#666", "fillColor": "#fec156ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "3 of 87 places (3.4 %)": 
+                    return {"color": "#666", "fillColor": "#fec95aff", "fillOpacity": 0.75, "weight": 0.3};
+                case "2 of 123 places (1.6 %)": 
+                    return {"color": "#666", "fillColor": "#ffe687ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "2 of 97 places (2.1 %)": 
+                    return {"color": "#666", "fillColor": "#ffdf7cff", "fillOpacity": 0.75, "weight": 0.3};
+                case "1 of 109 places (0.9 %)": 
+                    return {"color": "#666", "fillColor": "#fff19aff", "fillOpacity": 0.75, "weight": 0.3};
+                default:
+                    return {"color": "#666", "fillColor": "#fe9942ff", "fillOpacity": 0.75, "weight": 0.3};
+            }
+        }
+
+        function geo_json_1b55c85f3761467a06d39490ee38951e_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_1b55c85f3761467a06d39490ee38951e = L.geoJson(null, {
+                onEachFeature: geo_json_1b55c85f3761467a06d39490ee38951e_onEachFeature,
+            
+                style: geo_json_1b55c85f3761467a06d39490ee38951e_styler,
+            ...{
+}
+        });
+
+        function geo_json_1b55c85f3761467a06d39490ee38951e_add (data) {
+            geo_json_1b55c85f3761467a06d39490ee38951e
+                .addData(data);
+        }
+            geo_json_1b55c85f3761467a06d39490ee38951e_add({"features": [{"geometry": {"coordinates": [[[8.69654, 53.77251], [8.46797, 53.84956], [8.24138, 53.7705], [8.24417, 53.61483], [8.47188, 53.53821], [8.69766, 53.61683], [8.69654, 53.77251]]], "type": "Polygon"}, "properties": {"colour": "#ffd367ff", "label": "1 of 35 places (2.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.92371, 54.00639], [8.69427, 54.08386], [8.46598, 54.00523], [8.46797, 53.84956], [8.69654, 53.77251], [8.92399, 53.85072], [8.92371, 54.00639]]], "type": "Polygon"}, "properties": {"colour": "#feb44fff", "label": "1 of 22 places (4.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.15344, 54.23983], [8.92314, 54.31773], [8.69312, 54.23953], [8.69427, 54.08386], [8.92371, 54.00639], [9.15286, 54.08416], [9.15344, 54.23983]]], "type": "Polygon"}, "properties": {"colour": "#fe8f3dff", "label": "4 of 62 places (6.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.38578, 54.47281], [9.15461, 54.55116], [8.92284, 54.4734], [8.92314, 54.31773], [9.15344, 54.23983], [9.38432, 54.31715], [9.38578, 54.47281]]], "type": "Polygon"}, "properties": {"colour": "#ffec91ff", "label": "1 of 80 places (1.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.69986, 53.30546], [8.47381, 53.38252], [8.24968, 53.30348], [8.2524, 53.1478], [8.47761, 53.07115], [8.70095, 53.14977], [8.69986, 53.30546]]], "type": "Polygon"}, "properties": {"colour": "#ffdc76ff", "label": "2 of 88 places (2.3 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.92455, 53.53935], [8.69766, 53.61683], [8.47188, 53.53821], [8.47381, 53.38252], [8.69986, 53.30546], [8.92483, 53.38366], [8.92455, 53.53935]]], "type": "Polygon"}, "properties": {"colour": "#ffee95ff", "label": "1 of 89 places (1.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.15173, 53.7728], [8.92399, 53.85072], [8.69654, 53.77251], [8.69766, 53.61683], [8.92455, 53.53935], [9.15117, 53.61712], [9.15173, 53.7728]]], "type": "Polygon"}, "properties": {"colour": "#ffed93ff", "label": "1 of 85 places (1.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.38144, 54.00581], [9.15286, 54.08416], [8.92371, 54.00639], [8.92399, 53.85072], [9.15173, 53.7728], [9.38003, 53.85014], [9.38144, 54.00581]]], "type": "Polygon"}, "properties": {"colour": "#ffec92ff", "label": "1 of 82 places (1.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.61374, 54.23836], [9.38432, 54.31715], [9.15344, 54.23983], [9.15286, 54.08416], [9.38144, 54.00581], [9.61144, 54.0827], [9.61374, 54.23836]]], "type": "Polygon"}, "properties": {"colour": "#800026ff", "label": "13 of 88 places (14.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.15007, 53.30574], [8.92483, 53.38366], [8.69986, 53.30546], [8.70095, 53.14977], [8.92537, 53.07227], [9.14953, 53.15005], [9.15007, 53.30574]]], "type": "Polygon"}, "properties": {"colour": "#fecc5cff", "label": "3 of 91 places (3.3 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.60691, 53.77136], [9.38003, 53.85014], [9.15173, 53.7728], [9.15117, 53.61712], [9.37723, 53.53878], [9.60467, 53.61569], [9.60691, 53.77136]]], "type": "Polygon"}, "properties": {"colour": "#ffef96ff", "label": "1 of 95 places (1.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.83914, 54.00349], [9.61144, 54.0827], [9.38144, 54.00581], [9.38003, 53.85014], [9.60691, 53.77136], [9.83602, 53.84783], [9.83914, 54.00349]]], "type": "Polygon"}, "properties": {"colour": "#ffe483ff", "label": "2 of 112 places (1.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.07398, 54.23514], [9.84546, 54.3148], [9.61374, 54.23836], [9.61144, 54.0827], [9.83914, 54.00349], [10.06995, 54.0795], [10.07398, 54.23514]]], "type": "Polygon"}, "properties": {"colour": "#ffdd78ff", "label": "2 of 91 places (2.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.37314, 53.07171], [9.14953, 53.15005], [8.92537, 53.07227], [8.92564, 52.91657], [9.14846, 52.83865], [9.3718, 52.91601], [9.37314, 53.07171]]], "type": "Polygon"}, "properties": {"colour": "#fff199ff", "label": "1 of 105 places (1.0 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.82988, 53.53649], [9.60467, 53.61569], [9.37723, 53.53878], [9.37586, 53.38309], [9.60027, 53.30433], [9.82685, 53.38082], [9.82988, 53.53649]]], "type": "Polygon"}, "properties": {"colour": "#ffe281ff", "label": "2 of 107 places (1.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.06202, 53.7682], [9.83602, 53.84783], [9.60691, 53.77136], [9.60467, 53.61569], [9.82988, 53.53649], [10.05811, 53.61254], [10.06202, 53.7682]]], "type": "Polygon"}, "properties": {"colour": "#ffcf61ff", "label": "3 of 97 places (3.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.0504, 53.30121], [9.82685, 53.38082], [9.60027, 53.30433], [9.59809, 53.14864], [9.82087, 53.06946], [10.0466, 53.14554], [10.0504, 53.30121]]], "type": "Polygon"}, "properties": {"colour": "#ffe98dff", "label": "1 of 71 places (1.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.28244, 53.5325], [10.05811, 53.61254], [9.82988, 53.53649], [9.82685, 53.38082], [10.0504, 53.30121], [10.27775, 53.37685], [10.28244, 53.5325]]], "type": "Polygon"}, "properties": {"colour": "#ffe88bff", "label": "2 of 133 places (1.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.51702, 53.7633], [10.29193, 53.84378], [10.06202, 53.7682], [10.05811, 53.61254], [10.28244, 53.5325], [10.51144, 53.60767], [10.51702, 53.7633]]], "type": "Polygon"}, "properties": {"colour": "#fec156ff", "label": "4 of 104 places (3.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.50043, 53.2964], [10.27775, 53.37685], [10.0504, 53.30121], [10.0466, 53.14554], [10.26852, 53.06553], [10.495, 53.14076], [10.50043, 53.2964]]], "type": "Polygon"}, "properties": {"colour": "#fec95aff", "label": "3 of 87 places (3.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.46858, 52.36248], [10.25056, 52.44285], [10.0281, 52.36713], [10.0245, 52.21144], [10.24182, 52.13148], [10.46345, 52.20681], [10.46858, 52.36248]]], "type": "Polygon"}, "properties": {"colour": "#ffe687ff", "label": "2 of 123 places (1.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.69774, 52.59301], [10.479, 52.6738], [10.25499, 52.59853], [10.25056, 52.44285], [10.46858, 52.36248], [10.69175, 52.43736], [10.69774, 52.59301]]], "type": "Polygon"}, "properties": {"colour": "#800026ff", "label": "11 of 64 places (17.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.92933, 52.82306], [10.70989, 52.90428], [10.48429, 52.82946], [10.479, 52.6738], [10.69774, 52.59301], [10.92246, 52.66744], [10.92933, 52.82306]]], "type": "Polygon"}, "properties": {"colour": "#ffdf7cff", "label": "2 of 97 places (2.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.67993, 52.12605], [10.46345, 52.20681], [10.24182, 52.13148], [10.23751, 51.97579], [10.45331, 51.89546], [10.6741, 51.97039], [10.67993, 52.12605]]], "type": "Polygon"}, "properties": {"colour": "#fff19aff", "label": "1 of 109 places (0.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.90892, 52.35618], [10.69175, 52.43736], [10.46858, 52.36248], [10.46345, 52.20681], [10.67993, 52.12605], [10.90225, 52.20055], [10.90892, 52.35618]]], "type": "Polygon"}, "properties": {"colour": "#fe9942ff", "label": "7 of 118 places (5.9 %)"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_1b55c85f3761467a06d39490ee38951e.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["label"];
+    let aliases = [""];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_1b55c85f3761467a06d39490ee38951e.addTo(feature_group_b666a0c92a596cb03fd41bc82222a504);
+        
+    
+            feature_group_b666a0c92a596cb03fd41bc82222a504.addTo(map_a12598882503d9f4e9aeb70e576c4693);
+        
+    
+    var color_map_744f7ef0c6abc35a89d09094932af8d9 = {};
+
+    
+    color_map_744f7ef0c6abc35a89d09094932af8d9.color = d3.scale.threshold()
+              .domain([0.0, 0.02626954789344079, 0.05253909578688158, 0.07880864368032238, 0.10507819157376316, 0.13134773946720396, 0.15761728736064476, 0.18388683525408556, 0.21015638314752633, 0.23642593104096712, 0.2626954789344079, 0.28896502682784875, 0.3152345747212895, 0.3415041226147303, 0.3677736705081711, 0.3940432184016119, 0.42031276629505265, 0.4465823141884935, 0.47285186208193425, 0.4991214099753751, 0.5253909578688158, 0.5516605057622567, 0.5779300536556975, 0.6041996015491382, 0.630469149442579, 0.6567386973360199, 0.6830082452294606, 0.7092777931229013, 0.7355473410163422, 0.7618168889097829, 0.7880864368032238, 0.8143559846966646, 0.8406255325901053, 0.8668950804835461, 0.893164628376987, 0.9194341762704278, 0.9457037241638685, 0.9719732720573093, 0.9982428199507501, 1.024512367844191, 1.0507819157376317, 1.0770514636310724, 1.1033210115245133, 1.129590559417954, 1.155860107311395, 1.1821296552048357, 1.2083992030982764, 1.2346687509917174, 1.260938298885158, 1.2872078467785988, 1.3134773946720397, 1.3397469425654802, 1.3660164904589212, 1.392286038352362, 1.4185555862458026, 1.4448251341392435, 1.4710946820326845, 1.4973642299261252, 1.5236337778195659, 1.5499033257130068, 1.5761728736064475, 1.6024424214998882, 1.6287119693933292, 1.65498151728677, 1.6812510651802106, 1.7075206130736515, 1.7337901609670923, 1.7600597088605332, 1.786329256753974, 1.8125988046474146, 1.8388683525408556, 1.8651379004342963, 1.891407448327737, 1.917676996221178, 1.9439465441146186, 1.9702160920080594, 1.9964856399015003, 2.022755187794941, 2.049024735688382, 2.0752942835818224, 2.1015638314752634, 2.1278333793687043, 2.154102927262145, 2.1803724751555857, 2.2066420230490267, 2.2329115709424676, 2.259181118835908, 2.285450666729349, 2.31172021462279, 2.3379897625162305, 2.3642593104096714, 2.3905288583031123, 2.416798406196553, 2.4430679540899938, 2.4693375019834347, 2.495607049876875, 2.521876597770316, 2.548146145663757, 2.5744156935571976, 2.600685241450638, 2.6269547893440794, 2.65322433723752, 2.6794938851309604, 2.705763433024402, 2.7320329809178423, 2.758302528811283, 2.784572076704724, 2.8108416245981647, 2.837111172491605, 2.8633807203850465, 2.889650268278487, 2.915919816171928, 2.942189364065369, 2.9684589119588094, 2.9947284598522503, 3.0209980077456913, 3.0472675556391318, 3.0735371035325727, 3.0998066514260136, 3.126076199319454, 3.152345747212895, 3.178615295106336, 3.2048848429997765, 3.2311543908932174, 3.2574239387866584, 3.283693486680099, 3.30996303457354, 3.3362325824669807, 3.3625021303604212, 3.388771678253862, 3.415041226147303, 3.4413107740407436, 3.4675803219341845, 3.4938498698276255, 3.5201194177210664, 3.546388965614507, 3.572658513507948, 3.5989280614013888, 3.6251976092948293, 3.65146715718827, 3.677736705081711, 3.7040062529751516, 3.7302758008685926, 3.7565453487620335, 3.782814896655474, 3.809084444548915, 3.835353992442356, 3.8616235403357964, 3.8878930882292373, 3.9141626361226782, 3.9404321840161187, 3.9667017319095597, 3.9929712798030006, 4.019240827696441, 4.045510375589882, 4.071779923483323, 4.098049471376764, 4.124319019270205, 4.150588567163645, 4.176858115057086, 4.203127662950527, 4.229397210843967, 4.255666758737409, 4.28193630663085, 4.30820585452429, 4.3344754024177305, 4.3607449503111715, 4.3870144982046115, 4.413284046098053, 4.439553593991494, 4.465823141884935, 4.492092689778375, 4.518362237671816, 4.544631785565257, 4.570901333458698, 4.597170881352139, 4.62344042924558, 4.64970997713902, 4.675979525032461, 4.702249072925902, 4.728518620819343, 4.754788168712784, 4.781057716606225, 4.807327264499665, 4.833596812393106, 4.859866360286547, 4.8861359081799876, 4.9124054560734285, 4.938675003966869, 4.9649445518603095, 4.99121409975375, 5.017483647647191, 5.043753195540632, 5.070022743434073, 5.096292291327514, 5.122561839220954, 5.148831387114395, 5.175100935007836, 5.201370482901276, 5.227640030794718, 5.253909578688159, 5.280179126581599, 5.30644867447504, 5.332718222368481, 5.358987770261921, 5.385257318155363, 5.411526866048804, 5.437796413942244, 5.464065961835685, 5.4903355097291255, 5.516605057622566, 5.542874605516007, 5.569144153409448, 5.595413701302888, 5.621683249196329, 5.64795279708977, 5.67422234498321, 5.700491892876652, 5.726761440770093, 5.753030988663534, 5.779300536556974, 5.805570084450415, 5.831839632343856, 5.858109180237297, 5.884378728130738, 5.910648276024179, 5.936917823917619, 5.96318737181106, 5.989456919704501, 6.015726467597942, 6.0419960154913825, 6.0682655633848235, 6.0945351112782635, 6.1208046591717045, 6.147074207065145, 6.173343754958586, 6.199613302852027, 6.225882850745468, 6.252152398638908, 6.278421946532349, 6.30469149442579, 6.330961042319231, 6.357230590212672, 6.383500138106113, 6.409769685999553, 6.436039233892994, 6.462308781786435, 6.488578329679876, 6.514847877573317, 6.541117425466758, 6.567386973360198, 6.593656521253639, 6.61992606914708, 6.6461956170405205, 6.6724651649339615, 6.698734712827402, 6.7250042607208425, 6.751273808614283, 6.777543356507724, 6.803812904401164, 6.830082452294606, 6.856352000188047, 6.882621548081487, 6.908891095974928, 6.935160643868369, 6.961430191761809, 6.987699739655251, 7.013969287548692, 7.040238835442133, 7.066508383335573, 7.092777931229014, 7.119047479122455, 7.145317027015896, 7.171586574909337, 7.1978561228027775, 7.224125670696218, 7.2503952185896585, 7.2766647664830995, 7.30293431437654, 7.329203862269981, 7.355473410163422, 7.381742958056862, 7.408012505950303, 7.434282053843744, 7.460551601737185, 7.486821149630626, 7.513090697524067, 7.539360245417507, 7.565629793310948, 7.591899341204389, 7.61816888909783, 7.644438436991271, 7.670707984884712, 7.696977532778152, 7.723247080671593, 7.749516628565034, 7.775786176458475, 7.8020557243519155, 7.8283252722453565, 7.8545948201387965, 7.880864368032237, 7.907133915925678, 7.933403463819119, 7.95967301171256, 7.985942559606001, 8.012212107499442, 8.038481655392882, 8.064751203286322, 8.091020751179764, 8.117290299073206, 8.143559846966646, 8.169829394860086, 8.196098942753528, 8.222368490646968, 8.24863803854041, 8.27490758643385, 8.30117713432729, 8.327446682220732, 8.353716230114172, 8.379985778007612, 8.406255325901054, 8.432524873794494, 8.458794421687934, 8.485063969581375, 8.511333517474817, 8.537603065368257, 8.5638726132617, 8.59014216115514, 8.61641170904858, 8.642681256942021, 8.668950804835461, 8.695220352728901, 8.721489900622343, 8.747759448515783, 8.774028996409223, 8.800298544302665, 8.826568092196107, 8.852837640089549, 8.879107187982989, 8.905376735876429, 8.93164628376987, 8.95791583166331, 8.98418537955675, 9.010454927450192, 9.036724475343632, 9.062994023237072, 9.089263571130514, 9.115533119023954, 9.141802666917396, 9.168072214810838, 9.194341762704278, 9.220611310597718, 9.24688085849116, 9.2731504063846, 9.29941995427804, 9.325689502171482, 9.351959050064922, 9.378228597958362, 9.404498145851804, 9.430767693745244, 9.457037241638686, 9.483306789532127, 9.509576337425568, 9.535845885319008, 9.56211543321245, 9.58838498110589, 9.61465452899933, 9.640924076892771, 9.667193624786211, 9.693463172679651, 9.719732720573093, 9.746002268466533, 9.772271816359975, 9.798541364253417, 9.824810912146857, 9.851080460040297, 9.877350007933739, 9.903619555827179, 9.929889103720619, 9.95615865161406, 9.9824281995075, 10.00869774740094, 10.034967295294383, 10.061236843187823, 10.087506391081265, 10.113775938974706, 10.140045486868146, 10.166315034761586, 10.192584582655028, 10.218854130548468, 10.245123678441908, 10.27139322633535, 10.29766277422879, 10.32393232212223, 10.350201870015672, 10.376471417909112, 10.402740965802552, 10.429010513695996, 10.455280061589436, 10.481549609482876, 10.507819157376318, 10.534088705269758, 10.560358253163198, 10.58662780105664, 10.61289734895008, 10.63916689684352, 10.665436444736962, 10.691705992630402, 10.717975540523842, 10.744245088417285, 10.770514636310725, 10.796784184204165, 10.823053732097607, 10.849323279991047, 10.875592827884487, 10.90186237577793, 10.92813192367137, 10.95440147156481, 10.980671019458251, 11.006940567351691, 11.033210115245131, 11.059479663138575, 11.085749211032015, 11.112018758925455, 11.138288306818897, 11.164557854712337, 11.190827402605777, 11.217096950499219, 11.243366498392659, 11.269636046286099, 11.29590559417954, 11.32217514207298, 11.34844468996642, 11.374714237859864, 11.400983785753304, 11.427253333646746, 11.453522881540186, 11.479792429433626, 11.506061977327068, 11.532331525220508, 11.558601073113948, 11.58487062100739, 11.61114016890083, 11.63740971679427, 11.663679264687712, 11.689948812581154, 11.716218360474594, 11.742487908368036, 11.768757456261476, 11.795027004154916, 11.821296552048357, 11.847566099941798, 11.873835647835238, 11.90010519572868, 11.92637474362212, 11.95264429151556, 11.978913839409001, 12.005183387302441, 12.031452935195883, 12.057722483089325, 12.083992030982765, 12.110261578876205, 12.136531126769647, 12.162800674663087, 12.189070222556527, 12.215339770449969, 12.241609318343409, 12.267878866236849, 12.29414841413029, 12.32041796202373, 12.346687509917173, 12.372957057810615, 12.399226605704055, 12.425496153597495, 12.451765701490936, 12.478035249384376, 12.504304797277817, 12.530574345171258, 12.556843893064698, 12.583113440958138, 12.60938298885158, 12.63565253674502, 12.661922084638462, 12.688191632531904, 12.714461180425344, 12.740730728318784, 12.767000276212226, 12.793269824105666, 12.819539371999106, 12.845808919892548, 12.872078467785988, 12.898348015679428, 12.92461756357287, 12.95088711146631, 12.977156659359752, 13.003426207253193, 13.029695755146633, 13.055965303040074, 13.082234850933515, 13.108504398826955])
+              .range(['#ffffb2ff', '#ffffb2ff', '#ffffb1ff', '#fffeb0ff', '#fffeafff', '#fffdafff', '#fffdaeff', '#fffdadff', '#fffcadff', '#fffcacff', '#fffbabff', '#fffbabff', '#fffbaaff', '#fffaa9ff', '#fffaa9ff', '#fff9a8ff', '#fff9a7ff', '#fff9a6ff', '#fff8a6ff', '#fff8a5ff', '#fff7a4ff', '#fff7a4ff', '#fff6a3ff', '#fff6a2ff', '#fff6a2ff', '#fff5a1ff', '#fff5a0ff', '#fff4a0ff', '#fff49fff', '#fff49eff', '#fff39dff', '#fff39dff', '#fff29cff', '#fff29bff', '#fff29bff', '#fff19aff', '#fff199ff', '#fff099ff', '#fff098ff', '#ffef97ff', '#ffef97ff', '#ffef96ff', '#ffee95ff', '#ffee94ff', '#ffed94ff', '#ffed93ff', '#ffed92ff', '#ffec92ff', '#ffec91ff', '#ffeb90ff', '#ffeb90ff', '#ffeb8fff', '#ffea8eff', '#ffea8eff', '#ffe98dff', '#ffe98cff', '#ffe98bff', '#ffe88bff', '#ffe88aff', '#ffe789ff', '#ffe789ff', '#ffe688ff', '#ffe687ff', '#ffe687ff', '#ffe586ff', '#ffe585ff', '#ffe485ff', '#ffe484ff', '#ffe483ff', '#ffe382ff', '#ffe382ff', '#ffe281ff', '#ffe280ff', '#ffe280ff', '#ffe17fff', '#ffe17eff', '#ffe07eff', '#ffe07dff', '#ffdf7cff', '#ffdf7cff', '#ffdf7bff', '#ffde7aff', '#ffde79ff', '#ffdd79ff', '#ffdd78ff', '#ffdd77ff', '#ffdc77ff', '#ffdc76ff', '#ffdb75ff', '#ffdb75ff', '#ffdb74ff', '#ffda73ff', '#ffda73ff', '#ffd972ff', '#ffd971ff', '#ffd970ff', '#ffd870ff', '#ffd86fff', '#ffd76eff', '#ffd76eff', '#ffd66dff', '#ffd66cff', '#ffd66cff', '#ffd56bff', '#ffd56aff', '#ffd46aff', '#ffd469ff', '#ffd468ff', '#ffd367ff', '#ffd367ff', '#ffd266ff', '#ffd265ff', '#ffd265ff', '#ffd164ff', '#ffd163ff', '#ffd063ff', '#ffd062ff', '#ffcf61ff', '#ffcf61ff', '#ffcf60ff', '#ffce5fff', '#ffce5eff', '#ffcd5eff', '#ffcd5dff', '#ffcd5cff', '#fecc5cff', '#fecc5cff', '#fecb5bff', '#fecb5bff', '#feca5bff', '#feca5bff', '#fec95aff', '#fec95aff', '#fec85aff', '#fec859ff', '#fec759ff', '#fec759ff', '#fec659ff', '#fec658ff', '#fec558ff', '#fec558ff', '#fec458ff', '#fec457ff', '#fec357ff', '#fec357ff', '#fec257ff', '#fec256ff', '#fec156ff', '#fec156ff', '#fec056ff', '#febf55ff', '#febf55ff', '#febe55ff', '#febe55ff', '#febd54ff', '#febd54ff', '#febc54ff', '#febc54ff', '#febb53ff', '#febb53ff', '#feba53ff', '#feba53ff', '#feb952ff', '#feb952ff', '#feb852ff', '#feb851ff', '#feb751ff', '#feb751ff', '#feb651ff', '#feb650ff', '#feb550ff', '#feb550ff', '#feb450ff', '#feb44fff', '#feb34fff', '#feb34fff', '#feb24fff', '#feb24eff', '#feb14eff', '#feb14eff', '#feb04eff', '#feb04dff', '#feaf4dff', '#feaf4dff', '#feae4dff', '#feae4cff', '#fead4cff', '#fead4cff', '#feac4cff', '#feac4bff', '#feab4bff', '#feab4bff', '#feaa4bff', '#feaa4aff', '#fea94aff', '#fea94aff', '#fea84aff', '#fea849ff', '#fea749ff', '#fea749ff', '#fea648ff', '#fea648ff', '#fea548ff', '#fea548ff', '#fea447ff', '#fea447ff', '#fea347ff', '#fea347ff', '#fea246ff', '#fea246ff', '#fea146ff', '#fea146ff', '#fea045ff', '#fea045ff', '#fe9f45ff', '#fe9f45ff', '#fe9e44ff', '#fe9e44ff', '#fe9d44ff', '#fe9d44ff', '#fe9c43ff', '#fe9c43ff', '#fe9b43ff', '#fe9a43ff', '#fe9a42ff', '#fe9942ff', '#fe9942ff', '#fe9842ff', '#fe9841ff', '#fe9741ff', '#fe9741ff', '#fe9640ff', '#fe9640ff', '#fe9540ff', '#fe9540ff', '#fe943fff', '#fe943fff', '#fe933fff', '#fe933fff', '#fe923eff', '#fe923eff', '#fe913eff', '#fe913eff', '#fe903dff', '#fe903dff', '#fe8f3dff', '#fe8f3dff', '#fe8e3cff', '#fe8e3cff', '#fd8d3cff', '#fd8d3cff', '#fd8c3bff', '#fd8b3bff', '#fd8b3bff', '#fd8a3bff', '#fd893aff', '#fd893aff', '#fd883aff', '#fd873aff', '#fc873aff', '#fc8639ff', '#fc8539ff', '#fc8539ff', '#fc8439ff', '#fc8338ff', '#fc8338ff', '#fc8238ff', '#fc8238ff', '#fc8138ff', '#fb8037ff', '#fb8037ff', '#fb7f37ff', '#fb7e37ff', '#fb7e36ff', '#fb7d36ff', '#fb7c36ff', '#fb7c36ff', '#fb7b36ff', '#fb7a35ff', '#fa7a35ff', '#fa7935ff', '#fa7835ff', '#fa7834ff', '#fa7734ff', '#fa7634ff', '#fa7634ff', '#fa7534ff', '#fa7433ff', '#f97433ff', '#f97333ff', '#f97233ff', '#f97232ff', '#f97132ff', '#f97032ff', '#f97032ff', '#f96f31ff', '#f96e31ff', '#f96e31ff', '#f86d31ff', '#f86c31ff', '#f86c30ff', '#f86b30ff', '#f86a30ff', '#f86a30ff', '#f8692fff', '#f8682fff', '#f8682fff', '#f7672fff', '#f7662fff', '#f7662eff', '#f7652eff', '#f7642eff', '#f7642eff', '#f7632dff', '#f7622dff', '#f7622dff', '#f7612dff', '#f6612dff', '#f6602cff', '#f65f2cff', '#f65f2cff', '#f65e2cff', '#f65d2bff', '#f65d2bff', '#f65c2bff', '#f65b2bff', '#f55b2aff', '#f55a2aff', '#f5592aff', '#f5592aff', '#f5582aff', '#f55729ff', '#f55729ff', '#f55629ff', '#f55529ff', '#f55528ff', '#f45428ff', '#f45328ff', '#f45328ff', '#f45228ff', '#f45127ff', '#f45127ff', '#f45027ff', '#f44f27ff', '#f44f26ff', '#f44e26ff', '#f34d26ff', '#f34d26ff', '#f34c26ff', '#f34b25ff', '#f34b25ff', '#f34a25ff', '#f34925ff', '#f34924ff', '#f34824ff', '#f24724ff', '#f24724ff', '#f24624ff', '#f24523ff', '#f24523ff', '#f24423ff', '#f24323ff', '#f24322ff', '#f24222ff', '#f24122ff', '#f14122ff', '#f14021ff', '#f14021ff', '#f13f21ff', '#f13e21ff', '#f13e21ff', '#f13d20ff', '#f13c20ff', '#f13c20ff', '#f03b20ff', '#f03a20ff', '#ef3a20ff', '#ee3920ff', '#ed3920ff', '#ec3820ff', '#eb3820ff', '#ea3820ff', '#e93720ff', '#e93720ff', '#e83620ff', '#e73620ff', '#e63520ff', '#e53520ff', '#e43420ff', '#e33420ff', '#e23320ff', '#e13320ff', '#e03220ff', '#e03221ff', '#df3121ff', '#de3121ff', '#dd3021ff', '#dc3021ff', '#db2f21ff', '#da2f21ff', '#d92f21ff', '#d82e21ff', '#d72e21ff', '#d72d21ff', '#d62d21ff', '#d52c21ff', '#d42c21ff', '#d32b21ff', '#d22b21ff', '#d12a21ff', '#d02a21ff', '#cf2921ff', '#ce2921ff', '#ce2821ff', '#cd2822ff', '#cc2722ff', '#cb2722ff', '#ca2622ff', '#c92622ff', '#c82522ff', '#c72522ff', '#c62522ff', '#c52422ff', '#c52422ff', '#c42322ff', '#c32322ff', '#c22222ff', '#c12222ff', '#c02122ff', '#bf2122ff', '#be2022ff', '#bd2022ff', '#bc1f22ff', '#bb1f22ff', '#bb1e23ff', '#ba1e23ff', '#b91d23ff', '#b81d23ff', '#b71c23ff', '#b61c23ff', '#b51c23ff', '#b41b23ff', '#b31b23ff', '#b21a23ff', '#b21a23ff', '#b11923ff', '#b01923ff', '#af1823ff', '#ae1823ff', '#ad1723ff', '#ac1723ff', '#ab1623ff', '#aa1623ff', '#a91523ff', '#a91523ff', '#a81424ff', '#a71424ff', '#a61324ff', '#a51324ff', '#a41224ff', '#a31224ff', '#a21224ff', '#a11124ff', '#a01124ff', '#a01024ff', '#9f1024ff', '#9e0f24ff', '#9d0f24ff', '#9c0e24ff', '#9b0e24ff', '#9a0d24ff', '#990d24ff', '#980c24ff', '#970c24ff', '#970b24ff', '#960b24ff', '#950a25ff', '#940a25ff', '#930925ff', '#920925ff', '#910925ff', '#900825ff', '#8f0825ff', '#8e0725ff', '#8e0725ff', '#8d0625ff', '#8c0625ff', '#8b0525ff', '#8a0525ff', '#890425ff', '#880425ff', '#870325ff', '#860325ff', '#850225ff', '#850225ff', '#840125ff', '#830126ff', '#820026ff', '#810026ff', '#800026ff']);
+    
+
+    color_map_744f7ef0c6abc35a89d09094932af8d9.x = d3.scale.linear()
+              .domain([0.0, 13.108504398826955])
+              .range([0, 450 - 50]);
+
+    color_map_744f7ef0c6abc35a89d09094932af8d9.legend = L.control({position: 'topright'});
+    color_map_744f7ef0c6abc35a89d09094932af8d9.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_744f7ef0c6abc35a89d09094932af8d9.legend.addTo(map_a12598882503d9f4e9aeb70e576c4693);
+
+    color_map_744f7ef0c6abc35a89d09094932af8d9.xAxis = d3.svg.axis()
+        .scale(color_map_744f7ef0c6abc35a89d09094932af8d9.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([0.0, 3.277126099706739, 6.554252199413478, 9.831378299120217, 13.108504398826955]);
+
+    color_map_744f7ef0c6abc35a89d09094932af8d9.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_744f7ef0c6abc35a89d09094932af8d9.g = color_map_744f7ef0c6abc35a89d09094932af8d9.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_744f7ef0c6abc35a89d09094932af8d9.g.selectAll("rect")
+        .data(color_map_744f7ef0c6abc35a89d09094932af8d9.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_744f7ef0c6abc35a89d09094932af8d9.x(color_map_744f7ef0c6abc35a89d09094932af8d9.color.domain()[i - 1]) : color_map_744f7ef0c6abc35a89d09094932af8d9.x.range()[0],
+            x1: i < color_map_744f7ef0c6abc35a89d09094932af8d9.color.domain().length ? color_map_744f7ef0c6abc35a89d09094932af8d9.x(color_map_744f7ef0c6abc35a89d09094932af8d9.color.domain()[i]) : color_map_744f7ef0c6abc35a89d09094932af8d9.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_744f7ef0c6abc35a89d09094932af8d9.g.call(color_map_744f7ef0c6abc35a89d09094932af8d9.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("Matching places (%)");
+    
+            var feature_group_b1046630e5286ab0688f07e1e0124ad8 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_e47216e7aeeae06ad3623da531047522 = L.heatLayer(
+                [[53.573421, 9.948868, 0.13698630136986306], [53.633582, 10.025901, 0.13698630136986306], [53.643973, 10.050844, 0.13698630136986306], [53.659333, 10.084854, 0.13698630136986306], [53.641518, 10.080795, 0.13698630136986306], [52.338551, 10.481001, 0.13698630136986306], [52.306404, 10.463261, 0.13698630136986306], [53.873949, 8.653192, 0.13698630136986306], [53.316529, 8.669541, 0.13698630136986306], [53.816801, 8.927738, 0.13698630136986306], [53.699202, 8.52689, 0.13698630136986306], [52.379328, 10.450974, 0.13698630136986306], [52.395664, 10.424641, 0.13698630136986306], [52.393884, 10.630213, 0.13698630136986306], [52.418865, 10.63841, 0.13698630136986306], [52.40539, 10.624326, 0.13698630136986306], [52.730863, 10.603682, 0.13698630136986306], [52.435125, 10.578471, 0.13698630136986306], [52.362504, 10.563169, 0.13698630136986306], [52.337746, 10.540391, 0.13698630136986306], [52.380781, 10.588428, 0.13698630136986306], [52.501393, 10.408726, 0.13698630136986306], [52.508831, 10.377889, 0.13698630136986306], [52.430505, 10.534192, 0.13698630136986306], [52.434224, 10.506401, 0.13698630136986306], [52.425481, 10.483994, 0.13698630136986306], [52.415253, 10.532239, 0.13698630136986306], [52.493648, 10.628909, 0.13698630136986306], [52.350579, 10.458716, 0.13698630136986306], [52.413252, 10.592713, 0.13698630136986306], [52.698036, 10.667012, 0.13698630136986306], [53.3219, 9.935572, 0.13698630136986306], [53.376381, 9.803604, 0.13698630136986306], [53.396969, 9.778287, 0.13698630136986306], [53.142262, 10.198678, 0.13698630136986306], [53.099634, 10.259754, 0.13698630136986306], [53.305338, 8.848418, 0.13698630136986306], [53.26535, 8.790026, 0.13698630136986306], [53.243188, 8.814207, 0.13698630136986306], [53.591355, 9.347573, 0.13698630136986306], [53.141716, 10.491733, 0.13698630136986306], [52.980309, 9.22836, 0.13698630136986306], [53.191507, 8.500254, 0.13698630136986306], [53.167093, 8.581139, 0.13698630136986306], [52.163491, 10.536202, 0.13698630136986306], [53.896932, 9.13735, 0.13698630136986306], [54.072963, 9.047156, 0.13698630136986306], [54.169186, 9.357994, 0.13698630136986306], [54.183043, 9.330114, 0.13698630136986306], [54.179073, 8.911057, 0.13698630136986306], [54.118971, 9.184289, 0.13698630136986306], [54.220732, 9.343678, 0.13698630136986306], [54.105741, 9.228605, 0.13698630136986306], [54.196873, 9.246826, 0.13698630136986306], [54.137969, 9.32237, 0.13698630136986306], [54.190155, 8.948142, 0.13698630136986306], [54.145851, 9.016356, 0.13698630136986306], [54.384849, 9.065906, 0.13698630136986306], [53.651143, 9.85166, 0.13698630136986306], [54.079505, 10.0593, 0.13698630136986306], [54.09566, 9.67392, 0.13698630136986306], [54.168952, 9.452474, 0.13698630136986306], [54.130426, 9.388382, 0.13698630136986306], [54.129824, 9.555715, 0.13698630136986306], [54.067271, 9.441789, 0.13698630136986306], [54.03053, 9.415315, 0.13698630136986306], [53.99272, 9.72044, 0.13698630136986306], [53.972124, 9.506342, 0.13698630136986306], [54.052489, 9.447417, 0.13698630136986306], [53.691174, 10.167763, 0.13698630136986306], [53.569015, 10.169264, 0.13698630136986306], [53.742856, 10.310209, 0.13698630136986306]],
+                {
+  "minOpacity": 0.25,
+  "maxZoom": 6,
+  "radius": 14,
+  "blur": 16,
+}
+            );
+        
+    
+            heat_map_e47216e7aeeae06ad3623da531047522.addTo(feature_group_b1046630e5286ab0688f07e1e0124ad8);
+        
+    
+            var feature_group_838afd24a00f49605a048c9273c1b82f = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_079793f4bc699199e8caa959da5879f8_pointToLayer(feature, latlng) {
+            var opts = {
+  "stroke": true,
+  "color": "#c0392b",
+  "weight": 1,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#c0392b",
+  "fillOpacity": 0.7,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 4,
+};
+            
+            return new L.CircleMarker(latlng, opts)
+        }
+
+        function geo_json_079793f4bc699199e8caa959da5879f8_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_079793f4bc699199e8caa959da5879f8 = L.geoJson(null, {
+                onEachFeature: geo_json_079793f4bc699199e8caa959da5879f8_onEachFeature,
+            
+                pointToLayer: geo_json_079793f4bc699199e8caa959da5879f8_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_079793f4bc699199e8caa959da5879f8_add (data) {
+            geo_json_079793f4bc699199e8caa959da5879f8
+                .addData(data);
+        }
+            geo_json_079793f4bc699199e8caa959da5879f8_add({"features": [{"geometry": {"coordinates": [9.948868, 53.573421], "type": "Point"}, "properties": {"district": "Hamburg", "kfz_code": "HH", "municipality": "Hamburg", "name": "Eimsb\u00fcttel", "state": "Hamburg"}, "type": "Feature"}, {"geometry": {"coordinates": [10.025901, 53.633582], "type": "Point"}, "properties": {"district": "Hamburg", "kfz_code": "HH", "municipality": "Hamburg", "name": "Fuhlsb\u00fcttel", "state": "Hamburg"}, "type": "Feature"}, {"geometry": {"coordinates": [10.050844, 53.643973], "type": "Point"}, "properties": {"district": "Hamburg", "kfz_code": "HH", "municipality": "Hamburg", "name": "Hummelsb\u00fcttel", "state": "Hamburg"}, "type": "Feature"}, {"geometry": {"coordinates": [10.084854, 53.659333], "type": "Point"}, "properties": {"district": "Hamburg", "kfz_code": "HH", "municipality": "Hamburg", "name": "Poppenb\u00fcttel", "state": "Hamburg"}, "type": "Feature"}, {"geometry": {"coordinates": [10.080795, 53.641518], "type": "Point"}, "properties": {"district": "Hamburg", "kfz_code": "HH", "municipality": "Hamburg", "name": "Wellingsb\u00fcttel", "state": "Hamburg"}, "type": "Feature"}, {"geometry": {"coordinates": [10.481001, 52.338551], "type": "Point"}, "properties": {"district": "Braunschweig", "kfz_code": "BS", "municipality": "Braunschweig", "name": "Harxb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.463261, 52.306404], "type": "Point"}, "properties": {"district": "Braunschweig", "kfz_code": "BS", "municipality": "Braunschweig", "name": "Watenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.653192, 53.873949], "type": "Point"}, "properties": {"district": "Cuxhaven", "kfz_code": "CUX", "municipality": "Cuxhaven", "name": "Stickenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.669541, 53.316529], "type": "Point"}, "properties": {"district": "Cuxhaven", "kfz_code": "CUX", "municipality": "Hagen im Bremischen", "name": "Wulsb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.927738, 53.816801], "type": "Point"}, "properties": {"district": "Cuxhaven", "kfz_code": "CUX", "municipality": "Otterndorf", "name": "Nackenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.52689, 53.699202], "type": "Point"}, "properties": {"district": "Cuxhaven", "kfz_code": "CUX", "municipality": "Wurster Nordseek\u00fcste", "name": "Padingb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.450974, 52.379328], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Adenb\u00fcttel", "name": "Adenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.424641, 52.395664], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Adenb\u00fcttel", "name": "Rolfsb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.630213, 52.393884], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Calberlah", "name": "Allenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.63841, 52.418865], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Calberlah", "name": "Allerb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.624326, 52.40539], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Calberlah", "name": "Edesb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.603682, 52.730863], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Hankensb\u00fcttel", "name": "Hankensb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.578471, 52.435125], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Isenb\u00fcttel", "name": "Isenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.563169, 52.362504], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Meine", "name": "Abbesb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.540391, 52.337746], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Meine", "name": "Bechtsb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.588428, 52.380781], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Meine", "name": "Wedesb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.408726, 52.501393], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "M\u00fcden (Aller)", "name": "Ettenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.377889, 52.508831], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "M\u00fcden (Aller)", "name": "Gerstenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.534192, 52.430505], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Ribbesb\u00fcttel", "name": "Ausb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.506401, 52.434224], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Ribbesb\u00fcttel", "name": "Ribbesb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.483994, 52.425481], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Ribbesb\u00fcttel", "name": "Vollb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.532239, 52.415253], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "R\u00f6tgesb\u00fcttel", "name": "R\u00f6tgesb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.628909, 52.493648], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Sassenburg", "name": "Dannenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.458716, 52.350579], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Schw\u00fclper", "name": "Lagesb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.592713, 52.413252], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Wasb\u00fcttel", "name": "Wasb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.667012, 52.698036], "type": "Point"}, "properties": {"district": "Gifhorn", "kfz_code": "GF", "municipality": "Wittingen", "name": "Wunderb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.935572, 53.3219], "type": "Point"}, "properties": {"district": "Harburg", "kfz_code": "WL", "municipality": "Jesteburg", "name": "Itzenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.803604, 53.376381], "type": "Point"}, "properties": {"district": "Harburg", "kfz_code": "WL", "municipality": "Neu Wulmstorf", "name": "Mienenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.778287, 53.396969], "type": "Point"}, "properties": {"district": "Harburg", "kfz_code": "WL", "municipality": "Neu Wulmstorf", "name": "Ohlenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.198678, 53.142262], "type": "Point"}, "properties": {"district": "L\u00fcneburg", "kfz_code": "LG", "municipality": "Oldendorf (Luhe)", "name": "Wohlenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.259754, 53.099634], "type": "Point"}, "properties": {"district": "L\u00fcneburg", "kfz_code": "LG", "municipality": "Rehlingen", "name": "Diersb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.848418, 53.305338], "type": "Point"}, "properties": {"district": "Osterholz", "kfz_code": "OHZ", "municipality": "Hambergen", "name": "Hei\u00dfenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.790026, 53.26535], "type": "Point"}, "properties": {"district": "Osterholz", "kfz_code": "OHZ", "municipality": "Osterholz-Scharmbeck", "name": "Frei\u00dfenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.814207, 53.243188], "type": "Point"}, "properties": {"district": "Osterholz", "kfz_code": "OHZ", "municipality": "Osterholz-Scharmbeck", "name": "Pennigb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.347573, 53.591355], "type": "Point"}, "properties": {"district": "Stade", "kfz_code": "STD", "municipality": "D\u00fcdenb\u00fcttel", "name": "D\u00fcdenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.491733, 53.141716], "type": "Point"}, "properties": {"district": "Uelzen", "kfz_code": "UE", "municipality": "Bienenb\u00fcttel", "name": "Bienenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.22836, 52.980309], "type": "Point"}, "properties": {"district": "Verden", "kfz_code": "VER", "municipality": "Langwedel", "name": "Holteb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.500254, 53.191507], "type": "Point"}, "properties": {"district": "Wesermarsch", "kfz_code": "BRA", "municipality": "Berne", "name": "Siedlung Ranzenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.581139, 53.167093], "type": "Point"}, "properties": {"district": "Wesermarsch", "kfz_code": "BRA", "municipality": "Lemwerder", "name": "Ritzenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.536202, 52.163491], "type": "Point"}, "properties": {"district": "Wolfenb\u00fcttel", "kfz_code": "WF", "municipality": "Wolfenb\u00fcttel", "name": "Wolfenb\u00fcttel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.13735, 53.896932], "type": "Point"}, "properties": {"district": "Dithmarschen", "kfz_code": "HEI", "municipality": "Brunsb\u00fcttel", "name": "Brunsb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.047156, 54.072963], "type": "Point"}, "properties": {"district": "Dithmarschen", "kfz_code": "HEI", "municipality": "Elpersb\u00fcttel", "name": "Elpersb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.357994, 54.169186], "type": "Point"}, "properties": {"district": "Dithmarschen", "kfz_code": "HEI", "municipality": "Offenb\u00fcttel", "name": "Offenb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.330114, 54.183043], "type": "Point"}, "properties": {"district": "Dithmarschen", "kfz_code": "HEI", "municipality": "Osterrade", "name": "J\u00fctzb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [8.911057, 54.179073], "type": "Point"}, "properties": {"district": "Dithmarschen", "kfz_code": "HEI", "municipality": "Reinsb\u00fcttel", "name": "Reinsb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.184289, 54.118971], "type": "Point"}, "properties": {"district": "Dithmarschen", "kfz_code": "HEI", "municipality": "Sarzb\u00fcttel", "name": "Sarzb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.343678, 54.220732], "type": "Point"}, "properties": {"district": "Dithmarschen", "kfz_code": "HEI", "municipality": "S\u00fcderdorf", "name": "L\u00fcdersb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.228605, 54.105741], "type": "Point"}, "properties": {"district": "Dithmarschen", "kfz_code": "HEI", "municipality": "Tensb\u00fcttel-R\u00f6st", "name": "Tensb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.246826, 54.196873], "type": "Point"}, "properties": {"district": "Dithmarschen", "kfz_code": "HEI", "municipality": "Welmb\u00fcttel", "name": "Welmb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.32237, 54.137969], "type": "Point"}, "properties": {"district": "Dithmarschen", "kfz_code": "HEI", "municipality": "Wennb\u00fcttel", "name": "Wennb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [8.948142, 54.190155], "type": "Point"}, "properties": {"district": "Dithmarschen", "kfz_code": "HEI", "municipality": "Wesselburener Deichhausen", "name": "Hassenb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.016356, 54.145851], "type": "Point"}, "properties": {"district": "Dithmarschen", "kfz_code": "HEI", "municipality": "W\u00f6hrden", "name": "Ketelsb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.065906, 54.384849], "type": "Point"}, "properties": {"district": "Nordfriesland", "kfz_code": "NF", "municipality": "Koldenb\u00fcttel", "name": "Koldenb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.85166, 53.651143], "type": "Point"}, "properties": {"district": "Pinneberg", "kfz_code": "PI", "municipality": "Rellingen", "name": "Egenb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [10.0593, 54.079505], "type": "Point"}, "properties": {"district": "Pl\u00f6n", "kfz_code": "PL\u00d6", "municipality": "B\u00f6neb\u00fcttel", "name": "B\u00f6neb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.67392, 54.09566], "type": "Point"}, "properties": {"district": "Rendsburg-Eckernf\u00f6rde", "kfz_code": "RD", "municipality": "Hohenwestedt", "name": "Vaasb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.452474, 54.168952], "type": "Point"}, "properties": {"district": "Rendsburg-Eckernf\u00f6rde", "kfz_code": "RD", "municipality": "Oldenb\u00fcttel", "name": "Oldenb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.388382, 54.130426], "type": "Point"}, "properties": {"district": "Rendsburg-Eckernf\u00f6rde", "kfz_code": "RD", "municipality": "Steenfeld", "name": "Liesb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.555715, 54.129824], "type": "Point"}, "properties": {"district": "Rendsburg-Eckernf\u00f6rde", "kfz_code": "RD", "municipality": "Todenb\u00fcttel", "name": "Todenb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.441789, 54.067271], "type": "Point"}, "properties": {"district": "Steinburg", "kfz_code": "IZ", "municipality": "Aasb\u00fcttel", "name": "Aasb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.415315, 54.03053], "type": "Point"}, "properties": {"district": "Steinburg", "kfz_code": "IZ", "municipality": "Nienb\u00fcttel", "name": "Nienb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.72044, 53.99272], "type": "Point"}, "properties": {"district": "Steinburg", "kfz_code": "IZ", "municipality": "Oescheb\u00fcttel", "name": "Oescheb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.506342, 53.972124], "type": "Point"}, "properties": {"district": "Steinburg", "kfz_code": "IZ", "municipality": "Ottenb\u00fcttel", "name": "Ottenb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.447417, 54.052489], "type": "Point"}, "properties": {"district": "Steinburg", "kfz_code": "IZ", "municipality": "Schenefeld", "name": "Siezb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [10.167763, 53.691174], "type": "Point"}, "properties": {"district": "Stormarn", "kfz_code": "OD", "municipality": "Ammersbek", "name": "Hoisb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [10.169264, 53.569015], "type": "Point"}, "properties": {"district": "Stormarn", "kfz_code": "OD", "municipality": "Barsb\u00fcttel", "name": "Barsb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [10.310209, 53.742856], "type": "Point"}, "properties": {"district": "Stormarn", "kfz_code": "OD", "municipality": "Tremsb\u00fcttel", "name": "Tremsb\u00fcttel", "state": "Schleswig-Holstein"}, "type": "Feature"}], "type": "FeatureCollection"});
+        geo_json_079793f4bc699199e8caa959da5879f8.setStyle(function(feature) {return feature.properties.style;});
+
+        
+    
+    geo_json_079793f4bc699199e8caa959da5879f8.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["name", "kfz_code"];
+    let aliases = ["Name", "Plate"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+    geo_json_079793f4bc699199e8caa959da5879f8.bindPopup(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["name", "municipality", "district", "state", "kfz_code"];
+    let aliases = ["Name", "Municipality", "Landkreis", "Bundesland", "Plate"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+            
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "className": "foliumpopup",
+});
+                     
+    
+            geo_json_079793f4bc699199e8caa959da5879f8.addTo(feature_group_838afd24a00f49605a048c9273c1b82f);
+        
+    
+            var layer_control_712478c4c028a93faaad2b3b3dbdd31a_layers = {
+                base_layers : {
+                },
+                overlays :  {
+                    "Share per hexagon" : feature_group_b666a0c92a596cb03fd41bc82222a504,
+                    "Heatmap of matches" : feature_group_b1046630e5286ab0688f07e1e0124ad8,
+                    "Points" : feature_group_838afd24a00f49605a048c9273c1b82f,
+                },
+            };
+            let layer_control_712478c4c028a93faaad2b3b3dbdd31a = L.control.layers(
+                layer_control_712478c4c028a93faaad2b3b3dbdd31a_layers.base_layers,
+                layer_control_712478c4c028a93faaad2b3b3dbdd31a_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_a12598882503d9f4e9aeb70e576c4693);
+
+        
+    
+            map_a12598882503d9f4e9aeb70e576c4693.fitBounds(
+                [[52.163491, 8.500254], [54.384849, 10.667012]],
+                {}
+            );
+        
+</script>
+</html>

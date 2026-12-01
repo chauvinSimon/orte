@@ -1,0 +1,13 @@
+
+42 of 45858 places match 'büll$' (0.1 %)
+
+Per Bundesland
+             state  matches  places  share_%
+Schleswig-Holstein       42    2168      1.9
+
+Per Landkreis (2 of 2 with matches)
+           district kfz              state  matches  places  share_%
+      Nordfriesland  NF Schleswig-Holstein       37     247     15.0
+Schleswig-Flensburg  SL Schleswig-Holstein        5     305      1.6
+
+Map saved to output/maps/buell.html

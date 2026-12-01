@@ -1,0 +1,18 @@
+
+35 of 45858 places match '(fehn|vehn)$' (0.1 %)
+
+Per Bundesland
+        state  matches  places  share_%
+Niedersachsen       35    5562      0.6
+
+Per Landkreis (7 of 7 with matches)
+                    district kfz         state  matches  places  share_%
+                        Leer LER Niedersachsen       17     138     12.3
+                      Aurich AUR Niedersachsen       10     161      6.2
+                 Cloppenburg CLP Niedersachsen        3     134      2.2
+                   Ammerland WST Niedersachsen        2     106      1.9
+Oldenburg (Oldb) (kreisfrei)  OL Niedersachsen        1      26      3.8
+                    Wittmund WTM Niedersachsen        1      87      1.1
+                   Oldenburg  OL Niedersachsen        1     105      1.0
+
+Map saved to output/maps/fehn.html

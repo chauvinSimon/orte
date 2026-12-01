@@ -1,0 +1,13 @@
+
+16 of 45858 places match 'koog$' (0.0 %)
+
+Per Bundesland
+             state  matches  places  share_%
+Schleswig-Holstein       16    2168      0.7
+
+Per Landkreis (2 of 2 with matches)
+     district kfz              state  matches  places  share_%
+ Dithmarschen HEI Schleswig-Holstein       10     178      5.6
+Nordfriesland  NF Schleswig-Holstein        6     247      2.4
+
+Map saved to output/maps/koog.html

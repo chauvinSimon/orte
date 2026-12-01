@@ -1,0 +1,44 @@
+
+470 of 45858 places match 'burg$' (1.0 %)
+
+Per Bundesland
+                 state  matches  places  share_%
+         Niedersachsen       94    5562      1.7
+                Bayern       77   10189      0.8
+       Rheinland-Pfalz       49    3145      1.6
+        Sachsen-Anhalt       42    2227      1.9
+     Baden-Württemberg       39    4605      0.8
+   Nordrhein-Westfalen       35    4830      0.7
+    Schleswig-Holstein       24    2168      1.1
+Mecklenburg-Vorpommern       23    2349      1.0
+             Thüringen       22    2340      0.9
+                Hessen       21    2776      0.8
+           Brandenburg       16    2572      0.6
+               Sachsen       16    2543      0.6
+               Hamburg        8     115      7.0
+              Saarland        4     394      1.0
+
+Per Landkreis (20 of 225 with matches)
+               district kfz                  state  matches  places  share_%
+               Lüneburg  LG          Niedersachsen        9     166      5.4
+    Hamburg (kreisfrei)  HH                Hamburg        8     115      7.0
+    Bernkastel-Wittlich WIL        Rheinland-Pfalz        8     159      5.0
+Eifelkreis Bitburg-Prüm BIT        Rheinland-Pfalz        8     283      2.8
+    Ludwigslust-Parchim LUP Mecklenburg-Vorpommern        8     484      1.7
+    Herzogtum Lauenburg  RZ     Schleswig-Holstein        7     167      4.2
+                   Harz  HZ         Sachsen-Anhalt        6     137      4.4
+       Mansfeld-Südharz MSH         Sachsen-Anhalt        6     162      3.7
+         Trier-Saarburg  TR        Rheinland-Pfalz        6     170      3.5
+             Hildesheim  HI          Niedersachsen        6     191      3.1
+        Westerwaldkreis  WW        Rheinland-Pfalz        6     229      2.6
+  Vorpommern-Greifswald  VG Mecklenburg-Vorpommern        6     341      1.8
+                 Höxter  HX    Nordrhein-Westfalen        5     126      4.0
+                Kelheim KEH                 Bayern        5     134      3.7
+          Salzlandkreis SLK         Sachsen-Anhalt        5     143      3.5
+                Zwickau   Z                Sachsen        5     174      2.9
+             Ravensburg  RV      Baden-Württemberg        5     193      2.6
+              Uckermark  UM            Brandenburg        5     243      2.1
+        Jerichower Land  JL         Sachsen-Anhalt        4     123      3.3
+                 Coburg  CO                 Bayern        4     134      3.0
+
+Map saved to output/maps/burg.html

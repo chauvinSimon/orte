@@ -1,0 +1,43 @@
+
+1249 of 45858 places match 'itz$' (2.7 %)
+
+Per Bundesland
+                 state  matches  places  share_%
+               Sachsen      378    2543     14.9
+        Sachsen-Anhalt      235    2227     10.6
+             Thüringen      164    2340      7.0
+           Brandenburg      162    2572      6.3
+Mecklenburg-Vorpommern      147    2349      6.3
+                Bayern      101   10189      1.0
+         Niedersachsen       30    5562      0.5
+    Schleswig-Holstein       17    2168      0.8
+                Hessen        8    2776      0.3
+   Nordrhein-Westfalen        3    4830      0.1
+       Rheinland-Pfalz        2    3145      0.1
+              Saarland        1     394      0.3
+     Baden-Württemberg        1    4605      0.0
+
+Per Landkreis (20 of 110 with matches)
+              district kfz                  state  matches  places  share_%
+               Bautzen  BZ                Sachsen       74     340     21.8
+           Nordsachsen TDO                Sachsen       66     241     27.4
+                Meißen MEI                Sachsen       59     213     27.7
+       Burgenlandkreis BLK         Sachsen-Anhalt       52     272     19.1
+      Vorpommern-Rügen  VR Mecklenburg-Vorpommern       46     307     15.0
+            Saalekreis  SK         Sachsen-Anhalt       44     225     19.6
+               Leipzig   L                Sachsen       40     234     17.1
+         Mittelsachsen  FG                Sachsen       31     308     10.1
+  Saale-Holzland-Kreis SHK              Thüringen       28     176     15.9
+      Saale-Orla-Kreis SOK              Thüringen       28     182     15.4
+     Anhalt-Bitterfeld ABI         Sachsen-Anhalt       28     193     14.5
+                 Greiz GRZ              Thüringen       27     190     14.2
+Altmarkkreis Salzwedel SAW         Sachsen-Anhalt       25     262      9.5
+   Ludwigslust-Parchim LUP Mecklenburg-Vorpommern       25     484      5.2
+               Görlitz  GR                Sachsen       24     211     11.4
+      Altenburger Land ABG              Thüringen       23     139     16.5
+   Saalfeld-Rudolstadt SLF              Thüringen       23     180     12.8
+    Potsdam-Mittelmark  PM            Brandenburg       23     231     10.0
+         Vogtlandkreis   V                Sachsen       23     244      9.4
+               Rostock LRO Mecklenburg-Vorpommern       23     376      6.1
+
+Map saved to output/maps/itz.html

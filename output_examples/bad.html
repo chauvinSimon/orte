@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_60e26b3d87cb3fe6c9ef04a1a466868b {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumpopup {
+                            margin: auto;
+                        }
+                       .foliumpopup table{
+                            margin: auto;
+                        }
+                        .foliumpopup tr{
+                            text-align: left;
+                        }
+                        .foliumpopup th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_60e26b3d87cb3fe6c9ef04a1a466868b" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_60e26b3d87cb3fe6c9ef04a1a466868b = L.map(
+                "map_60e26b3d87cb3fe6c9ef04a1a466868b",
+                {
+                    center: [51.2, 10.4],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_3f02da0d9b4d641280b785016357b4f3 = L.tileLayer(
+                "https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web_grau/default/WEBMERCATOR/{z}/{y}/{x}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; BKG (dl-de/by-2-0), \u003ca href=\u0027https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/Datenquellen_TopPlusOpen.html\u0027\u003edata sources\u003c/a\u003e",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_3f02da0d9b4d641280b785016357b4f3.addTo(map_60e26b3d87cb3fe6c9ef04a1a466868b);
+        
+    
+            var feature_group_7c0910bae79e02437dacaa8905da8104 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_8175b1719933771bb637fb7fa62d7f77_styler(feature) {
+            switch(feature.id) {
+                case "0": case "46": case "139": 
+                    return {"color": "#666", "fillColor": "#f34d26ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "1": case "13": case "107": case "108": 
+                    return {"color": "#666", "fillColor": "#ffd367ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "2": case "61": case "85": 
+                    return {"color": "#666", "fillColor": "#fc8639ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "3": 
+                    return {"color": "#666", "fillColor": "#ffd86fff", "fillOpacity": 0.75, "weight": 0.3};
+                case "4": case "47": case "60": case "67": case "76": case "135": 
+                    return {"color": "#666", "fillColor": "#fd8c3bff", "fillOpacity": 0.75, "weight": 0.3};
+                case "5": case "19": case "38": 
+                    return {"color": "#666", "fillColor": "#ffcd5dff", "fillOpacity": 0.75, "weight": 0.3};
+                case "6": case "22": case "86": 
+                    return {"color": "#666", "fillColor": "#fe9c43ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "7": case "56": 
+                    return {"color": "#666", "fillColor": "#fec056ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "8": 
+                    return {"color": "#666", "fillColor": "#ffd76dff", "fillOpacity": 0.75, "weight": 0.3};
+                case "9": case "88": 
+                    return {"color": "#666", "fillColor": "#fea548ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "10": case "17": case "41": case "111": case "113": 
+                    return {"color": "#666", "fillColor": "#febd54ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "11": case "45": case "65": case "69": case "74": case "133": case "136": case "138": 
+                    return {"color": "#666", "fillColor": "#800026ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "12": case "26": 
+                    return {"color": "#666", "fillColor": "#ffdc76ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "14": case "34": case "66": case "78": case "87": 
+                    return {"color": "#666", "fillColor": "#fe9f45ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "15": 
+                    return {"color": "#666", "fillColor": "#fea447ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "16": case "52": case "62": case "126": 
+                    return {"color": "#666", "fillColor": "#fec659ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "18": case "101": case "119": 
+                    return {"color": "#666", "fillColor": "#feb44fff", "fillOpacity": 0.75, "weight": 0.3};
+                case "20": 
+                    return {"color": "#666", "fillColor": "#ffd266ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "21": case "24": case "49": case "94": 
+                    return {"color": "#666", "fillColor": "#ffd062ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "23": case "105": case "131": 
+                    return {"color": "#666", "fillColor": "#feca5aff", "fillOpacity": 0.75, "weight": 0.3};
+                case "25": case "40": 
+                    return {"color": "#666", "fillColor": "#ffcf61ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "27": case "36": case "109": case "128": 
+                    return {"color": "#666", "fillColor": "#fead4cff", "fillOpacity": 0.75, "weight": 0.3};
+                case "28": case "89": 
+                    return {"color": "#666", "fillColor": "#f86930ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "29": case "96": case "122": 
+                    return {"color": "#666", "fillColor": "#f6612dff", "fillOpacity": 0.75, "weight": 0.3};
+                case "30": 
+                    return {"color": "#666", "fillColor": "#ffce60ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "31": case "42": case "48": case "57": 
+                    return {"color": "#666", "fillColor": "#ffce5eff", "fillOpacity": 0.75, "weight": 0.3};
+                case "32": case "102": 
+                    return {"color": "#666", "fillColor": "#ffd56aff", "fillOpacity": 0.75, "weight": 0.3};
+                case "33": case "129": 
+                    return {"color": "#666", "fillColor": "#f45228ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "35": case "90": 
+                    return {"color": "#666", "fillColor": "#febf55ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "37": case "117": 
+                    return {"color": "#666", "fillColor": "#fec357ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "39": 
+                    return {"color": "#666", "fillColor": "#fd893aff", "fillOpacity": 0.75, "weight": 0.3};
+                case "43": case "55": 
+                    return {"color": "#666", "fillColor": "#feaa4bff", "fillOpacity": 0.75, "weight": 0.3};
+                case "44": case "112": case "123": case "125": 
+                    return {"color": "#666", "fillColor": "#febb53ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "50": 
+                    return {"color": "#666", "fillColor": "#fa7534ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "51": case "54": case "68": case "73": case "103": 
+                    return {"color": "#666", "fillColor": "#feaf4dff", "fillOpacity": 0.75, "weight": 0.3};
+                case "53": case "72": case "115": case "132": 
+                    return {"color": "#666", "fillColor": "#fe9841ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "58": case "130": 
+                    return {"color": "#666", "fillColor": "#feb952ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "59": 
+                    return {"color": "#666", "fillColor": "#fa7935ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "63": case "91": case "99": 
+                    return {"color": "#666", "fillColor": "#fea849ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "64": 
+                    return {"color": "#666", "fillColor": "#ffd469ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "70": case "95": 
+                    return {"color": "#666", "fillColor": "#fec256ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "71": 
+                    return {"color": "#666", "fillColor": "#f14122ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "75": 
+                    return {"color": "#666", "fillColor": "#df3121ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "77": case "143": 
+                    return {"color": "#666", "fillColor": "#f24724ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "79": 
+                    return {"color": "#666", "fillColor": "#d52c21ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "80": 
+                    return {"color": "#666", "fillColor": "#fecb5bff", "fillOpacity": 0.75, "weight": 0.3};
+                case "81": case "97": case "127": case "140": 
+                    return {"color": "#666", "fillColor": "#fec759ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "82": 
+                    return {"color": "#666", "fillColor": "#960b24ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "83": 
+                    return {"color": "#666", "fillColor": "#feb650ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "84": case "121": 
+                    return {"color": "#666", "fillColor": "#a71424ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "92": 
+                    return {"color": "#666", "fillColor": "#fe943fff", "fillOpacity": 0.75, "weight": 0.3};
+                case "93": 
+                    return {"color": "#666", "fillColor": "#feb851ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "100": 
+                    return {"color": "#666", "fillColor": "#fe903dff", "fillOpacity": 0.75, "weight": 0.3};
+                case "104": case "141": 
+                    return {"color": "#666", "fillColor": "#f7652eff", "fillOpacity": 0.75, "weight": 0.3};
+                case "106": 
+                    return {"color": "#666", "fillColor": "#ffdb74ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "110": 
+                    return {"color": "#666", "fillColor": "#fb8037ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "114": 
+                    return {"color": "#666", "fillColor": "#ffd972ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "116": 
+                    return {"color": "#666", "fillColor": "#f55729ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "118": 
+                    return {"color": "#666", "fillColor": "#e83620ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "120": case "137": 
+                    return {"color": "#666", "fillColor": "#feb14eff", "fillOpacity": 0.75, "weight": 0.3};
+                case "124": 
+                    return {"color": "#666", "fillColor": "#9a0d24ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "142": 
+                    return {"color": "#666", "fillColor": "#fecc5cff", "fillOpacity": 0.75, "weight": 0.3};
+                case "144": 
+                    return {"color": "#666", "fillColor": "#8c0625ff", "fillOpacity": 0.75, "weight": 0.3};
+                default:
+                    return {"color": "#666", "fillColor": "#fec85aff", "fillOpacity": 0.75, "weight": 0.3};
+            }
+        }
+
+        function geo_json_8175b1719933771bb637fb7fa62d7f77_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_8175b1719933771bb637fb7fa62d7f77 = L.geoJson(null, {
+                onEachFeature: geo_json_8175b1719933771bb637fb7fa62d7f77_onEachFeature,
+            
+                style: geo_json_8175b1719933771bb637fb7fa62d7f77_styler,
+            ...{
+}
+        });
+
+        function geo_json_8175b1719933771bb637fb7fa62d7f77_add (data) {
+            geo_json_8175b1719933771bb637fb7fa62d7f77
+                .addData(data);
+        }
+            geo_json_8175b1719933771bb637fb7fa62d7f77_add({"features": [{"geometry": {"coordinates": [[[7.23577, 52.41035], [7.08659, 52.45994], [6.94192, 52.40559], [6.94674, 52.30185], [7.09553, 52.25243], [7.2399, 52.30658], [7.23577, 52.41035]]], "type": "Polygon"}, "id": "0", "properties": {"colour": "#f34d26ff", "label": "1 of 21 places (4.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.25149, 53.19969], [8.10073, 53.25055], [7.95214, 53.19743], [7.95466, 53.09365], [8.10505, 53.04298], [8.2533, 53.0959], [8.25149, 53.19969]]], "type": "Polygon"}, "id": "1", "properties": {"colour": "#ffd367ff", "label": "1 of 67 places (1.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.0, 53.66911], [8.84846, 53.72091], [8.69729, 53.66873], [8.69803, 53.56494], [8.8492, 53.51333], [9.0, 53.56532], [9.0, 53.66911]]], "type": "Polygon"}, "id": "2", "properties": {"colour": "#fc8639ff", "label": "1 of 28 places (3.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[6.8763, 50.69103], [6.73233, 50.74024], [6.59339, 50.68553], [6.59868, 50.58177], [6.7423, 50.53272], [6.88097, 50.58725], [6.8763, 50.69103]]], "type": "Polygon"}, "id": "3", "properties": {"colour": "#ffd86fff", "label": "1 of 75 places (1.3 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.12387, 52.10881], [7.97669, 52.15954], [7.83189, 52.10628], [7.83459, 52.00248], [7.98142, 51.95193], [8.1259, 52.00501], [8.12387, 52.10881]]], "type": "Polygon"}, "id": "4", "properties": {"colour": "#fd8c3bff", "label": "1 of 29 places (3.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.26733, 52.26552], [8.11978, 52.31642], [7.9743, 52.26333], [7.97669, 52.15954], [8.12387, 52.10881], [8.26903, 52.16171], [8.26733, 52.26552]]], "type": "Polygon"}, "id": "5", "properties": {"colour": "#ffcd5dff", "label": "1 of 59 places (1.7 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.41179, 52.42205], [8.26388, 52.47312], [8.11771, 52.42022], [8.11978, 52.31642], [8.26733, 52.26552], [8.41317, 52.31824], [8.41179, 52.42205]]], "type": "Polygon"}, "id": "6", "properties": {"colour": "#fe9c43ff", "label": "1 of 33 places (3.0 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.91485, 53.97699], [9.76334, 54.02994], [9.60992, 53.97892], [9.60841, 53.87514], [9.75956, 53.82239], [9.91258, 53.87322], [9.91485, 53.97699]]], "type": "Polygon"}, "id": "7", "properties": {"colour": "#fec056ff", "label": "1 of 49 places (2.0 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.15929, 50.69584], [7.01559, 50.74541], [6.8763, 50.69103], [6.88097, 50.58725], [7.02432, 50.53785], [7.16334, 50.59205], [7.15929, 50.69584]]], "type": "Polygon"}, "id": "8", "properties": {"colour": "#ffd76dff", "label": "1 of 73 places (1.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.4159, 52.11062], [8.26903, 52.16171], [8.12387, 52.10881], [8.1259, 52.00501], [8.27241, 51.95409], [8.41725, 52.00681], [8.4159, 52.11062]]], "type": "Polygon"}, "id": "9", "properties": {"colour": "#fea548ff", "label": "1 of 36 places (2.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.70589, 52.42314], [8.55832, 52.47459], [8.41179, 52.42205], [8.41317, 52.31824], [8.56038, 52.26697], [8.70658, 52.31933], [8.70589, 52.42314]]], "type": "Polygon"}, "id": "10", "properties": {"colour": "#febd54ff", "label": "1 of 47 places (2.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.30642, 50.54229], [7.16334, 50.59205], [7.02432, 50.53785], [7.02864, 50.43406], [7.17138, 50.38447], [7.31013, 50.43849], [7.30642, 50.54229]]], "type": "Polygon"}, "id": "11", "properties": {"colour": "#800026ff", "label": "4 of 58 places (6.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.44236, 50.69997], [7.29894, 50.74989], [7.15929, 50.69584], [7.16334, 50.59205], [7.30642, 50.54229], [7.44579, 50.59616], [7.44236, 50.69997]]], "type": "Polygon"}, "id": "12", "properties": {"colour": "#ffdc76ff", "label": "1 of 84 places (1.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.27741, 51.64265], [8.13192, 51.69358], [7.98841, 51.64052], [7.99072, 51.53671], [8.13586, 51.48595], [8.27905, 51.53883], [8.27741, 51.64265]]], "type": "Polygon"}, "id": "13", "properties": {"colour": "#ffd367ff", "label": "1 of 67 places (1.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.41993, 51.79918], [8.27409, 51.85028], [8.12992, 51.79739], [8.13192, 51.69358], [8.27741, 51.64265], [8.42126, 51.69536], [8.41993, 51.79918]]], "type": "Polygon"}, "id": "14", "properties": {"colour": "#fe9f45ff", "label": "1 of 34 places (2.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.85346, 52.2677], [8.70658, 52.31933], [8.56038, 52.26697], [8.56141, 52.16316], [8.70794, 52.1117], [8.8538, 52.16388], [8.85346, 52.2677]]], "type": "Polygon"}, "id": "15", "properties": {"colour": "#fea447ff", "label": "2 of 71 places (2.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.52455, 53.9708], [10.37386, 54.02451], [10.21973, 53.97428], [10.21671, 53.87052], [10.36706, 53.817], [10.52078, 53.86705], [10.52455, 53.9708]]], "type": "Polygon"}, "id": "16", "properties": {"colour": "#fec659ff", "label": "1 of 53 places (1.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.18325, 50.07307], [7.04147, 50.1227], [6.90393, 50.06836], [6.90845, 49.96458], [7.04989, 49.91511], [7.18716, 49.96927], [7.18325, 50.07307]]], "type": "Polygon"}, "id": "17", "properties": {"colour": "#febd54ff", "label": "1 of 47 places (2.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.56643, 51.64407], [8.42126, 51.69536], [8.27741, 51.64265], [8.27905, 51.53883], [8.42389, 51.48772], [8.56742, 51.54025], [8.56643, 51.64407]]], "type": "Polygon"}, "id": "18", "properties": {"colour": "#feb44fff", "label": "1 of 42 places (2.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.0, 52.11207], [8.8538, 52.16388], [8.70794, 52.1117], [8.70862, 52.00789], [8.85448, 51.95625], [9.0, 52.00825], [9.0, 52.11207]]], "type": "Polygon"}, "id": "19", "properties": {"colour": "#ffcd5dff", "label": "1 of 59 places (1.7 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.14654, 52.2677], [9.0, 52.3197], [8.85346, 52.2677], [8.8538, 52.16388], [9.0, 52.11207], [9.1462, 52.16388], [9.14654, 52.2677]]], "type": "Polygon"}, "id": "20", "properties": {"colour": "#ffd266ff", "label": "1 of 66 places (1.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.29411, 52.42314], [9.14723, 52.47532], [9.0, 52.42351], [9.0, 52.3197], [9.14654, 52.2677], [9.29342, 52.31933], [9.29411, 52.42314]]], "type": "Polygon"}, "id": "21", "properties": {"colour": "#ffd062ff", "label": "1 of 63 places (1.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.74313, 52.88832], [9.59523, 52.94105], [9.44589, 52.8898], [9.44483, 52.786], [9.59239, 52.73345], [9.74136, 52.78452], [9.74313, 52.88832]]], "type": "Polygon"}, "id": "22", "properties": {"colour": "#fe9c43ff", "label": "1 of 33 places (3.0 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.67072, 53.81316], [10.52078, 53.86705], [10.36706, 53.817], [10.36369, 53.71324], [10.5133, 53.65955], [10.66661, 53.70941], [10.67072, 53.81316]]], "type": "Polygon"}, "id": "23", "properties": {"colour": "#feca5aff", "label": "1 of 56 places (1.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.82931, 53.96654], [10.67902, 54.02064], [10.52455, 53.9708], [10.52078, 53.86705], [10.67072, 53.81316], [10.82478, 53.86281], [10.82931, 53.96654]]], "type": "Polygon"}, "id": "24", "properties": {"colour": "#ffd062ff", "label": "1 of 63 places (1.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.73385, 50.39195], [7.59167, 50.44224], [7.45258, 50.38855], [7.45595, 50.28474], [7.5978, 50.23461], [7.73661, 50.28813], [7.73385, 50.39195]]], "type": "Polygon"}, "id": "25", "properties": {"colour": "#ffcf61ff", "label": "1 of 62 places (1.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.00866, 50.70616], [7.86581, 50.75678], [7.72548, 50.70341], [7.72829, 50.59959], [7.8708, 50.54913], [8.01084, 50.60233], [8.00866, 50.70616]]], "type": "Polygon"}, "id": "26", "properties": {"colour": "#ffdc76ff", "label": "1 of 84 places (1.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.42778, 51.17624], [8.28393, 51.22737], [8.1417, 51.17449], [8.14362, 51.07067], [8.28713, 51.01972], [8.42906, 51.07241], [8.42778, 51.17624]]], "type": "Polygon"}, "id": "27", "properties": {"colour": "#fead4cff", "label": "1 of 39 places (2.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.85548, 51.64478], [8.71062, 51.69643], [8.56643, 51.64407], [8.56742, 51.54025], [8.71194, 51.48878], [8.8558, 51.54096], [8.85548, 51.64478]]], "type": "Polygon"}, "id": "28", "properties": {"colour": "#f86930ff", "label": "1 of 24 places (4.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.0, 51.80061], [8.85481, 51.85243], [8.70996, 51.80025], [8.71062, 51.69643], [8.85548, 51.64478], [9.0, 51.69679], [9.0, 51.80061]]], "type": "Polygon"}, "id": "29", "properties": {"colour": "#f6612dff", "label": "1 of 23 places (4.3 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.14552, 51.95625], [9.0, 52.00825], [8.85448, 51.95625], [8.85481, 51.85243], [9.0, 51.80061], [9.14519, 51.85243], [9.14552, 51.95625]]], "type": "Polygon"}, "id": "30", "properties": {"colour": "#ffce60ff", "label": "1 of 61 places (1.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.58821, 52.42205], [9.44168, 52.47459], [9.29411, 52.42314], [9.29342, 52.31933], [9.43962, 52.26697], [9.58683, 52.31824], [9.58821, 52.42205]]], "type": "Polygon"}, "id": "31", "properties": {"colour": "#ffce5eff", "label": "1 of 60 places (1.7 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.87817, 50.23765], [7.73661, 50.28813], [7.5978, 50.23461], [7.60084, 50.13079], [7.74207, 50.08047], [7.8806, 50.13382], [7.87817, 50.23765]]], "type": "Polygon"}, "id": "32", "properties": {"colour": "#ffd56aff", "label": "1 of 70 places (1.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.57227, 51.02111], [8.42906, 51.07241], [8.28713, 51.01972], [8.28872, 50.91589], [8.4316, 50.86475], [8.57322, 50.91727], [8.57227, 51.02111]]], "type": "Polygon"}, "id": "33", "properties": {"colour": "#f45228ff", "label": "2 of 43 places (4.7 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.29004, 51.80025], [9.14519, 51.85243], [9.0, 51.80061], [9.0, 51.69679], [9.14452, 51.64478], [9.28938, 51.69643], [9.29004, 51.80025]]], "type": "Polygon"}, "id": "34", "properties": {"colour": "#fe9f45ff", "label": "1 of 34 places (2.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.43656, 51.95553], [9.29138, 52.00789], [9.14552, 51.95625], [9.14519, 51.85243], [9.29004, 51.80025], [9.43556, 51.85171], [9.43656, 51.95553]]], "type": "Polygon"}, "id": "35", "properties": {"colour": "#febf55ff", "label": "1 of 48 places (2.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.73267, 52.26552], [9.58683, 52.31824], [9.43962, 52.26697], [9.43859, 52.16316], [9.5841, 52.11062], [9.73097, 52.16171], [9.73267, 52.26552]]], "type": "Polygon"}, "id": "36", "properties": {"colour": "#fead4cff", "label": "1 of 39 places (2.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.64642, 53.19066], [10.49861, 53.24452], [10.34717, 53.19442], [10.34393, 53.09065], [10.4914, 53.03699], [10.64245, 53.08691], [10.64642, 53.19066]]], "type": "Polygon"}, "id": "37", "properties": {"colour": "#fec357ff", "label": "1 of 51 places (2.0 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.75016, 49.76898], [7.60984, 49.81931], [7.47251, 49.76565], [7.47576, 49.66183], [7.61576, 49.61166], [7.75282, 49.66515], [7.75016, 49.76898]]], "type": "Polygon"}, "id": "38", "properties": {"colour": "#ffcd5dff", "label": "1 of 59 places (1.7 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.88542, 49.92615], [7.74478, 49.97665], [7.60686, 49.92314], [7.60984, 49.81931], [7.75016, 49.76898], [7.88781, 49.82232], [7.88542, 49.92615]]], "type": "Polygon"}, "id": "39", "properties": {"colour": "#fd893aff", "label": "2 of 57 places (3.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.15859, 50.24002], [8.01731, 50.29084], [7.87817, 50.23765], [7.8806, 50.13382], [8.02156, 50.08317], [8.16042, 50.13618], [8.15859, 50.24002]]], "type": "Polygon"}, "id": "40", "properties": {"colour": "#ffcf61ff", "label": "1 of 62 places (1.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.29652, 50.39671], [8.15492, 50.4477], [8.01517, 50.39467], [8.01731, 50.29084], [8.15859, 50.24002], [8.29805, 50.29287], [8.29652, 50.39671]]], "type": "Polygon"}, "id": "41", "properties": {"colour": "#febd54ff", "label": "1 of 47 places (2.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.7158, 50.86579], [8.57322, 50.91727], [8.4316, 50.86475], [8.43286, 50.76092], [8.57511, 50.7096], [8.71642, 50.76195], [8.7158, 50.86579]]], "type": "Polygon"}, "id": "42", "properties": {"colour": "#ffce5eff", "label": "1 of 60 places (1.7 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.28806, 51.48878], [9.1442, 51.54096], [9.0, 51.48913], [9.0, 51.3853], [9.14354, 51.3333], [9.28741, 51.38495], [9.28806, 51.48878]]], "type": "Polygon"}, "id": "43", "properties": {"colour": "#feaa4bff", "label": "1 of 38 places (2.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.58118, 53.79701], [11.43251, 53.85203], [11.2778, 53.80316], [11.27219, 53.69945], [11.42055, 53.64464], [11.57483, 53.69333], [11.58118, 53.79701]]], "type": "Polygon"}, "id": "44", "properties": {"colour": "#febb53ff", "label": "1 of 46 places (2.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[12.07022, 54.25271], [11.9206, 54.30834], [11.76361, 54.26014], [11.7567, 54.15648], [11.906, 54.10105], [12.06254, 54.14908], [12.07022, 54.25271]]], "type": "Polygon"}, "id": "45", "properties": {"colour": "#800026ff", "label": "1 of 10 places (10.0 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.28612, 51.17729], [9.14322, 51.22947], [9.0, 51.17764], [9.0, 51.07381], [9.14258, 51.0218], [9.28547, 51.07346], [9.28612, 51.17729]]], "type": "Polygon"}, "id": "46", "properties": {"colour": "#f34d26ff", "label": "2 of 42 places (4.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.72259, 51.64265], [9.57874, 51.69536], [9.43357, 51.64407], [9.43258, 51.54025], [9.57611, 51.48772], [9.72095, 51.53883], [9.72259, 51.64265]]], "type": "Polygon"}, "id": "47", "properties": {"colour": "#fd8c3bff", "label": "1 of 29 places (3.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.16811, 52.10628], [10.02331, 52.15954], [9.87613, 52.10881], [9.8741, 52.00501], [10.01858, 51.95193], [10.16541, 52.00248], [10.16811, 52.10628]]], "type": "Polygon"}, "id": "48", "properties": {"colour": "#ffce5eff", "label": "1 of 60 places (1.7 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.93163, 52.87493], [10.78526, 52.92913], [10.6346, 52.87939], [10.63071, 52.77563], [10.77677, 52.72162], [10.92703, 52.77119], [10.93163, 52.87493]]], "type": "Polygon"}, "id": "49", "properties": {"colour": "#ffd062ff", "label": "1 of 63 places (1.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.71952, 50.24273], [8.57882, 50.29423], [8.43904, 50.24171], [8.44026, 50.13787], [8.58064, 50.08653], [8.72012, 50.13888], [8.71952, 50.24273]]], "type": "Polygon"}, "id": "50", "properties": {"colour": "#fa7534ff", "label": "2 of 51 places (3.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.8593, 50.39876], [8.71829, 50.45042], [8.5779, 50.39807], [8.57882, 50.29423], [8.71952, 50.24273], [8.85961, 50.29491], [8.8593, 50.39876]]], "type": "Polygon"}, "id": "51", "properties": {"colour": "#feaf4dff", "label": "1 of 40 places (2.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.71768, 51.33119], [9.57481, 51.3839], [9.43062, 51.3326], [9.42965, 51.22877], [9.57222, 51.17624], [9.71607, 51.22737], [9.71768, 51.33119]]], "type": "Polygon"}, "id": "52", "properties": {"colour": "#fec659ff", "label": "1 of 53 places (1.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.30953, 51.94906], [10.16541, 52.00248], [10.01858, 51.95193], [10.01623, 51.84813], [10.16005, 51.79489], [10.30651, 51.84526], [10.30953, 51.94906]]], "type": "Polygon"}, "id": "53", "properties": {"colour": "#fe9841ff", "label": "1 of 32 places (3.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.0401, 49.14855], [7.90185, 49.19925], [7.7659, 49.14594], [7.76847, 49.0421], [7.90642, 48.99155], [8.0421, 49.04469], [8.0401, 49.14855]]], "type": "Polygon"}, "id": "54", "properties": {"colour": "#feaf4dff", "label": "1 of 40 places (2.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.31, 49.46208], [8.17113, 49.5131], [8.03403, 49.46011], [8.03606, 49.35626], [8.17462, 49.30539], [8.31145, 49.35822], [8.31, 49.46208]]], "type": "Polygon"}, "id": "55", "properties": {"colour": "#feaa4bff", "label": "1 of 38 places (2.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.0, 50.24307], [8.85961, 50.29491], [8.71952, 50.24273], [8.72012, 50.13888], [8.86021, 50.08721], [9.0, 50.13922], [9.0, 50.24307]]], "type": "Polygon"}, "id": "56", "properties": {"colour": "#fec056ff", "label": "1 of 49 places (2.0 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.1407, 50.39876], [9.0, 50.45076], [8.8593, 50.39876], [8.85961, 50.29491], [9.0, 50.24307], [9.14039, 50.29491], [9.1407, 50.39876]]], "type": "Polygon"}, "id": "57", "properties": {"colour": "#ffce5eff", "label": "1 of 60 places (1.7 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.00472, 51.32908], [9.86218, 51.38213], [9.71768, 51.33119], [9.71607, 51.22737], [9.8583, 51.17449], [10.00246, 51.22527], [10.00472, 51.32908]]], "type": "Polygon"}, "id": "58", "properties": {"colour": "#feb952ff", "label": "1 of 45 places (2.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.44997, 51.79167], [10.30651, 51.84526], [10.16005, 51.79489], [10.15739, 51.69108], [10.30054, 51.63767], [10.44665, 51.68788], [10.44997, 51.79167]]], "type": "Polygon"}, "id": "59", "properties": {"colour": "#fa7935ff", "label": "1 of 26 places (3.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.60042, 51.94546], [10.45667, 51.99924], [10.30953, 51.94906], [10.30651, 51.84526], [10.44997, 51.79167], [10.59674, 51.84168], [10.60042, 51.94546]]], "type": "Polygon"}, "id": "60", "properties": {"colour": "#fd8c3bff", "label": "1 of 29 places (3.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[12.8217, 54.07542], [12.67377, 54.13196], [12.51663, 54.08474], [12.50789, 53.98115], [12.65553, 53.92482], [12.81221, 53.97187], [12.8217, 54.07542]]], "type": "Polygon"}, "id": "61", "properties": {"colour": "#fc8639ff", "label": "1 of 28 places (3.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.4221, 50.39807], [9.28171, 50.45042], [9.1407, 50.39876], [9.14039, 50.29491], [9.28048, 50.24273], [9.42118, 50.29423], [9.4221, 50.39807]]], "type": "Polygon"}, "id": "62", "properties": {"colour": "#fec659ff", "label": "1 of 53 places (1.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.70813, 50.70822], [9.56714, 50.76092], [9.42489, 50.7096], [9.42395, 50.60576], [9.56464, 50.55324], [9.70657, 50.60439], [9.70813, 50.70822]]], "type": "Polygon"}, "id": "63", "properties": {"colour": "#fea849ff", "label": "1 of 37 places (2.7 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.85257, 50.86302], [9.71128, 50.91589], [9.5684, 50.86475], [9.56714, 50.76092], [9.70813, 50.70822], [9.85068, 50.75919], [9.85257, 50.86302]]], "type": "Polygon"}, "id": "64", "properties": {"colour": "#ffd469ff", "label": "1 of 69 places (1.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.58944, 51.63412], [10.44665, 51.68788], [10.30054, 51.63767], [10.29758, 51.53387], [10.44007, 51.48029], [10.58582, 51.53033], [10.58944, 51.63412]]], "type": "Polygon"}, "id": "65", "properties": {"colour": "#800026ff", "label": "2 of 28 places (7.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.19724, 52.24734], [11.05326, 52.30185], [10.90447, 52.25243], [10.90003, 52.14867], [11.04372, 52.09435], [11.19213, 52.1436], [11.19724, 52.24734]]], "type": "Polygon"}, "id": "66", "properties": {"colour": "#fe9f45ff", "label": "1 of 34 places (2.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.98115, 53.00897], [11.8357, 53.06445], [11.68342, 53.01607], [11.677, 52.91238], [11.82216, 52.8571], [11.97403, 52.90531], [11.98115, 53.00897]]], "type": "Polygon"}, "id": "67", "properties": {"colour": "#fd8c3bff", "label": "1 of 29 places (3.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.3186, 48.83891], [8.18148, 48.88995], [8.04607, 48.83697], [8.04803, 48.73311], [8.18485, 48.68222], [8.32, 48.73504], [8.3186, 48.83891]]], "type": "Polygon"}, "id": "68", "properties": {"colour": "#feaf4dff", "label": "1 of 40 places (2.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.72486, 49.30801], [8.58686, 49.35954], [8.44973, 49.30703], [8.45088, 49.20317], [8.58859, 49.15181], [8.72544, 49.20415], [8.72486, 49.30801]]], "type": "Polygon"}, "id": "69", "properties": {"colour": "#800026ff", "label": "2 of 29 places (6.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.13889, 49.77564], [9.0, 49.82765], [8.86111, 49.77564], [8.86141, 49.67178], [9.0, 49.61993], [9.13859, 49.67178], [9.13889, 49.77564]]], "type": "Polygon"}, "id": "70", "properties": {"colour": "#fec256ff", "label": "1 of 50 places (2.0 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.56096, 50.24171], [9.42118, 50.29423], [9.28048, 50.24273], [9.27988, 50.13888], [9.41936, 50.08653], [9.55974, 50.13787], [9.56096, 50.24171]]], "type": "Polygon"}, "id": "71", "properties": {"colour": "#f14122ff", "label": "1 of 20 places (5.0 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.66605, 47.74237], [7.53124, 47.79268], [7.39936, 47.73896], [7.40254, 47.63511], [7.53706, 47.58495], [7.6687, 47.63851], [7.66605, 47.74237]]], "type": "Polygon"}, "id": "72", "properties": {"colour": "#fe9841ff", "label": "1 of 32 places (3.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.79582, 47.89965], [7.66072, 47.9501], [7.5283, 47.89654], [7.53124, 47.79268], [7.66605, 47.74237], [7.79822, 47.79578], [7.79582, 47.89965]]], "type": "Polygon"}, "id": "73", "properties": {"colour": "#feaf4dff", "label": "1 of 40 places (2.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.32279, 48.5273], [8.18652, 48.57835], [8.05193, 48.52538], [8.05387, 48.42152], [8.18984, 48.37061], [8.32417, 48.42342], [8.32279, 48.5273]]], "type": "Polygon"}, "id": "74", "properties": {"colour": "#800026ff", "label": "4 of 29 places (13.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.59115, 48.8402], [8.4543, 48.89157], [8.3186, 48.83891], [8.32, 48.73504], [8.45655, 48.68382], [8.59199, 48.73632], [8.59115, 48.8402]]], "type": "Polygon"}, "id": "75", "properties": {"colour": "#df3121ff", "label": "2 of 37 places (5.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.98483, 50.39467], [9.84508, 50.4477], [9.70348, 50.39671], [9.70195, 50.29287], [9.84141, 50.24002], [9.98269, 50.29084], [9.98483, 50.39467]]], "type": "Polygon"}, "id": "76", "properties": {"colour": "#fd8c3bff", "label": "1 of 29 places (3.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.4208, 50.85749], [10.28018, 50.91103], [10.13671, 50.8606], [10.13419, 50.75678], [10.27452, 50.70341], [10.41765, 50.75368], [10.4208, 50.85749]]], "type": "Polygon"}, "id": "77", "properties": {"colour": "#f24724ff", "label": "2 of 41 places (4.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.71629, 51.16505], [10.5751, 51.21896], [10.43035, 51.1689], [10.42715, 51.0651], [10.56805, 51.01137], [10.71245, 51.06126], [10.71629, 51.16505]]], "type": "Polygon"}, "id": "78", "properties": {"colour": "#fe9f45ff", "label": "1 of 34 places (2.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.31932, 51.77773], [11.17698, 51.83237], [11.02962, 51.78309], [11.02497, 51.67933], [11.16703, 51.62487], [11.31402, 51.67399], [11.31932, 51.77773]]], "type": "Polygon"}, "id": "79", "properties": {"colour": "#d52c21ff", "label": "1 of 18 places (5.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.72827, 48.68479], [8.59199, 48.73632], [8.45655, 48.68382], [8.45767, 48.57995], [8.59366, 48.52857], [8.72883, 48.58091], [8.72827, 48.68479]]], "type": "Polygon"}, "id": "80", "properties": {"colour": "#fecb5bff", "label": "1 of 57 places (1.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.86371, 48.84084], [8.72715, 48.89254], [8.59115, 48.8402], [8.59199, 48.73632], [8.72827, 48.68479], [8.864, 48.73696], [8.86371, 48.84084]]], "type": "Polygon"}, "id": "81", "properties": {"colour": "#fec759ff", "label": "1 of 54 places (1.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.27514, 49.30801], [9.13772, 49.36019], [9.0, 49.30834], [9.0, 49.20447], [9.13714, 49.15246], [9.27456, 49.20415], [9.27514, 49.30801]]], "type": "Polygon"}, "id": "82", "properties": {"colour": "#960b24ff", "label": "3 of 46 places (6.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.12183, 50.23765], [9.98269, 50.29084], [9.84141, 50.24002], [9.83958, 50.13618], [9.97844, 50.08317], [10.1194, 50.13382], [10.12183, 50.23765]]], "type": "Polygon"}, "id": "83", "properties": {"colour": "#feb650ff", "label": "1 of 43 places (2.3 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.26615, 50.39195], [10.12673, 50.44531], [9.98483, 50.39467], [9.98269, 50.29084], [10.12183, 50.23765], [10.26339, 50.28813], [10.26615, 50.39195]]], "type": "Polygon"}, "id": "84", "properties": {"colour": "#a71424ff", "label": "3 of 48 places (6.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.70484, 50.85368], [10.56456, 50.90757], [10.4208, 50.85749], [10.41765, 50.75368], [10.55764, 50.69997], [10.70106, 50.74989], [10.70484, 50.85368]]], "type": "Polygon"}, "id": "85", "properties": {"colour": "#fc8639ff", "label": "1 of 28 places (3.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.00217, 51.16051], [10.86133, 51.21475], [10.71629, 51.16505], [10.71245, 51.06126], [10.85301, 51.0072], [10.99769, 51.05673], [11.00217, 51.16051]]], "type": "Polygon"}, "id": "86", "properties": {"colour": "#fe9c43ff", "label": "1 of 33 places (3.0 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.3035, 51.46651], [11.1621, 51.52112], [11.01577, 51.47181], [11.01121, 51.36804], [11.15233, 51.31361], [11.29829, 51.36276], [11.3035, 51.46651]]], "type": "Polygon"}, "id": "87", "properties": {"colour": "#fe9f45ff", "label": "1 of 34 places (2.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.91855, 52.07593], [11.77604, 52.13129], [11.62705, 52.08279], [11.62097, 51.97908], [11.76321, 51.9239], [11.91181, 51.97224], [11.91855, 52.07593]]], "type": "Polygon"}, "id": "88", "properties": {"colour": "#fea548ff", "label": "1 of 36 places (2.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.06895, 47.5905], [7.93491, 47.64129], [7.80298, 47.58804], [7.80535, 47.48416], [7.93911, 47.43352], [8.07078, 47.48662], [8.06895, 47.5905]]], "type": "Polygon"}, "id": "89", "properties": {"colour": "#f86930ff", "label": "1 of 24 places (4.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.86455, 48.52921], [8.72883, 48.58091], [8.59366, 48.52857], [8.59449, 48.42469], [8.72993, 48.37315], [8.86483, 48.42533], [8.86455, 48.52921]]], "type": "Polygon"}, "id": "90", "properties": {"colour": "#febf55ff", "label": "1 of 48 places (2.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.54742, 50.38855], [10.40833, 50.44224], [10.26615, 50.39195], [10.26339, 50.28813], [10.4022, 50.23461], [10.54405, 50.28474], [10.54742, 50.38855]]], "type": "Polygon"}, "id": "91", "properties": {"colour": "#fea849ff", "label": "1 of 37 places (2.7 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.73157, 48.06149], [8.59695, 48.11304], [8.46315, 48.06055], [8.46422, 47.95666], [8.59857, 47.90527], [8.73211, 47.9576], [8.73157, 48.06149]]], "type": "Polygon"}, "id": "92", "properties": {"colour": "#fe943fff", "label": "1 of 31 places (3.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.13545, 48.52921], [9.0, 48.58123], [8.86455, 48.52921], [8.86483, 48.42533], [9.0, 48.37346], [9.13517, 48.42533], [9.13545, 48.52921]]], "type": "Polygon"}, "id": "93", "properties": {"colour": "#feb851ff", "label": "1 of 44 places (2.3 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.40885, 48.8402], [9.27285, 48.89254], [9.13629, 48.84084], [9.136, 48.73696], [9.27173, 48.68479], [9.40801, 48.73632], [9.40885, 48.8402]]], "type": "Polygon"}, "id": "94", "properties": {"colour": "#ffd062ff", "label": "1 of 63 places (1.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.96597, 49.46011], [9.82887, 49.5131], [9.69, 49.46208], [9.68855, 49.35822], [9.82538, 49.30539], [9.96394, 49.35626], [9.96597, 49.46011]]], "type": "Polygon"}, "id": "95", "properties": {"colour": "#fec256ff", "label": "1 of 50 places (2.0 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.82862, 50.38447], [10.68987, 50.43849], [10.54742, 50.38855], [10.54405, 50.28474], [10.68252, 50.23089], [10.82464, 50.28067], [10.82862, 50.38447]]], "type": "Polygon"}, "id": "96", "properties": {"colour": "#f6612dff", "label": "2 of 46 places (4.3 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.42268, 50.99677], [11.28284, 51.05151], [11.13789, 51.00233], [11.13313, 50.89856], [11.2727, 50.844], [11.41729, 50.89302], [11.42268, 50.99677]]], "type": "Polygon"}, "id": "97", "properties": {"colour": "#fec759ff", "label": "1 of 54 places (1.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.72566, 51.30166], [11.58528, 51.35678], [11.43904, 51.30799], [11.43356, 51.20425], [11.57367, 51.14932], [11.71953, 51.19795], [11.72566, 51.30166]]], "type": "Polygon"}, "id": "98", "properties": {"colour": "#fec85aff", "label": "1 of 55 places (1.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.87868, 51.45379], [11.73803, 51.50909], [11.59114, 51.4605], [11.58528, 51.35678], [11.72566, 51.30166], [11.87217, 51.35009], [11.87868, 51.45379]]], "type": "Polygon"}, "id": "99", "properties": {"colour": "#fea849ff", "label": "1 of 37 places (2.7 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[12.65948, 52.21103], [12.5175, 52.26728], [12.36729, 52.21974], [12.35947, 52.1161], [12.50118, 52.06004], [12.65098, 52.10743], [12.65948, 52.21103]]], "type": "Polygon"}, "id": "100", "properties": {"colour": "#fe903dff", "label": "1 of 30 places (3.3 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.40634, 48.52857], [9.27117, 48.58091], [9.13545, 48.52921], [9.13517, 48.42533], [9.27007, 48.37315], [9.40551, 48.42469], [9.40634, 48.52857]]], "type": "Polygon"}, "id": "101", "properties": {"colour": "#feb44fff", "label": "1 of 42 places (2.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.40661, 50.68553], [11.26767, 50.74024], [11.1237, 50.69103], [11.11903, 50.58725], [11.2577, 50.53272], [11.40132, 50.58177], [11.40661, 50.68553]]], "type": "Polygon"}, "id": "102", "properties": {"colour": "#ffd56aff", "label": "1 of 70 places (1.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.85927, 51.14268], [11.71953, 51.19795], [11.57367, 51.14932], [11.56791, 51.04559], [11.70738, 50.99051], [11.85287, 51.03898], [11.85927, 51.14268]]], "type": "Polygon"}, "id": "103", "properties": {"colour": "#feaf4dff", "label": "2 of 80 places (2.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.81515, 48.68222], [9.68, 48.73504], [9.54345, 48.68382], [9.54233, 48.57995], [9.67721, 48.5273], [9.81348, 48.57835], [9.81515, 48.68222]]], "type": "Polygon"}, "id": "104", "properties": {"colour": "#f7652eff", "label": "2 of 47 places (4.3 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.66098, 49.60802], [10.52424, 49.66183], [10.38424, 49.61166], [10.38131, 49.50782], [10.51779, 49.45418], [10.65746, 49.5042], [10.66098, 49.60802]]], "type": "Polygon"}, "id": "105", "properties": {"colour": "#feca5aff", "label": "1 of 56 places (1.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.09607, 50.06836], [10.95853, 50.1227], [10.81675, 50.07307], [10.81284, 49.96927], [10.95011, 49.91511], [11.09155, 49.96458], [11.09607, 50.06836]]], "type": "Polygon"}, "id": "106", "properties": {"colour": "#ffdb74ff", "label": "1 of 81 places (1.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.99197, 50.98356], [11.85287, 51.03898], [11.70738, 50.99051], [11.70136, 50.88679], [11.8402, 50.83156], [11.98532, 50.87987], [11.99197, 50.98356]]], "type": "Polygon"}, "id": "107", "properties": {"colour": "#ffd367ff", "label": "1 of 67 places (1.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[12.29855, 51.28691], [12.15894, 51.3427], [12.01217, 51.29464], [12.0054, 51.19095], [12.14475, 51.13535], [12.29114, 51.18325], [12.29855, 51.28691]]], "type": "Polygon"}, "id": "108", "properties": {"colour": "#ffd367ff", "label": "1 of 67 places (1.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[12.60925, 51.58936], [12.46912, 51.64553], [12.32105, 51.59788], [12.31351, 51.49423], [12.45338, 51.43825], [12.60105, 51.48574], [12.60925, 51.58936]]], "type": "Polygon"}, "id": "109", "properties": {"colour": "#fead4cff", "label": "1 of 39 places (2.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[12.76617, 51.74024], [12.62579, 51.7966], [12.47707, 51.74916], [12.46912, 51.64553], [12.60925, 51.58936], [12.75757, 51.63664], [12.76617, 51.74024]]], "type": "Polygon"}, "id": "110", "properties": {"colour": "#fb8037ff", "label": "1 of 27 places (3.7 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.53685, 48.06055], [9.40305, 48.11304], [9.26843, 48.06149], [9.26789, 47.9576], [9.40143, 47.90527], [9.53578, 47.95666], [9.53685, 48.06055]]], "type": "Polygon"}, "id": "111", "properties": {"colour": "#febd54ff", "label": "1 of 47 places (2.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.67178, 50.36815], [11.53408, 50.42316], [11.39082, 50.37426], [11.38562, 50.27051], [11.52306, 50.21567], [11.66597, 50.26441], [11.67178, 50.36815]]], "type": "Polygon"}, "id": "112", "properties": {"colour": "#febb53ff", "label": "1 of 46 places (2.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.82147, 50.52041], [11.68351, 50.57561], [11.53963, 50.52691], [11.53408, 50.42316], [11.67178, 50.36815], [11.8153, 50.41669], [11.82147, 50.52041]]], "type": "Polygon"}, "id": "113", "properties": {"colour": "#febd54ff", "label": "1 of 47 places (2.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[12.27645, 50.97592], [12.13772, 51.03167], [11.99197, 50.98356], [11.98532, 50.87987], [12.12379, 50.82431], [12.26917, 50.87226], [12.27645, 50.97592]]], "type": "Polygon"}, "id": "114", "properties": {"colour": "#ffd972ff", "label": "1 of 78 places (1.3 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[14.1905, 52.77702], [14.04884, 52.83511], [13.89512, 52.78961], [13.88352, 52.68618], [14.02494, 52.6283], [14.17821, 52.67364], [14.1905, 52.77702]]], "type": "Polygon"}, "id": "115", "properties": {"colour": "#fe9841ff", "label": "1 of 32 places (3.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.80526, 48.05898], [9.67174, 48.11178], [9.53685, 48.06055], [9.53578, 47.95666], [9.66904, 47.90402], [9.80364, 47.9551], [9.80526, 48.05898]]], "type": "Polygon"}, "id": "116", "properties": {"colour": "#f55729ff", "label": "2 of 44 places (4.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[12.71534, 51.1186], [12.57675, 51.17486], [12.43011, 51.12732], [12.42245, 51.02367], [12.56079, 50.96759], [12.70704, 51.01498], [12.71534, 51.1186]]], "type": "Polygon"}, "id": "117", "properties": {"colour": "#fec357ff", "label": "1 of 51 places (2.0 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.93663, 47.90215], [9.80364, 47.9551], [9.66904, 47.90402], [9.66771, 47.80013], [9.80044, 47.74734], [9.93476, 47.79827], [9.93663, 47.90215]]], "type": "Polygon"}, "id": "118", "properties": {"colour": "#e83620ff", "label": "2 of 38 places (5.3 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.9335, 50.05021], [11.797, 50.10552], [11.65445, 50.05693], [11.64874, 49.95319], [11.78498, 49.89806], [11.92719, 49.94649], [11.9335, 50.05021]]], "type": "Polygon"}, "id": "119", "properties": {"colour": "#feb44fff", "label": "1 of 42 places (2.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[13.4729, 51.55958], [13.334, 51.61675], [13.18519, 51.57021], [13.17569, 51.46666], [13.31436, 51.40968], [13.46276, 51.45607], [13.4729, 51.55958]]], "type": "Polygon"}, "id": "120", "properties": {"colour": "#feb14eff", "label": "1 of 41 places (2.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[14.28184, 52.30532], [14.14177, 52.36347], [13.98964, 52.31805], [13.97802, 52.21463], [14.11785, 52.15668], [14.26954, 52.20194], [14.28184, 52.30532]]], "type": "Polygon"}, "id": "121", "properties": {"colour": "#a71424ff", "label": "2 of 32 places (6.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[9.93105, 47.5905], [9.79885, 47.64345], [9.66506, 47.59235], [9.66375, 47.48846], [9.7957, 47.43567], [9.92922, 47.48662], [9.93105, 47.5905]]], "type": "Polygon"}, "id": "122", "properties": {"colour": "#f6612dff", "label": "1 of 23 places (4.3 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[12.21243, 50.04282], [12.0763, 50.09845], [11.9335, 50.05021], [11.92719, 49.94649], [12.06308, 49.89104], [12.20552, 49.93913], [12.21243, 50.04282]]], "type": "Polygon"}, "id": "123", "properties": {"colour": "#febb53ff", "label": "1 of 46 places (2.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[12.51402, 50.34573], [12.37741, 50.40172], [12.2334, 50.35388], [12.22637, 50.25019], [12.36274, 50.19438], [12.50638, 50.24207], [12.51402, 50.34573]]], "type": "Polygon"}, "id": "124", "properties": {"colour": "#9a0d24ff", "label": "2 of 31 places (6.5 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[12.81953, 50.64775], [12.68244, 50.70411], [12.5372, 50.65667], [12.52943, 50.55303], [12.66628, 50.49685], [12.81114, 50.54414], [12.81953, 50.64775]]], "type": "Polygon"}, "id": "125", "properties": {"colour": "#febb53ff", "label": "1 of 46 places (2.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.4717, 47.89654], [10.33928, 47.9501], [10.20418, 47.89965], [10.20178, 47.79578], [10.33395, 47.74237], [10.46876, 47.79268], [10.4717, 47.89654]]], "type": "Polygon"}, "id": "126", "properties": {"colour": "#fec659ff", "label": "1 of 53 places (1.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.61027, 48.05052], [10.47762, 48.10425], [10.34198, 48.05397], [10.33928, 47.9501], [10.4717, 47.89654], [10.60704, 47.94667], [10.61027, 48.05052]]], "type": "Polygon"}, "id": "127", "properties": {"colour": "#fec759ff", "label": "1 of 54 places (1.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[12.49125, 50.03476], [12.35547, 50.09071], [12.21243, 50.04282], [12.20552, 49.93913], [12.34106, 49.88335], [12.48374, 49.93109], [12.49125, 50.03476]]], "type": "Polygon"}, "id": "128", "properties": {"colour": "#fead4cff", "label": "1 of 39 places (2.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[10.46294, 47.58495], [10.3313, 47.63851], [10.19702, 47.58804], [10.19465, 47.48416], [10.32605, 47.43076], [10.46005, 47.48109], [10.46294, 47.58495]]], "type": "Polygon"}, "id": "129", "properties": {"colour": "#f45228ff", "label": "2 of 43 places (4.7 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.86014, 48.80543], [11.72692, 48.8606], [11.58805, 48.81186], [11.58272, 48.70809], [11.71571, 48.65308], [11.85425, 48.70168], [11.86014, 48.80543]]], "type": "Polygon"}, "id": "130", "properties": {"colour": "#feb952ff", "label": "1 of 45 places (2.2 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[13.98017, 50.91559], [13.84382, 50.9733], [13.69664, 50.92737], [13.68623, 50.82388], [13.82237, 50.76636], [13.96914, 50.81215], [13.98017, 50.91559]]], "type": "Polygon"}, "id": "131", "properties": {"colour": "#feca5aff", "label": "1 of 56 places (1.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[14.78492, 51.65799], [14.6475, 51.71667], [14.49714, 51.67185], [14.48463, 51.56851], [14.62183, 51.51002], [14.77176, 51.55469], [14.78492, 51.65799]]], "type": "Polygon"}, "id": "132", "properties": {"colour": "#fe9841ff", "label": "1 of 32 places (3.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.13385, 47.73029], [11.00256, 47.7846], [10.86727, 47.73493], [10.86357, 47.63109], [10.99463, 47.57694], [11.12962, 47.62646], [11.13385, 47.73029]]], "type": "Polygon"}, "id": "133", "properties": {"colour": "#800026ff", "label": "2 of 24 places (8.3 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[12.27824, 48.95013], [12.14513, 49.00579], [12.00546, 48.95757], [11.99924, 48.85384], [12.13213, 48.79835], [12.27146, 48.84643], [12.27824, 48.95013]]], "type": "Polygon"}, "id": "134", "properties": {"colour": "#fec85aff", "label": "1 of 55 places (1.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[14.26351, 50.90313], [14.12756, 50.96116], [13.98017, 50.91559], [13.96914, 50.81215], [14.10487, 50.75431], [14.25185, 50.79973], [14.26351, 50.90313]]], "type": "Polygon"}, "id": "135", "properties": {"colour": "#fd8c3bff", "label": "1 of 29 places (3.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.66677, 47.71913], [11.5361, 47.77405], [11.40035, 47.72502], [11.39559, 47.62121], [11.52605, 47.56646], [11.66149, 47.61535], [11.66677, 47.71913]]], "type": "Polygon"}, "id": "136", "properties": {"colour": "#800026ff", "label": "2 of 25 places (8.0 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[13.12151, 49.23477], [12.98866, 49.29139], [12.84741, 49.24424], [12.83937, 49.1406], [12.97201, 49.08416], [13.1129, 49.13117], [13.12151, 49.23477]]], "type": "Polygon"}, "id": "137", "properties": {"colour": "#feb14eff", "label": "1 of 41 places (2.4 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[11.93311, 47.71263], [11.80274, 47.76784], [11.66677, 47.71913], [11.66149, 47.61535], [11.79164, 47.5603], [11.9273, 47.60887], [11.93311, 47.71263]]], "type": "Polygon"}, "id": "138", "properties": {"colour": "#800026ff", "label": "1 of 14 places (7.1 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[12.07541, 47.86476], [11.94483, 47.92014], [11.80833, 47.87161], [11.80274, 47.76784], [11.93311, 47.71263], [12.06929, 47.76102], [12.07541, 47.86476]]], "type": "Polygon"}, "id": "139", "properties": {"colour": "#f34d26ff", "label": "2 of 42 places (4.8 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[12.48629, 48.00888], [12.35581, 48.06472], [12.21857, 48.0167], [12.21212, 47.91297], [12.34239, 47.85729], [12.47931, 47.90518], [12.48629, 48.00888]]], "type": "Polygon"}, "id": "140", "properties": {"colour": "#fec759ff", "label": "1 of 54 places (1.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[13.19302, 48.45285], [13.06226, 48.5095], [12.92318, 48.46238], [12.91521, 48.35874], [13.04576, 48.30226], [13.1845, 48.34924], [13.19302, 48.45285]]], "type": "Polygon"}, "id": "141", "properties": {"colour": "#f7652eff", "label": "2 of 47 places (4.3 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[13.34117, 48.60322], [13.21021, 48.66005], [13.07058, 48.61312], [13.06226, 48.5095], [13.19302, 48.45285], [13.3323, 48.49964], [13.34117, 48.60322]]], "type": "Polygon"}, "id": "142", "properties": {"colour": "#fecc5cff", "label": "1 of 58 places (1.7 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[13.46271, 48.44269], [13.3323, 48.49964], [13.19302, 48.45285], [13.1845, 48.34924], [13.31471, 48.29246], [13.45364, 48.33912], [13.46271, 48.44269]]], "type": "Polygon"}, "id": "143", "properties": {"colour": "#f24724ff", "label": "2 of 41 places (4.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[12.99737, 47.68045], [12.86828, 47.73684], [12.73148, 47.68942], [12.7241, 47.58574], [12.85299, 47.52952], [12.98946, 47.57681], [12.99737, 47.68045]]], "type": "Polygon"}, "id": "144", "properties": {"colour": "#8c0625ff", "label": "1 of 15 places (6.7 %)"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_8175b1719933771bb637fb7fa62d7f77.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["label"];
+    let aliases = [""];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_8175b1719933771bb637fb7fa62d7f77.addTo(feature_group_7c0910bae79e02437dacaa8905da8104);
+        
+    
+            feature_group_7c0910bae79e02437dacaa8905da8104.addTo(map_60e26b3d87cb3fe6c9ef04a1a466868b);
+        
+    
+    var color_map_f00a31d855ff1be83bec688c0300dc3f = {};
+
+    
+    color_map_f00a31d855ff1be83bec688c0300dc3f.color = d3.scale.threshold()
+              .domain([0.0, 0.013728606638564476, 0.027457213277128953, 0.04118581991569343, 0.054914426554257906, 0.06864303319282239, 0.08237163983138686, 0.09610024646995133, 0.10982885310851581, 0.1235574597470803, 0.13728606638564478, 0.15101467302420923, 0.16474327966277372, 0.1784718863013382, 0.19220049293990266, 0.20592909957846714, 0.21965770621703162, 0.2333863128555961, 0.2471149194941606, 0.26084352613272505, 0.27457213277128956, 0.288300739409854, 0.30202934604841847, 0.315757952686983, 0.32948655932554743, 0.3432151659641119, 0.3569437726026764, 0.37067237924124086, 0.3844009858798053, 0.3981295925183698, 0.4118581991569343, 0.4255868057954988, 0.43931541243406325, 0.4530440190726277, 0.4667726257111922, 0.48050123234975667, 0.4942298389883212, 0.5079584456268856, 0.5216870522654501, 0.5354156589040145, 0.5491442655425791, 0.5628728721811436, 0.576601478819708, 0.5903300854582725, 0.6040586920968369, 0.6177872987354014, 0.631515905373966, 0.6452445120125304, 0.6589731186510949, 0.6727017252896593, 0.6864303319282238, 0.7001589385667883, 0.7138875452053528, 0.7276161518439173, 0.7413447584824817, 0.7550733651210462, 0.7688019717596106, 0.7825305783981752, 0.7962591850367396, 0.8099877916753041, 0.8237163983138686, 0.837445004952433, 0.8511736115909976, 0.864902218229562, 0.8786308248681265, 0.892359431506691, 0.9060880381452554, 0.91981664478382, 0.9335452514223844, 0.9472738580609489, 0.9610024646995133, 0.9747310713380778, 0.9884596779766424, 1.0021882846152068, 1.0159168912537713, 1.029645497892336, 1.0433741045309002, 1.0571027111694649, 1.070831317808029, 1.0845599244465938, 1.0982885310851582, 1.1120171377237227, 1.1257457443622871, 1.1394743510008516, 1.153202957639416, 1.1669315642779805, 1.180660170916545, 1.1943887775551096, 1.2081173841936739, 1.2218459908322385, 1.2355745974708028, 1.2493032041093675, 1.263031810747932, 1.2767604173864964, 1.2904890240250608, 1.3042176306636253, 1.3179462373021897, 1.3316748439407544, 1.3454034505793186, 1.3591320572178833, 1.3728606638564476, 1.3865892704950122, 1.4003178771335767, 1.4140464837721411, 1.4277750904107056, 1.44150369704927, 1.4552323036878345, 1.4689609103263992, 1.4826895169649634, 1.496418123603528, 1.5101467302420923, 1.523875336880657, 1.5376039435192213, 1.551332550157786, 1.5650611567963504, 1.5787897634349148, 1.5925183700734793, 1.6062469767120438, 1.6199755833506082, 1.6337041899891729, 1.6474327966277371, 1.6611614032663018, 1.674890009904866, 1.6886186165434307, 1.7023472231819952, 1.7160758298205596, 1.729804436459124, 1.7435330430976885, 1.757261649736253, 1.7709902563748177, 1.784718863013382, 1.7984474696519466, 1.8121760762905108, 1.8259046829290755, 1.83963328956764, 1.8533618962062044, 1.8670905028447689, 1.8808191094833333, 1.8945477161218978, 1.9082763227604624, 1.9220049293990267, 1.9357335360375914, 1.9494621426761556, 1.9631907493147203, 1.9769193559532847, 1.9906479625918492, 2.0043765692304136, 2.018105175868978, 2.0318337825075425, 2.0455623891461068, 2.059290995784672, 2.0730196024232357, 2.0867482090618004, 2.100476815700365, 2.1142054223389297, 2.127934028977494, 2.141662635616058, 2.155391242254623, 2.1691198488931875, 2.1828484555317518, 2.1965770621703165, 2.2103056688088807, 2.2240342754474454, 2.2377628820860096, 2.2514914887245743, 2.2652200953631385, 2.278948702001703, 2.2926773086402674, 2.306405915278832, 2.3201345219173968, 2.333863128555961, 2.3475917351945252, 2.36132034183309, 2.3750489484716546, 2.3887775551102193, 2.402506161748783, 2.4162347683873477, 2.4299633750259124, 2.443691981664477, 2.4574205883030413, 2.4711491949416056, 2.4848778015801702, 2.498606408218735, 2.512335014857299, 2.526063621495864, 2.539792228134428, 2.5535208347729927, 2.567249441411557, 2.5809780480501217, 2.5947066546886863, 2.6084352613272506, 2.622163867965815, 2.6358924746043795, 2.649621081242944, 2.663349687881509, 2.6770782945200726, 2.6908069011586373, 2.704535507797202, 2.7182641144357667, 2.731992721074331, 2.745721327712895, 2.75944993435146, 2.7731785409900245, 2.7869071476285887, 2.8006357542671534, 2.8143643609057176, 2.8280929675442823, 2.8418215741828465, 2.855550180821411, 2.869278787459976, 2.88300739409854, 2.8967360007371044, 2.910464607375669, 2.9241932140142337, 2.9379218206527984, 2.951650427291362, 2.965379033929927, 2.9791076405684915, 2.992836247207056, 3.0065648538456204, 3.0202934604841847, 3.0340220671227494, 3.047750673761314, 3.0614792803998783, 3.0752078870384425, 3.088936493677007, 3.102665100315572, 3.116393706954136, 3.1301223135927008, 3.143850920231265, 3.1575795268698297, 3.171308133508394, 3.1850367401469586, 3.1987653467855233, 3.2124939534240875, 3.2262225600626517, 3.2399511667012164, 3.253679773339781, 3.2674083799783458, 3.2811369866169096, 3.2948655932554742, 3.308594199894039, 3.3223228065326036, 3.336051413171168, 3.349780019809732, 3.3635086264482967, 3.3772372330868614, 3.3909658397254256, 3.4046944463639903, 3.4184230530025546, 3.4321516596411192, 3.4458802662796835, 3.459608872918248, 3.473337479556813, 3.487066086195377, 3.5007946928339413, 3.514523299472506, 3.5282519061110706, 3.5419805127496353, 3.555709119388199, 3.569437726026764, 3.5831663326653285, 3.596894939303893, 3.6106235459424574, 3.6243521525810216, 3.6380807592195863, 3.651809365858151, 3.665537972496715, 3.67926657913528, 3.692995185773844, 3.706723792412409, 3.720452399050973, 3.7341810056895377, 3.7479096123281024, 3.7616382189666666, 3.775366825605231, 3.7890954322437955, 3.80282403888236, 3.816552645520925, 3.8302812521594887, 3.8440098587980533, 3.857738465436618, 3.8714670720751827, 3.885195678713747, 3.898924285352311, 3.912652891990876, 3.9263814986294405, 3.9401101052680048, 3.9538387119065694, 3.9675673185451337, 3.9812959251836983, 3.9950245318222626, 4.008753138460827, 4.022481745099391, 4.036210351737956, 4.04993895837652, 4.063667565015085, 4.07739617165365, 4.0911247782922135, 4.104853384930779, 4.118581991569344, 4.132310598207907, 4.146039204846471, 4.159767811485036, 4.173496418123601, 4.187225024762165, 4.20095363140073, 4.214682238039295, 4.228410844677859, 4.242139451316423, 4.255868057954988, 4.269596664593552, 4.283325271232116, 4.297053877870681, 4.310782484509246, 4.32451109114781, 4.338239697786375, 4.351968304424939, 4.3656969110635035, 4.379425517702068, 4.393154124340633, 4.406882730979197, 4.420611337617761, 4.434339944256326, 4.448068550894891, 4.4617971575334545, 4.475525764172019, 4.489254370810584, 4.5029829774491485, 4.516711584087713, 4.530440190726277, 4.544168797364842, 4.557897404003406, 4.57162601064197, 4.585354617280535, 4.5990832239190995, 4.612811830557664, 4.626540437196229, 4.6402690438347935, 4.653997650473358, 4.667726257111922, 4.681454863750486, 4.6951834703890505, 4.708912077027615, 4.72264068366618, 4.7363692903047445, 4.750097896943309, 4.763826503581874, 4.7775551102204386, 4.791283716859002, 4.805012323497566, 4.818740930136131, 4.8324695367746955, 4.84619814341326, 4.859926750051825, 4.8736553566903895, 4.887383963328954, 4.901112569967518, 4.914841176606083, 4.928569783244647, 4.942298389883211, 4.956026996521776, 4.9697556031603405, 4.983484209798905, 4.99721281643747, 5.010941423076034, 5.024670029714598, 5.038398636353163, 5.052127242991728, 5.065855849630292, 5.079584456268856, 5.093313062907421, 5.1070416695459855, 5.120770276184549, 5.134498882823114, 5.148227489461679, 5.161956096100243, 5.175684702738808, 5.189413309377373, 5.203141916015937, 5.216870522654501, 5.230599129293065, 5.24432773593163, 5.258056342570194, 5.271784949208759, 5.285513555847324, 5.299242162485888, 5.312970769124453, 5.326699375763018, 5.340427982401581, 5.354156589040145, 5.36788519567871, 5.381613802317275, 5.395342408955839, 5.409071015594404, 5.422799622232969, 5.436528228871533, 5.450256835510097, 5.463985442148662, 5.477714048787226, 5.49144265542579, 5.505171262064355, 5.51889986870292, 5.532628475341484, 5.546357081980049, 5.560085688618613, 5.573814295257177, 5.587542901895742, 5.601271508534307, 5.615000115172871, 5.628728721811435, 5.64245732845, 5.656185935088565, 5.669914541727128, 5.683643148365693, 5.697371755004258, 5.711100361642822, 5.724828968281387, 5.738557574919952, 5.752286181558516, 5.76601478819708, 5.779743394835644, 5.793472001474209, 5.807200608112773, 5.820929214751338, 5.834657821389903, 5.848386428028467, 5.862115034667032, 5.875843641305597, 5.88957224794416, 5.903300854582724, 5.917029461221289, 5.930758067859854, 5.944486674498418, 5.958215281136983, 5.971943887775548, 5.985672494414112, 5.999401101052676, 6.013129707691241, 6.026858314329805, 6.040586920968369, 6.054315527606934, 6.068044134245499, 6.081772740884063, 6.095501347522628, 6.109229954161192, 6.1229585607997565, 6.136687167438321, 6.150415774076885, 6.16414438071545, 6.177872987354014, 6.191601593992579, 6.205330200631144, 6.2190588072697075, 6.232787413908272, 6.246516020546837, 6.2602446271854015, 6.273973233823966, 6.28770184046253, 6.301430447101095, 6.315159053739659, 6.328887660378223, 6.342616267016788, 6.3563448736553525, 6.370073480293917, 6.383802086932482, 6.3975306935710465, 6.411259300209611, 6.424987906848175, 6.438716513486739, 6.4524451201253035, 6.466173726763868, 6.479902333402433, 6.4936309400409975, 6.507359546679562, 6.521088153318127, 6.5348167599566915, 6.548545366595255, 6.562273973233819, 6.576002579872384, 6.5897311865109485, 6.603459793149513, 6.617188399788078, 6.6309170064266425, 6.644645613065207, 6.658374219703771, 6.672102826342336, 6.6858314329809, 6.699560039619464, 6.713288646258029, 6.7270172528965935, 6.740745859535158, 6.754474466173723, 6.768203072812287, 6.781931679450851, 6.795660286089416, 6.809388892727981, 6.823117499366545, 6.836846106005109, 6.850574712643674])
+              .range(['#ffffb2ff', '#ffffb2ff', '#ffffb1ff', '#fffeb0ff', '#fffeafff', '#fffdafff', '#fffdaeff', '#fffdadff', '#fffcadff', '#fffcacff', '#fffbabff', '#fffbabff', '#fffbaaff', '#fffaa9ff', '#fffaa9ff', '#fff9a8ff', '#fff9a7ff', '#fff9a6ff', '#fff8a6ff', '#fff8a5ff', '#fff7a4ff', '#fff7a4ff', '#fff6a3ff', '#fff6a2ff', '#fff6a2ff', '#fff5a1ff', '#fff5a0ff', '#fff4a0ff', '#fff49fff', '#fff49eff', '#fff39dff', '#fff39dff', '#fff29cff', '#fff29bff', '#fff29bff', '#fff19aff', '#fff199ff', '#fff099ff', '#fff098ff', '#ffef97ff', '#ffef97ff', '#ffef96ff', '#ffee95ff', '#ffee94ff', '#ffed94ff', '#ffed93ff', '#ffed92ff', '#ffec92ff', '#ffec91ff', '#ffeb90ff', '#ffeb90ff', '#ffeb8fff', '#ffea8eff', '#ffea8eff', '#ffe98dff', '#ffe98cff', '#ffe98bff', '#ffe88bff', '#ffe88aff', '#ffe789ff', '#ffe789ff', '#ffe688ff', '#ffe687ff', '#ffe687ff', '#ffe586ff', '#ffe585ff', '#ffe485ff', '#ffe484ff', '#ffe483ff', '#ffe382ff', '#ffe382ff', '#ffe281ff', '#ffe280ff', '#ffe280ff', '#ffe17fff', '#ffe17eff', '#ffe07eff', '#ffe07dff', '#ffdf7cff', '#ffdf7cff', '#ffdf7bff', '#ffde7aff', '#ffde79ff', '#ffdd79ff', '#ffdd78ff', '#ffdd77ff', '#ffdc77ff', '#ffdc76ff', '#ffdb75ff', '#ffdb75ff', '#ffdb74ff', '#ffda73ff', '#ffda73ff', '#ffd972ff', '#ffd971ff', '#ffd970ff', '#ffd870ff', '#ffd86fff', '#ffd76eff', '#ffd76eff', '#ffd66dff', '#ffd66cff', '#ffd66cff', '#ffd56bff', '#ffd56aff', '#ffd46aff', '#ffd469ff', '#ffd468ff', '#ffd367ff', '#ffd367ff', '#ffd266ff', '#ffd265ff', '#ffd265ff', '#ffd164ff', '#ffd163ff', '#ffd063ff', '#ffd062ff', '#ffcf61ff', '#ffcf61ff', '#ffcf60ff', '#ffce5fff', '#ffce5eff', '#ffcd5eff', '#ffcd5dff', '#ffcd5cff', '#fecc5cff', '#fecc5cff', '#fecb5bff', '#fecb5bff', '#feca5bff', '#feca5bff', '#fec95aff', '#fec95aff', '#fec85aff', '#fec859ff', '#fec759ff', '#fec759ff', '#fec659ff', '#fec658ff', '#fec558ff', '#fec558ff', '#fec458ff', '#fec457ff', '#fec357ff', '#fec357ff', '#fec257ff', '#fec256ff', '#fec156ff', '#fec156ff', '#fec056ff', '#febf55ff', '#febf55ff', '#febe55ff', '#febe55ff', '#febd54ff', '#febd54ff', '#febc54ff', '#febc54ff', '#febb53ff', '#febb53ff', '#feba53ff', '#feba53ff', '#feb952ff', '#feb952ff', '#feb852ff', '#feb851ff', '#feb751ff', '#feb751ff', '#feb651ff', '#feb650ff', '#feb550ff', '#feb550ff', '#feb450ff', '#feb44fff', '#feb34fff', '#feb34fff', '#feb24fff', '#feb24eff', '#feb14eff', '#feb14eff', '#feb04eff', '#feb04dff', '#feaf4dff', '#feaf4dff', '#feae4dff', '#feae4cff', '#fead4cff', '#fead4cff', '#feac4cff', '#feac4bff', '#feab4bff', '#feab4bff', '#feaa4bff', '#feaa4aff', '#fea94aff', '#fea94aff', '#fea84aff', '#fea849ff', '#fea749ff', '#fea749ff', '#fea648ff', '#fea648ff', '#fea548ff', '#fea548ff', '#fea447ff', '#fea447ff', '#fea347ff', '#fea347ff', '#fea246ff', '#fea246ff', '#fea146ff', '#fea146ff', '#fea045ff', '#fea045ff', '#fe9f45ff', '#fe9f45ff', '#fe9e44ff', '#fe9e44ff', '#fe9d44ff', '#fe9d44ff', '#fe9c43ff', '#fe9c43ff', '#fe9b43ff', '#fe9a43ff', '#fe9a42ff', '#fe9942ff', '#fe9942ff', '#fe9842ff', '#fe9841ff', '#fe9741ff', '#fe9741ff', '#fe9640ff', '#fe9640ff', '#fe9540ff', '#fe9540ff', '#fe943fff', '#fe943fff', '#fe933fff', '#fe933fff', '#fe923eff', '#fe923eff', '#fe913eff', '#fe913eff', '#fe903dff', '#fe903dff', '#fe8f3dff', '#fe8f3dff', '#fe8e3cff', '#fe8e3cff', '#fd8d3cff', '#fd8d3cff', '#fd8c3bff', '#fd8b3bff', '#fd8b3bff', '#fd8a3bff', '#fd893aff', '#fd893aff', '#fd883aff', '#fd873aff', '#fc873aff', '#fc8639ff', '#fc8539ff', '#fc8539ff', '#fc8439ff', '#fc8338ff', '#fc8338ff', '#fc8238ff', '#fc8238ff', '#fc8138ff', '#fb8037ff', '#fb8037ff', '#fb7f37ff', '#fb7e37ff', '#fb7e36ff', '#fb7d36ff', '#fb7c36ff', '#fb7c36ff', '#fb7b36ff', '#fb7a35ff', '#fa7a35ff', '#fa7935ff', '#fa7835ff', '#fa7834ff', '#fa7734ff', '#fa7634ff', '#fa7634ff', '#fa7534ff', '#fa7433ff', '#f97433ff', '#f97333ff', '#f97233ff', '#f97232ff', '#f97132ff', '#f97032ff', '#f97032ff', '#f96f31ff', '#f96e31ff', '#f96e31ff', '#f86d31ff', '#f86c31ff', '#f86c30ff', '#f86b30ff', '#f86a30ff', '#f86a30ff', '#f8692fff', '#f8682fff', '#f8682fff', '#f7672fff', '#f7662fff', '#f7662eff', '#f7652eff', '#f7642eff', '#f7642eff', '#f7632dff', '#f7622dff', '#f7622dff', '#f7612dff', '#f6612dff', '#f6602cff', '#f65f2cff', '#f65f2cff', '#f65e2cff', '#f65d2bff', '#f65d2bff', '#f65c2bff', '#f65b2bff', '#f55b2aff', '#f55a2aff', '#f5592aff', '#f5592aff', '#f5582aff', '#f55729ff', '#f55729ff', '#f55629ff', '#f55529ff', '#f55528ff', '#f45428ff', '#f45328ff', '#f45328ff', '#f45228ff', '#f45127ff', '#f45127ff', '#f45027ff', '#f44f27ff', '#f44f26ff', '#f44e26ff', '#f34d26ff', '#f34d26ff', '#f34c26ff', '#f34b25ff', '#f34b25ff', '#f34a25ff', '#f34925ff', '#f34924ff', '#f34824ff', '#f24724ff', '#f24724ff', '#f24624ff', '#f24523ff', '#f24523ff', '#f24423ff', '#f24323ff', '#f24322ff', '#f24222ff', '#f24122ff', '#f14122ff', '#f14021ff', '#f14021ff', '#f13f21ff', '#f13e21ff', '#f13e21ff', '#f13d20ff', '#f13c20ff', '#f13c20ff', '#f03b20ff', '#f03a20ff', '#ef3a20ff', '#ee3920ff', '#ed3920ff', '#ec3820ff', '#eb3820ff', '#ea3820ff', '#e93720ff', '#e93720ff', '#e83620ff', '#e73620ff', '#e63520ff', '#e53520ff', '#e43420ff', '#e33420ff', '#e23320ff', '#e13320ff', '#e03220ff', '#e03221ff', '#df3121ff', '#de3121ff', '#dd3021ff', '#dc3021ff', '#db2f21ff', '#da2f21ff', '#d92f21ff', '#d82e21ff', '#d72e21ff', '#d72d21ff', '#d62d21ff', '#d52c21ff', '#d42c21ff', '#d32b21ff', '#d22b21ff', '#d12a21ff', '#d02a21ff', '#cf2921ff', '#ce2921ff', '#ce2821ff', '#cd2822ff', '#cc2722ff', '#cb2722ff', '#ca2622ff', '#c92622ff', '#c82522ff', '#c72522ff', '#c62522ff', '#c52422ff', '#c52422ff', '#c42322ff', '#c32322ff', '#c22222ff', '#c12222ff', '#c02122ff', '#bf2122ff', '#be2022ff', '#bd2022ff', '#bc1f22ff', '#bb1f22ff', '#bb1e23ff', '#ba1e23ff', '#b91d23ff', '#b81d23ff', '#b71c23ff', '#b61c23ff', '#b51c23ff', '#b41b23ff', '#b31b23ff', '#b21a23ff', '#b21a23ff', '#b11923ff', '#b01923ff', '#af1823ff', '#ae1823ff', '#ad1723ff', '#ac1723ff', '#ab1623ff', '#aa1623ff', '#a91523ff', '#a91523ff', '#a81424ff', '#a71424ff', '#a61324ff', '#a51324ff', '#a41224ff', '#a31224ff', '#a21224ff', '#a11124ff', '#a01124ff', '#a01024ff', '#9f1024ff', '#9e0f24ff', '#9d0f24ff', '#9c0e24ff', '#9b0e24ff', '#9a0d24ff', '#990d24ff', '#980c24ff', '#970c24ff', '#970b24ff', '#960b24ff', '#950a25ff', '#940a25ff', '#930925ff', '#920925ff', '#910925ff', '#900825ff', '#8f0825ff', '#8e0725ff', '#8e0725ff', '#8d0625ff', '#8c0625ff', '#8b0525ff', '#8a0525ff', '#890425ff', '#880425ff', '#870325ff', '#860325ff', '#850225ff', '#850225ff', '#840125ff', '#830126ff', '#820026ff', '#810026ff', '#800026ff']);
+    
+
+    color_map_f00a31d855ff1be83bec688c0300dc3f.x = d3.scale.linear()
+              .domain([0.0, 6.850574712643674])
+              .range([0, 450 - 50]);
+
+    color_map_f00a31d855ff1be83bec688c0300dc3f.legend = L.control({position: 'topright'});
+    color_map_f00a31d855ff1be83bec688c0300dc3f.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_f00a31d855ff1be83bec688c0300dc3f.legend.addTo(map_60e26b3d87cb3fe6c9ef04a1a466868b);
+
+    color_map_f00a31d855ff1be83bec688c0300dc3f.xAxis = d3.svg.axis()
+        .scale(color_map_f00a31d855ff1be83bec688c0300dc3f.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([0.0, 1.7126436781609184, 3.425287356321837, 5.137931034482755, 6.850574712643674]);
+
+    color_map_f00a31d855ff1be83bec688c0300dc3f.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_f00a31d855ff1be83bec688c0300dc3f.g = color_map_f00a31d855ff1be83bec688c0300dc3f.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_f00a31d855ff1be83bec688c0300dc3f.g.selectAll("rect")
+        .data(color_map_f00a31d855ff1be83bec688c0300dc3f.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_f00a31d855ff1be83bec688c0300dc3f.x(color_map_f00a31d855ff1be83bec688c0300dc3f.color.domain()[i - 1]) : color_map_f00a31d855ff1be83bec688c0300dc3f.x.range()[0],
+            x1: i < color_map_f00a31d855ff1be83bec688c0300dc3f.color.domain().length ? color_map_f00a31d855ff1be83bec688c0300dc3f.x(color_map_f00a31d855ff1be83bec688c0300dc3f.color.domain()[i]) : color_map_f00a31d855ff1be83bec688c0300dc3f.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_f00a31d855ff1be83bec688c0300dc3f.g.call(color_map_f00a31d855ff1be83bec688c0300dc3f.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("Matching places (%)");
+    
+            var feature_group_865c5a7e35afaf1f8bed8d2df4b3ee0d = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_150ddcba2726de09852a56131b0ac59a = L.heatLayer(
+                [[48.063926, 9.611773, 0.5], [48.004849, 9.657495, 0.5], [47.915677, 7.699564, 0.5], [48.797568, 8.438156, 0.5], [48.771372, 8.73361, 0.5], [48.688772, 8.688173, 0.5], [48.749188, 8.551041, 0.5], [48.43255, 8.321197, 0.5], [48.58863, 9.704166, 0.5], [48.602392, 9.799193, 0.5], [49.220712, 9.228285, 0.5], [49.240303, 9.103117, 0.5], [49.228198, 9.163305, 0.5], [49.205086, 8.647946, 0.5], [49.219375, 8.652877, 0.5], [47.731696, 7.556809, 0.5], [49.490973, 9.773085, 0.5], [48.451924, 8.238319, 0.5], [48.428963, 8.205832, 0.5], [48.474171, 8.222378, 0.5], [48.813175, 8.305325, 0.5], [47.92251, 9.751276, 0.5], [47.908416, 9.896525, 0.5], [48.493051, 9.400021, 0.5], [48.022026, 8.530554, 0.5], [48.013864, 9.499183, 0.5], [48.803613, 9.21761, 0.5], [48.457745, 8.900573, 0.5], [47.552535, 7.948758, 0.5], [48.403744, 8.777657, 0.5], [50.265911, 10.081545, 0.5], [50.310422, 9.790706, 0.5], [50.199823, 10.078935, 0.5], [47.746023, 11.462626, 0.5], [47.759148, 11.563912, 0.5], [50.043667, 11.667129, 0.5], [47.725886, 12.876699, 0.5], [49.174806, 12.854868, 0.5], [50.341213, 10.778713, 0.5], [47.690984, 10.996604, 0.5], [47.66653, 11.051047, 0.5], [50.366215, 11.644155, 0.5], [48.9363, 12.041619, 0.5], [48.825699, 11.780399, 0.5], [50.10147, 10.999853, 0.5], [47.560127, 9.667943, 0.5], [47.712577, 11.725573, 0.5], [49.502758, 10.4192, 0.5], [47.506738, 10.370607, 0.5], [47.502737, 10.383837, 0.5], [48.351663, 13.310922, 0.5], [48.453782, 13.196937, 0.5], [48.429859, 13.187529, 0.5], [48.499926, 13.314913, 0.5], [50.299384, 10.467271, 0.5], [50.316026, 10.223938, 0.5], [50.322861, 10.216904, 0.5], [47.863583, 12.010474, 0.5], [47.908709, 12.298659, 0.5], [47.773292, 12.008173, 0.5], [48.444071, 13.089951, 0.5], [49.978772, 12.444028, 0.5], [47.875068, 10.221332, 0.5], [48.002989, 10.592777, 0.5], [50.015409, 12.015655, 0.5], [51.515956, 13.394139, 0.5], [52.788194, 14.031047, 0.5], [52.292978, 14.062758, 0.5], [52.256475, 14.047142, 0.5], [52.140642, 12.586743, 0.5], [52.954958, 11.948256, 0.5], [50.623014, 9.509294, 0.5], [50.867805, 9.706008, 0.5], [50.228406, 8.61299, 0.5], [51.643844, 9.453624, 0.5], [51.31399, 9.434855, 0.5], [50.29812, 8.265932, 0.5], [50.227786, 9.348206, 0.5], [50.293132, 9.366161, 0.5], [50.143796, 8.5018, 0.5], [50.753161, 8.495525, 0.5], [49.743868, 9.005106, 0.5], [50.140276, 8.069825, 0.5], [51.052069, 9.175326, 0.5], [51.38002, 9.017086, 0.5], [51.119966, 9.124808, 0.5], [51.272078, 9.960926, 0.5], [50.363379, 8.734962, 0.5], [50.180878, 8.741149, 0.5], [50.41596, 8.979703, 0.5], [53.770508, 11.47265, 0.5], [54.106684, 11.89935, 0.5], [54.109956, 12.65907, 0.5], [53.180788, 8.008329, 0.5], [53.624828, 8.841305, 0.5], [51.880275, 10.560048, 0.5], [52.302515, 7.159614, 0.5], [51.809877, 10.236863, 0.5], [51.626737, 10.46544, 0.5], [51.594452, 10.552027, 0.5], [52.197773, 9.463755, 0.5], [51.985504, 9.262908, 0.5], [52.865924, 9.693984, 0.5], [52.236042, 11.064618, 0.5], [52.063403, 10.007627, 0.5], [52.43902, 9.216116, 0.5], [51.870567, 10.024463, 0.5], [52.319617, 8.343951, 0.5], [52.156471, 8.045253, 0.5], [52.100739, 8.08725, 0.5], [52.108934, 8.160784, 0.5], [52.2407, 9.105939, 0.5], [52.339433, 9.374996, 0.5], [53.080198, 10.575419, 0.5], [52.834094, 10.678449, 0.5], [50.685699, 7.152891, 0.5], [50.556858, 6.765111, 0.5], [51.191414, 8.310599, 0.5], [51.736124, 9.017025, 0.5], [52.084067, 8.747019, 0.5], [51.893841, 8.975077, 0.5], [52.240353, 8.818308, 0.5], [52.205258, 8.805514, 0.5], [52.288697, 8.53208, 0.5], [51.782587, 8.81877, 0.5], [51.517257, 8.697601, 0.5], [50.643591, 7.229126, 0.5], [51.049858, 8.392854, 0.5], [50.927285, 8.41223, 0.5], [51.585642, 8.164329, 0.5], [51.63185, 8.361422, 0.5], [51.710396, 8.333927, 0.5], [50.505671, 7.285185, 0.5], [50.545218, 7.120457, 0.5], [50.558406, 7.221008, 0.5], [49.460397, 8.169191, 0.5], [49.844515, 7.861839, 0.5], [49.810706, 7.842332, 0.5], [49.7838, 7.654164, 0.5], [50.070698, 7.034605, 0.5], [50.515502, 7.306432, 0.5], [50.204206, 7.631113, 0.5], [50.33497, 7.712321, 0.5], [49.100366, 7.999155, 0.5], [50.651469, 7.950685, 0.5], [50.61039, 12.682933, 0.5], [51.545194, 14.721746, 0.5], [51.144619, 12.640283, 0.5], [51.59479, 12.584581, 0.5], [50.851891, 13.943289, 0.5], [50.917397, 14.154659, 0.5], [50.223255, 12.312457, 0.5], [50.282643, 12.238262, 0.5], [51.208095, 11.585379, 0.5], [51.133545, 11.719569, 0.5], [51.729271, 11.120804, 0.5], [51.299231, 12.069945, 0.5], [51.387158, 11.867012, 0.5], [52.004216, 11.725182, 0.5], [51.683995, 12.732596, 0.5], [53.920431, 10.695909, 0.5], [53.918819, 9.882266, 0.5], [53.937059, 10.304193, 0.5], [53.810046, 10.373196, 0.5], [50.876041, 10.515927, 0.5], [50.930222, 12.010908, 0.5], [50.274785, 10.799674, 0.5], [51.357318, 11.100746, 0.5], [50.916378, 11.867215, 0.5], [50.448007, 11.640131, 0.5], [50.68475, 11.261585, 0.5], [51.106802, 10.649621, 0.5], [51.153642, 10.838775, 0.5], [50.815769, 10.349155, 0.5], [50.811679, 10.231992, 0.5], [50.899497, 11.283174, 0.5], [51.087021, 11.623832, 0.5]],
+                {
+  "minOpacity": 0.25,
+  "maxZoom": 6,
+  "radius": 14,
+  "blur": 16,
+}
+            );
+        
+    
+            heat_map_150ddcba2726de09852a56131b0ac59a.addTo(feature_group_865c5a7e35afaf1f8bed8d2df4b3ee0d);
+        
+    
+            var feature_group_0f232c48852d34a433a611a834222579 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_e87cbaa80657b7d66d17771716c8111f_pointToLayer(feature, latlng) {
+            var opts = {
+  "stroke": true,
+  "color": "#c0392b",
+  "weight": 1,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#c0392b",
+  "fillOpacity": 0.7,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 4,
+};
+            
+            return new L.CircleMarker(latlng, opts)
+        }
+
+        function geo_json_e87cbaa80657b7d66d17771716c8111f_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_e87cbaa80657b7d66d17771716c8111f = L.geoJson(null, {
+                onEachFeature: geo_json_e87cbaa80657b7d66d17771716c8111f_onEachFeature,
+            
+                pointToLayer: geo_json_e87cbaa80657b7d66d17771716c8111f_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_e87cbaa80657b7d66d17771716c8111f_add (data) {
+            geo_json_e87cbaa80657b7d66d17771716c8111f
+                .addData(data);
+        }
+            geo_json_e87cbaa80657b7d66d17771716c8111f_add({"features": [{"geometry": {"coordinates": [9.611773, 48.063926], "type": "Point"}, "properties": {"district": "Biberach", "kfz_code": "BC", "municipality": "Bad Buchau", "name": "Bad Buchau", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.657495, 48.004849], "type": "Point"}, "properties": {"district": "Biberach", "kfz_code": "BC", "municipality": "Bad Schussenried", "name": "Bad Schussenried", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [7.699564, 47.915677], "type": "Point"}, "properties": {"district": "Breisgau-Hochschwarzwald", "kfz_code": "FR", "municipality": "Bad Krozingen", "name": "Bad Krozingen", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.438156, 48.797568], "type": "Point"}, "properties": {"district": "Calw", "kfz_code": "CW", "municipality": "Bad Herrenalb", "name": "Bad Herrenalb", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.73361, 48.771372], "type": "Point"}, "properties": {"district": "Calw", "kfz_code": "CW", "municipality": "Bad Liebenzell", "name": "Bad Liebenzell", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.688173, 48.688772], "type": "Point"}, "properties": {"district": "Calw", "kfz_code": "CW", "municipality": "Bad Teinach-Zavelstein", "name": "Bad Teinach", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.551041, 48.749188], "type": "Point"}, "properties": {"district": "Calw", "kfz_code": "CW", "municipality": "Bad Wildbad", "name": "Bad Wildbad", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.321197, 48.43255], "type": "Point"}, "properties": {"district": "Freudenstadt", "kfz_code": "FDS", "municipality": "Bad Rippoldsau-Schapbach", "name": "Bad Rippoldsau", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.704166, 48.58863], "type": "Point"}, "properties": {"district": "G\u00f6ppingen", "kfz_code": "GP", "municipality": "Bad Ditzenbach", "name": "Bad Ditzenbach", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.799193, 48.602392], "type": "Point"}, "properties": {"district": "G\u00f6ppingen", "kfz_code": "GP", "municipality": "Bad \u00dcberkingen", "name": "Bad \u00dcberkingen", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.228285, 49.220712], "type": "Point"}, "properties": {"district": "Heilbronn", "kfz_code": "HN", "municipality": "Bad Friedrichshall", "name": "Bad Friedrichshall", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.103117, 49.240303], "type": "Point"}, "properties": {"district": "Heilbronn", "kfz_code": "HN", "municipality": "Bad Rappenau", "name": "Bad Rappenau", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.163305, 49.228198], "type": "Point"}, "properties": {"district": "Heilbronn", "kfz_code": "HN", "municipality": "Bad Wimpfen", "name": "Bad Wimpfen", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.647946, 49.205086], "type": "Point"}, "properties": {"district": "Karlsruhe", "kfz_code": "KA", "municipality": "Bad Sch\u00f6nborn", "name": "Bad Langenbr\u00fccken", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.652877, 49.219375], "type": "Point"}, "properties": {"district": "Karlsruhe", "kfz_code": "KA", "municipality": "Bad Sch\u00f6nborn", "name": "Bad Mingolsheim", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [7.556809, 47.731696], "type": "Point"}, "properties": {"district": "L\u00f6rrach", "kfz_code": "L\u00d6", "municipality": "Bad Bellingen", "name": "Bad Bellingen", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.773085, 49.490973], "type": "Point"}, "properties": {"district": "Main-Tauber-Kreis", "kfz_code": "TBB", "municipality": "Bad Mergentheim", "name": "Bad Mergentheim", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.238319, 48.451924], "type": "Point"}, "properties": {"district": "Ortenaukreis", "kfz_code": "OG", "municipality": "Bad Peterstal-Griesbach", "name": "Bad Griesbach", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.205832, 48.428963], "type": "Point"}, "properties": {"district": "Ortenaukreis", "kfz_code": "OG", "municipality": "Bad Peterstal-Griesbach", "name": "Bad Peterstal", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.222378, 48.474171], "type": "Point"}, "properties": {"district": "Ortenaukreis", "kfz_code": "OG", "municipality": "Oppenau", "name": "Bad Antogast", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.305325, 48.813175], "type": "Point"}, "properties": {"district": "Rastatt", "kfz_code": "RA", "municipality": "Gaggenau", "name": "Bad Rotenfels", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.751276, 47.92251], "type": "Point"}, "properties": {"district": "Ravensburg", "kfz_code": "RV", "municipality": "Bad Waldsee", "name": "Bad Waldsee", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.896525, 47.908416], "type": "Point"}, "properties": {"district": "Ravensburg", "kfz_code": "RV", "municipality": "Bad Wurzach", "name": "Bad Wurzach", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.400021, 48.493051], "type": "Point"}, "properties": {"district": "Reutlingen", "kfz_code": "RT", "municipality": "Bad Urach", "name": "Bad Urach", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.530554, 48.022026], "type": "Point"}, "properties": {"district": "Schwarzwald-Baar-Kreis", "kfz_code": "VS", "municipality": "Bad D\u00fcrrheim", "name": "Bad D\u00fcrrheim", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.499183, 48.013864], "type": "Point"}, "properties": {"district": "Sigmaringen", "kfz_code": "SIG", "municipality": "Bad Saulgau", "name": "Bad Saulgau", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.21761, 48.803613], "type": "Point"}, "properties": {"district": "Stuttgart", "kfz_code": "S", "municipality": "Stuttgart", "name": "Bad Cannstatt", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.900573, 48.457745], "type": "Point"}, "properties": {"district": "T\u00fcbingen", "kfz_code": "T\u00dc", "municipality": "Rottenburg am Neckar", "name": "Bad Niedernau", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [7.948758, 47.552535], "type": "Point"}, "properties": {"district": "Waldshut", "kfz_code": "WT", "municipality": "Bad S\u00e4ckingen", "name": "Bad S\u00e4ckingen", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.777657, 48.403744], "type": "Point"}, "properties": {"district": "Zollernalbkreis", "kfz_code": "BL", "municipality": "Haigerloch", "name": "Bad Imnau", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [10.081545, 50.265911], "type": "Point"}, "properties": {"district": "Bad Kissingen", "kfz_code": "KG", "municipality": "Bad Bocklet", "name": "Bad Bocklet", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [9.790706, 50.310422], "type": "Point"}, "properties": {"district": "Bad Kissingen", "kfz_code": "KG", "municipality": "Bad Br\u00fcckenau", "name": "Bad Br\u00fcckenau", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.078935, 50.199823], "type": "Point"}, "properties": {"district": "Bad Kissingen", "kfz_code": "KG", "municipality": "Bad Kissingen", "name": "Bad Kissingen", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.462626, 47.746023], "type": "Point"}, "properties": {"district": "Bad T\u00f6lz-Wolfratshausen", "kfz_code": "T\u00d6L", "municipality": "Bad Heilbrunn", "name": "Bad Heilbrunn", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.563912, 47.759148], "type": "Point"}, "properties": {"district": "Bad T\u00f6lz-Wolfratshausen", "kfz_code": "T\u00d6L", "municipality": "Bad T\u00f6lz", "name": "Bad T\u00f6lz", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.667129, 50.043667], "type": "Point"}, "properties": {"district": "Bayreuth", "kfz_code": "BT", "municipality": "Bad Berneck i.Fichtelgebirge", "name": "Bad Berneck i.Fichtelgebirge", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.876699, 47.725886], "type": "Point"}, "properties": {"district": "Berchtesgadener Land", "kfz_code": "BGL", "municipality": "Bad Reichenhall", "name": "Bad Reichenhall", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.854868, 49.174806], "type": "Point"}, "properties": {"district": "Cham", "kfz_code": "CHA", "municipality": "Bad K\u00f6tzting", "name": "Bad K\u00f6tzting", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.778713, 50.341213], "type": "Point"}, "properties": {"district": "Coburg", "kfz_code": "CO", "municipality": "Bad Rodach", "name": "Bad Rodach", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.996604, 47.690984], "type": "Point"}, "properties": {"district": "Garmisch-Partenkirchen", "kfz_code": "GAP", "municipality": "Bad Bayersoien", "name": "Bad Bayersoien", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.051047, 47.66653], "type": "Point"}, "properties": {"district": "Garmisch-Partenkirchen", "kfz_code": "GAP", "municipality": "Bad Kohlgrub", "name": "Bad Kohlgrub", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.644155, 50.366215], "type": "Point"}, "properties": {"district": "Hof", "kfz_code": "HO", "municipality": "Bad Steben", "name": "Bad Steben", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.041619, 48.9363], "type": "Point"}, "properties": {"district": "Kelheim", "kfz_code": "KEH", "municipality": "Bad Abbach", "name": "Bad Abbach", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.780399, 48.825699], "type": "Point"}, "properties": {"district": "Kelheim", "kfz_code": "KEH", "municipality": "Neustadt a.d.Donau", "name": "Bad G\u00f6gging", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.999853, 50.10147], "type": "Point"}, "properties": {"district": "Lichtenfels", "kfz_code": "LIF", "municipality": "Bad Staffelstein", "name": "Bad Staffelstein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [9.667943, 47.560127], "type": "Point"}, "properties": {"district": "Lindau (Bodensee)", "kfz_code": "LI", "municipality": "Lindau (Bodensee)", "name": "Bad Schachen", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.725573, 47.712577], "type": "Point"}, "properties": {"district": "Miesbach", "kfz_code": "MB", "municipality": "Bad Wiessee", "name": "Bad Wiessee", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.4192, 49.502758], "type": "Point"}, "properties": {"district": "Neustadt a.d.Aisch-Bad Windsheim", "kfz_code": "NEA", "municipality": "Bad Windsheim", "name": "Bad Windsheim", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.370607, 47.506738], "type": "Point"}, "properties": {"district": "Oberallg\u00e4u", "kfz_code": "OA", "municipality": "Bad Hindelang", "name": "Bad Hindelang", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.383837, 47.502737], "type": "Point"}, "properties": {"district": "Oberallg\u00e4u", "kfz_code": "OA", "municipality": "Bad Hindelang", "name": "Bad Oberdorf", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [13.310922, 48.351663], "type": "Point"}, "properties": {"district": "Passau", "kfz_code": "PA", "municipality": "Bad F\u00fcssing", "name": "Bad F\u00fcssing", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [13.196937, 48.453782], "type": "Point"}, "properties": {"district": "Passau", "kfz_code": "PA", "municipality": "Bad Griesbach i.Rottal", "name": "Bad Griesbach i.Rottal", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [13.187529, 48.429859], "type": "Point"}, "properties": {"district": "Passau", "kfz_code": "PA", "municipality": "Bad Griesbach i.Rottal", "name": "Bad Griesbach-Therme", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [13.314913, 48.499926], "type": "Point"}, "properties": {"district": "Passau", "kfz_code": "PA", "municipality": "F\u00fcrstenzell", "name": "Bad H\u00f6henstadt", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.467271, 50.299384], "type": "Point"}, "properties": {"district": "Rh\u00f6n-Grabfeld", "kfz_code": "NES", "municipality": "Bad K\u00f6nigshofen i.Grabfeld", "name": "Bad K\u00f6nigshofen i.Grabfeld", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.223938, 50.316026], "type": "Point"}, "properties": {"district": "Rh\u00f6n-Grabfeld", "kfz_code": "NES", "municipality": "Bad Neustadt a.d.Saale", "name": "Bad Neuhaus", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.216904, 50.322861], "type": "Point"}, "properties": {"district": "Rh\u00f6n-Grabfeld", "kfz_code": "NES", "municipality": "Bad Neustadt a.d.Saale", "name": "Bad Neustadt a.d.Saale", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.010474, 47.863583], "type": "Point"}, "properties": {"district": "Rosenheim", "kfz_code": "RO", "municipality": "Bad Aibling", "name": "Bad Aibling", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.298659, 47.908709], "type": "Point"}, "properties": {"district": "Rosenheim", "kfz_code": "RO", "municipality": "Bad Endorf", "name": "Bad Endorf", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.008173, 47.773292], "type": "Point"}, "properties": {"district": "Rosenheim", "kfz_code": "RO", "municipality": "Bad Feilnbach", "name": "Bad Feilnbach", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [13.089951, 48.444071], "type": "Point"}, "properties": {"district": "Rottal-Inn", "kfz_code": "PAN", "municipality": "Bad Birnbach", "name": "Bad Birnbach", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.444028, 49.978772], "type": "Point"}, "properties": {"district": "Tirschenreuth", "kfz_code": "TIR", "municipality": "Bad Neualbenreuth", "name": "Bad Neualbenreuth", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.221332, 47.875068], "type": "Point"}, "properties": {"district": "Unterallg\u00e4u", "kfz_code": "MN", "municipality": "Bad Gr\u00f6nenbach", "name": "Bad Gr\u00f6nenbach", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.592777, 48.002989], "type": "Point"}, "properties": {"district": "Unterallg\u00e4u", "kfz_code": "MN", "municipality": "Bad W\u00f6rishofen", "name": "Bad W\u00f6rishofen", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.015655, 50.015409], "type": "Point"}, "properties": {"district": "Wunsiedel i.Fichtelgebirge", "kfz_code": "WUN", "municipality": "Bad Alexandersbad", "name": "Bad Alexandersbad", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [13.394139, 51.515956], "type": "Point"}, "properties": {"district": "Elbe-Elster", "kfz_code": "EE", "municipality": "Bad Liebenwerda", "name": "Bad Liebenwerda", "state": "Brandenburg"}, "type": "Feature"}, {"geometry": {"coordinates": [14.031047, 52.788194], "type": "Point"}, "properties": {"district": "M\u00e4rkisch-Oderland", "kfz_code": "MOL", "municipality": "Bad Freienwalde (Oder)", "name": "Bad Freienwalde (Oder)", "state": "Brandenburg"}, "type": "Feature"}, {"geometry": {"coordinates": [14.062758, 52.292978], "type": "Point"}, "properties": {"district": "Oder-Spree", "kfz_code": "LOS", "municipality": "Bad Saarow", "name": "Bad Saarow", "state": "Brandenburg"}, "type": "Feature"}, {"geometry": {"coordinates": [14.047142, 52.256475], "type": "Point"}, "properties": {"district": "Oder-Spree", "kfz_code": "LOS", "municipality": "Bad Saarow", "name": "Bad Saarow-Strand", "state": "Brandenburg"}, "type": "Feature"}, {"geometry": {"coordinates": [12.586743, 52.140642], "type": "Point"}, "properties": {"district": "Potsdam-Mittelmark", "kfz_code": "PM", "municipality": "Bad Belzig", "name": "Bad Belzig", "state": "Brandenburg"}, "type": "Feature"}, {"geometry": {"coordinates": [11.948256, 52.954958], "type": "Point"}, "properties": {"district": "Prignitz", "kfz_code": "PR", "municipality": "Bad Wilsnack", "name": "Bad Wilsnack", "state": "Brandenburg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.509294, 50.623014], "type": "Point"}, "properties": {"district": "Fulda", "kfz_code": "FD", "municipality": "Bad Salzschlirf", "name": "Bad Salzschlirf", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.706008, 50.867805], "type": "Point"}, "properties": {"district": "Hersfeld-Rotenburg", "kfz_code": "HEF", "municipality": "Bad Hersfeld", "name": "Bad Hersfeld", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.61299, 50.228406], "type": "Point"}, "properties": {"district": "Hochtaunuskreis", "kfz_code": "HG", "municipality": "Bad Homburg v.d.H\u00f6he", "name": "Bad Homburg v.d.H\u00f6he", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.453624, 51.643844], "type": "Point"}, "properties": {"district": "Kassel", "kfz_code": "KS", "municipality": "Bad Karlshafen", "name": "Bad Karlshafen", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.434855, 51.31399], "type": "Point"}, "properties": {"district": "Kassel", "kfz_code": "KS", "municipality": "Kassel", "name": "Bad Wilhelmsh\u00f6he", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.265932, 50.29812], "type": "Point"}, "properties": {"district": "Limburg-Weilburg", "kfz_code": "LM", "municipality": "Bad Camberg", "name": "Bad Camberg", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.348206, 50.227786], "type": "Point"}, "properties": {"district": "Main-Kinzig-Kreis", "kfz_code": "MKK", "municipality": "Bad Orb", "name": "Bad Orb", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.366161, 50.293132], "type": "Point"}, "properties": {"district": "Main-Kinzig-Kreis", "kfz_code": "MKK", "municipality": "Bad Soden-Salm\u00fcnster", "name": "Bad Soden", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.5018, 50.143796], "type": "Point"}, "properties": {"district": "Main-Taunus-Kreis", "kfz_code": "MTK", "municipality": "Bad Soden am Taunus", "name": "Bad Soden am Taunus", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.495525, 50.753161], "type": "Point"}, "properties": {"district": "Marburg-Biedenkopf", "kfz_code": "MR", "municipality": "Bad Endbach", "name": "Bad Endbach", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.005106, 49.743868], "type": "Point"}, "properties": {"district": "Odenwaldkreis", "kfz_code": "ERB", "municipality": "Bad K\u00f6nig", "name": "Bad K\u00f6nig", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.069825, 50.140276], "type": "Point"}, "properties": {"district": "Rheingau-Taunus-Kreis", "kfz_code": "R\u00dcD", "municipality": "Bad Schwalbach", "name": "Bad Schwalbach", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.175326, 51.052069], "type": "Point"}, "properties": {"district": "Schwalm-Eder-Kreis", "kfz_code": "HR", "municipality": "Bad Zwesten", "name": "Bad Zwesten", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.017086, 51.38002], "type": "Point"}, "properties": {"district": "Waldeck-Frankenberg", "kfz_code": "KB", "municipality": "Bad Arolsen", "name": "Bad Arolsen", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.124808, 51.119966], "type": "Point"}, "properties": {"district": "Waldeck-Frankenberg", "kfz_code": "KB", "municipality": "Bad Wildungen", "name": "Bad Wildungen", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.960926, 51.272078], "type": "Point"}, "properties": {"district": "Werra-Mei\u00dfner-Kreis", "kfz_code": "ESW", "municipality": "Bad Sooden-Allendorf", "name": "Bad Sooden", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.734962, 50.363379], "type": "Point"}, "properties": {"district": "Wetteraukreis", "kfz_code": "FB", "municipality": "Bad Nauheim", "name": "Bad Nauheim", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.741149, 50.180878], "type": "Point"}, "properties": {"district": "Wetteraukreis", "kfz_code": "FB", "municipality": "Bad Vilbel", "name": "Bad Vilbel", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.979703, 50.41596], "type": "Point"}, "properties": {"district": "Wetteraukreis", "kfz_code": "FB", "municipality": "Nidda", "name": "Bad Salzhausen", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.47265, 53.770508], "type": "Point"}, "properties": {"district": "Nordwestmecklenburg", "kfz_code": "NWM", "municipality": "Bad Kleinen", "name": "Bad Kleinen", "state": "Mecklenburg-Vorpommern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.89935, 54.106684], "type": "Point"}, "properties": {"district": "Rostock", "kfz_code": "LRO", "municipality": "Bad Doberan", "name": "Bad Doberan", "state": "Mecklenburg-Vorpommern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.65907, 54.109956], "type": "Point"}, "properties": {"district": "Vorpommern-R\u00fcgen", "kfz_code": "VR", "municipality": "Bad S\u00fclze", "name": "Bad S\u00fclze", "state": "Mecklenburg-Vorpommern"}, "type": "Feature"}, {"geometry": {"coordinates": [8.008329, 53.180788], "type": "Point"}, "properties": {"district": "Ammerland", "kfz_code": "WST", "municipality": "Bad Zwischenahn", "name": "Bad Zwischenahn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.841305, 53.624828], "type": "Point"}, "properties": {"district": "Cuxhaven", "kfz_code": "CUX", "municipality": "Geestland", "name": "Bad Bederkesa", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.560048, 51.880275], "type": "Point"}, "properties": {"district": "Goslar", "kfz_code": "GS", "municipality": "Bad Harzburg", "name": "Bad Harzburg", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.159614, 52.302515], "type": "Point"}, "properties": {"district": "Grafschaft Bentheim", "kfz_code": "NOH", "municipality": "Bad Bentheim", "name": "Bad Bentheim", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.236863, 51.809877], "type": "Point"}, "properties": {"district": "G\u00f6ttingen", "kfz_code": "G\u00d6", "municipality": "Bad Grund (Harz)", "name": "Bad Grund (Harz)", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.46544, 51.626737], "type": "Point"}, "properties": {"district": "G\u00f6ttingen", "kfz_code": "G\u00d6", "municipality": "Bad Lauterberg im Harz", "name": "Bad Lauterberg im Harz", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.552027, 51.594452], "type": "Point"}, "properties": {"district": "G\u00f6ttingen", "kfz_code": "G\u00d6", "municipality": "Bad Sachsa", "name": "Bad Sachsa", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.463755, 52.197773], "type": "Point"}, "properties": {"district": "Hameln-Pyrmont", "kfz_code": "HM", "municipality": "Bad M\u00fcnder am Deister", "name": "Bad M\u00fcnder am Deister", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.262908, 51.985504], "type": "Point"}, "properties": {"district": "Hameln-Pyrmont", "kfz_code": "HM", "municipality": "Bad Pyrmont", "name": "Bad Pyrmont", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.693984, 52.865924], "type": "Point"}, "properties": {"district": "Heidekreis", "kfz_code": "HK", "municipality": "Bad Fallingbostel", "name": "Bad Fallingbostel", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.064618, 52.236042], "type": "Point"}, "properties": {"district": "Helmstedt", "kfz_code": "HE", "municipality": "Helmstedt", "name": "Bad Helmstedt", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.007627, 52.063403], "type": "Point"}, "properties": {"district": "Hildesheim", "kfz_code": "HI", "municipality": "Bad Salzdetfurth", "name": "Bad Salzdetfurth", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.216116, 52.43902], "type": "Point"}, "properties": {"district": "Nienburg (Weser)", "kfz_code": "NI", "municipality": "Rehburg-Loccum", "name": "Bad Rehburg", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.024463, 51.870567], "type": "Point"}, "properties": {"district": "Northeim", "kfz_code": "NOM", "municipality": "Bad Gandersheim", "name": "Bad Gandersheim", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.343951, 52.319617], "type": "Point"}, "properties": {"district": "Osnabr\u00fcck", "kfz_code": "OS", "municipality": "Bad Essen", "name": "Bad Essen", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.045253, 52.156471], "type": "Point"}, "properties": {"district": "Osnabr\u00fcck", "kfz_code": "OS", "municipality": "Bad Iburg", "name": "Bad Iburg", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.08725, 52.100739], "type": "Point"}, "properties": {"district": "Osnabr\u00fcck", "kfz_code": "OS", "municipality": "Bad Laer", "name": "Bad Laer", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.160784, 52.108934], "type": "Point"}, "properties": {"district": "Osnabr\u00fcck", "kfz_code": "OS", "municipality": "Bad Rothenfelde", "name": "Bad Rothenfelde", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.105939, 52.2407], "type": "Point"}, "properties": {"district": "Schaumburg", "kfz_code": "SHG", "municipality": "Bad Eilsen", "name": "Bad Eilsen", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.374996, 52.339433], "type": "Point"}, "properties": {"district": "Schaumburg", "kfz_code": "SHG", "municipality": "Bad Nenndorf", "name": "Bad Nenndorf", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.575419, 53.080198], "type": "Point"}, "properties": {"district": "Uelzen", "kfz_code": "UE", "municipality": "Bad Bevensen", "name": "Bad Bevensen", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.678449, 52.834094], "type": "Point"}, "properties": {"district": "Uelzen", "kfz_code": "UE", "municipality": "Bad Bodenteich", "name": "Bad Bodenteich", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.152891, 50.685699], "type": "Point"}, "properties": {"district": "Bonn", "kfz_code": "BN", "municipality": "Bonn", "name": "Bad Godesberg", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [6.765111, 50.556858], "type": "Point"}, "properties": {"district": "Euskirchen", "kfz_code": "EU", "municipality": "Bad M\u00fcnstereifel", "name": "Bad M\u00fcnstereifel", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.310599, 51.191414], "type": "Point"}, "properties": {"district": "Hochsauerlandkreis", "kfz_code": "HSK", "municipality": "Schmallenberg", "name": "Bad Fredeburg", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.017025, 51.736124], "type": "Point"}, "properties": {"district": "H\u00f6xter", "kfz_code": "HX", "municipality": "Bad Driburg", "name": "Bad Driburg", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.747019, 52.084067], "type": "Point"}, "properties": {"district": "Lippe", "kfz_code": "LIP", "municipality": "Bad Salzuflen", "name": "Bad Salzuflen", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.975077, 51.893841], "type": "Point"}, "properties": {"district": "Lippe", "kfz_code": "LIP", "municipality": "Horn-Bad Meinberg", "name": "Bad Meinberg", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.818308, 52.240353], "type": "Point"}, "properties": {"district": "Minden-L\u00fcbbecke", "kfz_code": "MI", "municipality": "Bad Oeynhausen", "name": "Bad Oexen", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.805514, 52.205258], "type": "Point"}, "properties": {"district": "Minden-L\u00fcbbecke", "kfz_code": "MI", "municipality": "Bad Oeynhausen", "name": "Bad Oeynhausen", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.53208, 52.288697], "type": "Point"}, "properties": {"district": "Minden-L\u00fcbbecke", "kfz_code": "MI", "municipality": "Preu\u00dfisch Oldendorf", "name": "Bad Holzhausen", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.81877, 51.782587], "type": "Point"}, "properties": {"district": "Paderborn", "kfz_code": "PB", "municipality": "Bad Lippspringe", "name": "Bad Lippspringe", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.697601, 51.517257], "type": "Point"}, "properties": {"district": "Paderborn", "kfz_code": "PB", "municipality": "Bad W\u00fcnnenberg", "name": "Bad W\u00fcnnenberg", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.229126, 50.643591], "type": "Point"}, "properties": {"district": "Rhein-Sieg-Kreis", "kfz_code": "SU", "municipality": "Bad Honnef", "name": "Bad Honnef", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.392854, 51.049858], "type": "Point"}, "properties": {"district": "Siegen-Wittgenstein", "kfz_code": "SI", "municipality": "Bad Berleburg", "name": "Bad Berleburg", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.41223, 50.927285], "type": "Point"}, "properties": {"district": "Siegen-Wittgenstein", "kfz_code": "SI", "municipality": "Bad Laasphe", "name": "Bad Laasphe", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.164329, 51.585642], "type": "Point"}, "properties": {"district": "Soest", "kfz_code": "SO", "municipality": "Bad Sassendorf", "name": "Bad Sassendorf", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.361422, 51.63185], "type": "Point"}, "properties": {"district": "Soest", "kfz_code": "SO", "municipality": "Erwitte", "name": "Bad Westernkotten", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.333927, 51.710396], "type": "Point"}, "properties": {"district": "Soest", "kfz_code": "SO", "municipality": "Lippstadt", "name": "Bad Waldliesborn", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.285185, 50.505671], "type": "Point"}, "properties": {"district": "Ahrweiler", "kfz_code": "AW", "municipality": "Bad Breisig", "name": "Bad Breisig", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.120457, 50.545218], "type": "Point"}, "properties": {"district": "Ahrweiler", "kfz_code": "AW", "municipality": "Bad Neuenahr-Ahrweiler", "name": "Bad Neuenahr-Ahrweiler", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.221008, 50.558406], "type": "Point"}, "properties": {"district": "Ahrweiler", "kfz_code": "AW", "municipality": "Sinzig", "name": "Bad Bodendorf", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [8.169191, 49.460397], "type": "Point"}, "properties": {"district": "Bad D\u00fcrkheim", "kfz_code": "D\u00dcW", "municipality": "Bad D\u00fcrkheim", "name": "Bad D\u00fcrkheim", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.861839, 49.844515], "type": "Point"}, "properties": {"district": "Bad Kreuznach", "kfz_code": "KH", "municipality": "Bad Kreuznach", "name": "Bad Kreuznach", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.842332, 49.810706], "type": "Point"}, "properties": {"district": "Bad Kreuznach", "kfz_code": "KH", "municipality": "Bad Kreuznach", "name": "Bad M\u00fcnster", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.654164, 49.7838], "type": "Point"}, "properties": {"district": "Bad Kreuznach", "kfz_code": "KH", "municipality": "Bad Sobernheim", "name": "Bad Sobernheim", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.034605, 50.070698], "type": "Point"}, "properties": {"district": "Cochem-Zell", "kfz_code": "COC", "municipality": "Bad Bertrich", "name": "Bad Bertrich", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.306432, 50.515502], "type": "Point"}, "properties": {"district": "Neuwied", "kfz_code": "NR", "municipality": "Bad H\u00f6nningen", "name": "Bad H\u00f6nningen", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.631113, 50.204206], "type": "Point"}, "properties": {"district": "Rhein-Hunsr\u00fcck-Kreis", "kfz_code": "SIM", "municipality": "Boppard", "name": "Bad Salzig", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.712321, 50.33497], "type": "Point"}, "properties": {"district": "Rhein-Lahn-Kreis", "kfz_code": "EMS", "municipality": "Bad Ems", "name": "Bad Ems", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.999155, 49.100366], "type": "Point"}, "properties": {"district": "S\u00fcdliche Weinstra\u00dfe", "kfz_code": "S\u00dcW", "municipality": "Bad Bergzabern", "name": "Bad Bergzabern", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.950685, 50.651469], "type": "Point"}, "properties": {"district": "Westerwaldkreis", "kfz_code": "WW", "municipality": "Bad Marienberg (Westerwald)", "name": "Bad Marienberg (Westerwald)", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [12.682933, 50.61039], "type": "Point"}, "properties": {"district": "Erzgebirgskreis", "kfz_code": "ERZ", "municipality": "Aue-Bad Schlema", "name": "Bad Schlema", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [14.721746, 51.545194], "type": "Point"}, "properties": {"district": "G\u00f6rlitz", "kfz_code": "GR", "municipality": "Bad Muskau", "name": "Bad Muskau", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [12.640283, 51.144619], "type": "Point"}, "properties": {"district": "Leipzig", "kfz_code": "L", "municipality": "Bad Lausick", "name": "Bad Lausick", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [12.584581, 51.59479], "type": "Point"}, "properties": {"district": "Nordsachsen", "kfz_code": "TDO", "municipality": "Bad D\u00fcben", "name": "Bad D\u00fcben", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [13.943289, 50.851891], "type": "Point"}, "properties": {"district": "S\u00e4chsische Schweiz-Osterzgebirge", "kfz_code": "PIR", "municipality": "Bad Gottleuba-Berggie\u00dfh\u00fcbel", "name": "Bad Gottleuba", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [14.154659, 50.917397], "type": "Point"}, "properties": {"district": "S\u00e4chsische Schweiz-Osterzgebirge", "kfz_code": "PIR", "municipality": "Bad Schandau", "name": "Bad Schandau", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [12.312457, 50.223255], "type": "Point"}, "properties": {"district": "Vogtlandkreis", "kfz_code": "V", "municipality": "Bad Brambach", "name": "Bad Brambach", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [12.238262, 50.282643], "type": "Point"}, "properties": {"district": "Vogtlandkreis", "kfz_code": "V", "municipality": "Bad Elster", "name": "Bad Elster", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.585379, 51.208095], "type": "Point"}, "properties": {"district": "Burgenlandkreis", "kfz_code": "BLK", "municipality": "Bad Bibra", "name": "Bad Bibra", "state": "Sachsen-Anhalt"}, "type": "Feature"}, {"geometry": {"coordinates": [11.719569, 51.133545], "type": "Point"}, "properties": {"district": "Burgenlandkreis", "kfz_code": "BLK", "municipality": "Naumburg (Saale)", "name": "Bad K\u00f6sen", "state": "Sachsen-Anhalt"}, "type": "Feature"}, {"geometry": {"coordinates": [11.120804, 51.729271], "type": "Point"}, "properties": {"district": "Harz", "kfz_code": "HZ", "municipality": "Quedlinburg", "name": "Bad Suderode", "state": "Sachsen-Anhalt"}, "type": "Feature"}, {"geometry": {"coordinates": [12.069945, 51.299231], "type": "Point"}, "properties": {"district": "Saalekreis", "kfz_code": "SK", "municipality": "Bad D\u00fcrrenberg", "name": "Bad D\u00fcrrenberg", "state": "Sachsen-Anhalt"}, "type": "Feature"}, {"geometry": {"coordinates": [11.867012, 51.387158], "type": "Point"}, "properties": {"district": "Saalekreis", "kfz_code": "SK", "municipality": "Bad Lauchst\u00e4dt", "name": "Bad Lauchst\u00e4dt", "state": "Sachsen-Anhalt"}, "type": "Feature"}, {"geometry": {"coordinates": [11.725182, 52.004216], "type": "Point"}, "properties": {"district": "Salzlandkreis", "kfz_code": "SLK", "municipality": "Sch\u00f6nebeck (Elbe)", "name": "Bad Salzelmen", "state": "Sachsen-Anhalt"}, "type": "Feature"}, {"geometry": {"coordinates": [12.732596, 51.683995], "type": "Point"}, "properties": {"district": "Wittenberg", "kfz_code": "WB", "municipality": "Bad Schmiedeberg", "name": "Bad Schmiedeberg", "state": "Sachsen-Anhalt"}, "type": "Feature"}, {"geometry": {"coordinates": [10.695909, 53.920431], "type": "Point"}, "properties": {"district": "Ostholstein", "kfz_code": "OH", "municipality": "Bad Schwartau", "name": "Bad Schwartau", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.882266, 53.918819], "type": "Point"}, "properties": {"district": "Segeberg", "kfz_code": "SE", "municipality": "Bad Bramstedt", "name": "Bad Bramstedt", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [10.304193, 53.937059], "type": "Point"}, "properties": {"district": "Segeberg", "kfz_code": "SE", "municipality": "Bad Segeberg", "name": "Bad Segeberg", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [10.373196, 53.810046], "type": "Point"}, "properties": {"district": "Stormarn", "kfz_code": "OD", "municipality": "Bad Oldesloe", "name": "Bad Oldesloe", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [10.515927, 50.876041], "type": "Point"}, "properties": {"district": "Gotha", "kfz_code": "GTH", "municipality": "Bad Tabarz", "name": "Bad Tabarz", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [12.010908, 50.930222], "type": "Point"}, "properties": {"district": "Greiz", "kfz_code": "GRZ", "municipality": "Bad K\u00f6stritz", "name": "Bad K\u00f6stritz", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.799674, 50.274785], "type": "Point"}, "properties": {"district": "Hildburghausen", "kfz_code": "HBN", "municipality": "Heldburg", "name": "Bad Colberg", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.100746, 51.357318], "type": "Point"}, "properties": {"district": "Kyffh\u00e4userkreis", "kfz_code": "KYF", "municipality": "Bad Frankenhausen/Kyffh\u00e4user", "name": "Bad Frankenhausen/Kyffh\u00e4user", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.867215, 50.916378], "type": "Point"}, "properties": {"district": "Saale-Holzland-Kreis", "kfz_code": "SHK", "municipality": "Bad Klosterlausnitz", "name": "Bad Klosterlausnitz", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.640131, 50.448007], "type": "Point"}, "properties": {"district": "Saale-Orla-Kreis", "kfz_code": "SOK", "municipality": "Bad Lobenstein", "name": "Bad Lobenstein", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.261585, 50.68475], "type": "Point"}, "properties": {"district": "Saalfeld-Rudolstadt", "kfz_code": "SLF", "municipality": "Bad Blankenburg", "name": "Bad Blankenburg", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.649621, 51.106802], "type": "Point"}, "properties": {"district": "Unstrut-Hainich-Kreis", "kfz_code": "UH", "municipality": "Bad Langensalza", "name": "Bad Langensalza", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.838775, 51.153642], "type": "Point"}, "properties": {"district": "Unstrut-Hainich-Kreis", "kfz_code": "UH", "municipality": "Bad Tennstedt", "name": "Bad Tennstedt", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.349155, 50.815769], "type": "Point"}, "properties": {"district": "Wartburgkreis", "kfz_code": "WAK", "municipality": "Bad Liebenstein", "name": "Bad Liebenstein", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.231992, 50.811679], "type": "Point"}, "properties": {"district": "Wartburgkreis", "kfz_code": "WAK", "municipality": "Bad Salzungen", "name": "Bad Salzungen", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.283174, 50.899497], "type": "Point"}, "properties": {"district": "Weimarer Land", "kfz_code": "AP", "municipality": "Bad Berka", "name": "Bad Berka", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.623832, 51.087021], "type": "Point"}, "properties": {"district": "Weimarer Land", "kfz_code": "AP", "municipality": "Bad Sulza", "name": "Bad Sulza", "state": "Th\u00fcringen"}, "type": "Feature"}], "type": "FeatureCollection"});
+        geo_json_e87cbaa80657b7d66d17771716c8111f.setStyle(function(feature) {return feature.properties.style;});
+
+        
+    
+    geo_json_e87cbaa80657b7d66d17771716c8111f.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["name", "kfz_code"];
+    let aliases = ["Name", "Plate"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+    geo_json_e87cbaa80657b7d66d17771716c8111f.bindPopup(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["name", "municipality", "district", "state", "kfz_code"];
+    let aliases = ["Name", "Municipality", "Landkreis", "Bundesland", "Plate"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+            
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "className": "foliumpopup",
+});
+                     
+    
+            geo_json_e87cbaa80657b7d66d17771716c8111f.addTo(feature_group_0f232c48852d34a433a611a834222579);
+        
+    
+            var layer_control_2c48a5ab147635d144f52bdad291dfc0_layers = {
+                base_layers : {
+                },
+                overlays :  {
+                    "Share per hexagon" : feature_group_7c0910bae79e02437dacaa8905da8104,
+                    "Heatmap of matches" : feature_group_865c5a7e35afaf1f8bed8d2df4b3ee0d,
+                    "Points" : feature_group_0f232c48852d34a433a611a834222579,
+                },
+            };
+            let layer_control_2c48a5ab147635d144f52bdad291dfc0 = L.control.layers(
+                layer_control_2c48a5ab147635d144f52bdad291dfc0_layers.base_layers,
+                layer_control_2c48a5ab147635d144f52bdad291dfc0_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_60e26b3d87cb3fe6c9ef04a1a466868b);
+
+        
+    
+            map_60e26b3d87cb3fe6c9ef04a1a466868b.fitBounds(
+                [[47.502737, 6.765111], [54.109956, 14.721746]],
+                {}
+            );
+        
+</script>
+</html>

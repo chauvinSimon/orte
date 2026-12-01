@@ -1,0 +1,35 @@
+
+405 of 45858 places match 'weiler$' (0.9 %)
+
+Per Bundesland
+              state  matches  places  share_%
+    Rheinland-Pfalz      147    3145      4.7
+  Baden-Württemberg      146    4605      3.2
+           Saarland       69     394     17.5
+             Bayern       23   10189      0.2
+Nordrhein-Westfalen       20    4830      0.4
+
+Per Landkreis (20 of 72 with matches)
+                   district kfz             state  matches  places  share_%
+                      Kusel KUS   Rheinland-Pfalz       29     117     24.8
+                 St. Wendel WND          Saarland       24      69     34.8
+                 Birkenfeld BIR   Rheinland-Pfalz       19     114     16.7
+            Schwäbisch Hall SHA Baden-Württemberg       18     328      5.5
+            Rems-Murr-Kreis  WN Baden-Württemberg       15     167      9.0
+                 Ravensburg  RV Baden-Württemberg       15     193      7.8
+           Donnersbergkreis KIB   Rheinland-Pfalz       14     100     14.0
+                Sigmaringen SIG Baden-Württemberg       13     140      9.3
+                Neunkirchen  NK          Saarland       12      35     34.3
+       Rhein-Hunsrück-Kreis SIM   Rheinland-Pfalz       12     180      6.7
+   Breisgau-Hochschwarzwald  FR Baden-Württemberg       11     132      8.3
+            Saarpfalz-Kreis HOM          Saarland       10      68     14.7
+        Südliche Weinstraße SÜW   Rheinland-Pfalz       10      88     11.4
+              Bodenseekreis  FN Baden-Württemberg       10     111      9.0
+              Bad Kreuznach  KH   Rheinland-Pfalz       10     134      7.5
+             Trier-Saarburg  TR   Rheinland-Pfalz       10     170      5.9
+Regionalverband Saarbrücken  SB          Saarland        9      65     13.8
+               Freudenstadt FDS Baden-Württemberg        9     105      8.6
+                   Biberach  BC Baden-Württemberg        9     187      4.8
+                  Saarlouis SLS          Saarland        8      68     11.8
+
+Map saved to output/maps/weiler.html

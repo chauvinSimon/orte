@@ -1,0 +1,41 @@
+
+474 of 45858 places match '^Unter' (1.0 %)
+
+Per Bundesland
+                 state  matches  places  share_%
+                Bayern      269   10189      2.6
+     Baden-Württemberg      115    4605      2.5
+                Hessen       27    2776      1.0
+             Thüringen       25    2340      1.1
+   Nordrhein-Westfalen       17    4830      0.4
+               Sachsen        7    2543      0.3
+        Sachsen-Anhalt        6    2227      0.3
+         Niedersachsen        3    5562      0.1
+       Rheinland-Pfalz        3    3145      0.1
+Mecklenburg-Vorpommern        1    2349      0.0
+    Schleswig-Holstein        1    2168      0.0
+
+Per Landkreis (20 of 154 with matches)
+                        district kfz             state  matches  places  share_%
+                 Schwäbisch Hall SHA Baden-Württemberg       11     328      3.4
+                      Rottal-Inn PAN            Bayern       10     161      6.2
+                         Bamberg  BA            Bayern       10     239      4.2
+                         Ansbach  AN            Bayern       10     427      2.3
+             Dillingen a.d.Donau DLG            Bayern        8     103      7.8
+                     Unterallgäu  MN            Bayern        8     169      4.7
+                     Ostalbkreis  AA Baden-Württemberg        8     208      3.8
+                   Bodenseekreis  FN Baden-Württemberg        7     111      6.3
+                       Forchheim  FO            Bayern        7     156      4.5
+                        Haßberge HAS            Bayern        7     174      4.0
+                            Roth  RH            Bayern        7     179      3.9
+             Saalfeld-Rudolstadt SLF         Thüringen        7     180      3.9
+Neustadt a.d.Aisch-Bad Windsheim NEA            Bayern        7     225      3.1
+                   Vogtlandkreis   V           Sachsen        7     244      2.9
+               Weilheim-Schongau  WM            Bayern        6      94      6.4
+                   Rhön-Grabfeld NES            Bayern        6     111      5.4
+               Aichach-Friedberg AIC            Bayern        6     127      4.7
+                  Hohenlohekreis KÜN Baden-Württemberg        6     163      3.7
+                        Waldshut  WT Baden-Württemberg        6     163      3.7
+                 Nürnberger Land LAU            Bayern        6     166      3.6
+
+Map saved to output/maps/unter.html

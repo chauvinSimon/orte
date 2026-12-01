@@ -1,0 +1,45 @@
+
+1647 of 45858 places match 'berg$' (3.6 %)
+
+Per Bundesland
+                 state  matches  places  share_%
+                Bayern      531   10189      5.2
+     Baden-Württemberg      223    4605      4.8
+   Nordrhein-Westfalen      220    4830      4.6
+       Rheinland-Pfalz      111    3145      3.5
+         Niedersachsen      103    5562      1.9
+                Hessen      101    2776      3.6
+               Sachsen       81    2543      3.2
+           Brandenburg       76    2572      3.0
+             Thüringen       55    2340      2.4
+        Sachsen-Anhalt       46    2227      2.1
+    Schleswig-Holstein       43    2168      2.0
+Mecklenburg-Vorpommern       42    2349      1.8
+              Saarland        9     394      2.3
+                Berlin        3      12     25.0
+               Hamburg        3     115      2.6
+
+Per Landkreis (20 of 334 with matches)
+            district kfz               state  matches  places  share_%
+     Schwäbisch Hall SHA   Baden-Württemberg       28     328      8.5
+     Nürnberger Land LAU              Bayern       25     166     15.1
+             Ansbach  AN              Bayern       25     427      5.9
+     Rems-Murr-Kreis  WN   Baden-Württemberg       23     167     13.8
+    Freyung-Grafenau FRG              Bayern       21     136     15.4
+   Neumarkt i.d.OPf.  NM              Bayern       20     244      8.2
+                Cham CHA              Bayern       19     259      7.3
+    Rhein-Sieg-Kreis  SU Nordrhein-Westfalen       19     269      7.1
+            Bayreuth  BT              Bayern       18     245      7.3
+                Calw  CW   Baden-Württemberg       17     116     14.7
+     Amberg-Sulzbach  AS              Bayern       17     199      8.5
+          Regensburg   R              Bayern       17     219      7.8
+          Oberallgäu  OA              Bayern       15     157      9.6
+       Mittelsachsen  FG             Sachsen       15     308      4.9
+        Südwestpfalz  PS     Rheinland-Pfalz       14     100     14.0
+               Wesel WES Nordrhein-Westfalen       14     124     11.3
+  Hochsauerlandkreis HSK Nordrhein-Westfalen       14     200      7.0
+Oberbergischer Kreis  GM Nordrhein-Westfalen       14     220      6.4
+              Passau  PA              Bayern       14     218      6.4
+  Schwalm-Eder-Kreis  HR              Hessen       14     243      5.8
+
+Map saved to output/maps/berg.html

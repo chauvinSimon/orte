@@ -1,0 +1,37 @@
+
+234 of 45858 places match 'leben$' (0.5 %)
+
+Per Bundesland
+                 state  matches  places  share_%
+        Sachsen-Anhalt      119    2227      5.3
+             Thüringen       82    2340      3.5
+         Niedersachsen       14    5562      0.3
+           Brandenburg        8    2572      0.3
+                Bayern        6   10189      0.1
+Mecklenburg-Vorpommern        4    2349      0.2
+               Sachsen        1    2543      0.0
+
+Per Landkreis (20 of 37 with matches)
+              district kfz          state  matches  places  share_%
+                 Börde  BK Sachsen-Anhalt       56     197     28.4
+         Salzlandkreis SLK Sachsen-Anhalt       18     143     12.6
+       Kyffhäuserkreis KYF      Thüringen       17     103     16.5
+              Sömmerda SÖM      Thüringen       15      85     17.6
+                 Gotha GTH      Thüringen       14      96     14.6
+                  Harz  HZ Sachsen-Anhalt       13     137      9.5
+             Ilm-Kreis  IK      Thüringen       12     102     11.8
+ Unstrut-Hainich-Kreis  UH      Thüringen       10      92     10.9
+      Mansfeld-Südharz MSH Sachsen-Anhalt        8     162      4.9
+            Nordhausen NDH      Thüringen        7      83      8.4
+    Erfurt (kreisfrei)  EF      Thüringen        6      48     12.5
+Altmarkkreis Salzwedel SAW Sachsen-Anhalt        6     262      2.3
+             Helmstedt  HE  Niedersachsen        5      75      6.7
+            Saalekreis  SK Sachsen-Anhalt        5     225      2.2
+          Wolfenbüttel  WF  Niedersachsen        4     106      3.8
+     Lüchow-Dannenberg DAN  Niedersachsen        4     231      1.7
+               Stendal SDL Sachsen-Anhalt        4     248      1.6
+ Magdeburg (kreisfrei)  MD Sachsen-Anhalt        3      34      8.8
+           Schweinfurt  SW         Bayern        3     118      2.5
+         Rhön-Grabfeld NES         Bayern        2     111      1.8
+
+Map saved to output/maps/leben.html

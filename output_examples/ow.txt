@@ -1,0 +1,38 @@
+
+875 of 45858 places match 'ow$' (1.9 %)
+
+Per Bundesland
+                 state  matches  places  share_%
+Mecklenburg-Vorpommern      496    2349     21.1
+           Brandenburg      344    2572     13.4
+        Sachsen-Anhalt       17    2227      0.8
+    Schleswig-Holstein        8    2168      0.4
+         Niedersachsen        7    5562      0.1
+                Berlin        1      12      8.3
+   Nordrhein-Westfalen        1    4830      0.0
+               Sachsen        1    2543      0.0
+
+Per Landkreis (20 of 31 with matches)
+                   district kfz                  state  matches  places  share_%
+Mecklenburgische Seenplatte MSE Mecklenburg-Vorpommern      111     442     25.1
+        Ludwigslust-Parchim LUP Mecklenburg-Vorpommern       98     484     20.2
+                    Rostock LRO Mecklenburg-Vorpommern       93     376     24.7
+      Vorpommern-Greifswald  VG Mecklenburg-Vorpommern       88     341     25.8
+        Nordwestmecklenburg NWM Mecklenburg-Vorpommern       71     351     20.2
+                  Uckermark  UM            Brandenburg       65     243     26.7
+                   Prignitz  PR            Brandenburg       42     238     17.6
+         Ostprignitz-Ruppin OPR            Brandenburg       39     195     20.0
+           Vorpommern-Rügen  VR Mecklenburg-Vorpommern       32     307     10.4
+         Potsdam-Mittelmark  PM            Brandenburg       25     231     10.8
+                 Oder-Spree LOS            Brandenburg       22     180     12.2
+                  Havelland HVL            Brandenburg       21     132     15.9
+          Märkisch-Oderland MOL            Brandenburg       20     192     10.4
+                  Oberhavel OHV            Brandenburg       18     136     13.2
+                Spree-Neiße SPN            Brandenburg       18     159     11.3
+            Dahme-Spreewald LDS            Brandenburg       18     199      9.0
+      Oberspreewald-Lausitz OSL            Brandenburg       17     123     13.8
+             Teltow-Fläming  TF            Brandenburg       16     178      9.0
+                     Barnim BAR            Brandenburg       12     101     11.9
+            Jerichower Land  JL         Sachsen-Anhalt       12     123      9.8
+
+Map saved to output/maps/ow.html

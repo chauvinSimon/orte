@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_1b1177d68a636697916df8ef073aa2c2 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumpopup {
+                            margin: auto;
+                        }
+                       .foliumpopup table{
+                            margin: auto;
+                        }
+                        .foliumpopup tr{
+                            text-align: left;
+                        }
+                        .foliumpopup th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_1b1177d68a636697916df8ef073aa2c2" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_1b1177d68a636697916df8ef073aa2c2 = L.map(
+                "map_1b1177d68a636697916df8ef073aa2c2",
+                {
+                    center: [51.2, 10.4],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_db87fff4cf5d7a52a6ea6e8be4788b52 = L.tileLayer(
+                "https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web_grau/default/WEBMERCATOR/{z}/{y}/{x}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; BKG (dl-de/by-2-0), \u003ca href=\u0027https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/Datenquellen_TopPlusOpen.html\u0027\u003edata sources\u003c/a\u003e",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_db87fff4cf5d7a52a6ea6e8be4788b52.addTo(map_1b1177d68a636697916df8ef073aa2c2);
+        
+    
+            var feature_group_b813b1255420cde6747fd378c7f31bb2 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_3798589cd9a1b5518e2051bf075dd25f_styler(feature) {
+            switch(feature.properties.label) {
+                case "5 of 108 places (4.6 %)": 
+                    return {"color": "#666", "fillColor": "#fea648ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "1 of 60 places (1.7 %)": case "2 of 120 places (1.7 %)": 
+                    return {"color": "#666", "fillColor": "#ffe280ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "2 of 51 places (3.9 %)": 
+                    return {"color": "#666", "fillColor": "#feb550ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "15 of 107 places (14.0 %)": 
+                    return {"color": "#666", "fillColor": "#800026ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "1 of 52 places (1.9 %)": 
+                    return {"color": "#666", "fillColor": "#ffdd79ff", "fillOpacity": 0.75, "weight": 0.3};
+                case "3 of 78 places (3.8 %)": 
+                    return {"color": "#666", "fillColor": "#feb751ff", "fillOpacity": 0.75, "weight": 0.3};
+                default:
+                    return {"color": "#666", "fillColor": "#f86d31ff", "fillOpacity": 0.75, "weight": 0.3};
+            }
+        }
+
+        function geo_json_3798589cd9a1b5518e2051bf075dd25f_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_3798589cd9a1b5518e2051bf075dd25f = L.geoJson(null, {
+                onEachFeature: geo_json_3798589cd9a1b5518e2051bf075dd25f_onEachFeature,
+            
+                style: geo_json_3798589cd9a1b5518e2051bf075dd25f_styler,
+            ...{
+}
+        });
+
+        function geo_json_3798589cd9a1b5518e2051bf075dd25f_add (data) {
+            geo_json_3798589cd9a1b5518e2051bf075dd25f
+                .addData(data);
+        }
+            geo_json_3798589cd9a1b5518e2051bf075dd25f_add({"features": [{"geometry": {"coordinates": [[[7.56674, 53.53078], [7.33748, 53.60567], [7.11437, 53.5245], [7.12125, 53.3689], [7.3496, 53.29442], [7.57197, 53.37514], [7.56674, 53.53078]]], "type": "Polygon"}, "properties": {"colour": "#fea648ff", "label": "5 of 108 places (4.6 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.7863, 53.76676], [7.55613, 53.84205], [7.33134, 53.76129], [7.33748, 53.60567], [7.56674, 53.53078], [7.79076, 53.61111], [7.7863, 53.76676]]], "type": "Polygon"}, "properties": {"colour": "#ffe280ff", "label": "1 of 60 places (1.7 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.58229, 53.06385], [7.35557, 53.13879], [7.13482, 53.05767], [7.14151, 52.90205], [7.36735, 52.82751], [7.58738, 52.90819], [7.58229, 53.06385]]], "type": "Polygon"}, "properties": {"colour": "#feb550ff", "label": "2 of 51 places (3.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[7.79958, 53.2998], [7.57197, 53.37514], [7.3496, 53.29442], [7.35557, 53.13879], [7.58229, 53.06385], [7.80392, 53.14414], [7.79958, 53.2998]]], "type": "Polygon"}, "properties": {"colour": "#800026ff", "label": "15 of 107 places (14.0 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.01926, 53.53535], [7.79076, 53.61111], [7.56674, 53.53078], [7.57197, 53.37514], [7.79958, 53.2998], [8.02284, 53.37968], [8.01926, 53.53535]]], "type": "Polygon"}, "properties": {"colour": "#f86d31ff", "label": "6 of 87 places (6.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.0299, 53.06834], [7.80392, 53.14414], [7.58229, 53.06385], [7.58738, 52.90819], [7.81249, 52.8328], [8.03338, 52.91266], [8.0299, 53.06834]]], "type": "Polygon"}, "properties": {"colour": "#ffdd79ff", "label": "1 of 52 places (1.9 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.24968, 53.30348], [8.02284, 53.37968], [7.79958, 53.2998], [7.80392, 53.14414], [8.0299, 53.06834], [8.2524, 53.1478], [8.24968, 53.30348]]], "type": "Polygon"}, "properties": {"colour": "#ffe280ff", "label": "2 of 120 places (1.7 %)"}, "type": "Feature"}, {"geometry": {"coordinates": [[[8.47761, 53.07115], [8.2524, 53.1478], [8.0299, 53.06834], [8.03338, 52.91266], [8.25776, 52.83642], [8.47949, 52.91545], [8.47761, 53.07115]]], "type": "Polygon"}, "properties": {"colour": "#feb751ff", "label": "3 of 78 places (3.8 %)"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_3798589cd9a1b5518e2051bf075dd25f.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["label"];
+    let aliases = [""];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_3798589cd9a1b5518e2051bf075dd25f.addTo(feature_group_b813b1255420cde6747fd378c7f31bb2);
+        
+    
+            feature_group_b813b1255420cde6747fd378c7f31bb2.addTo(map_1b1177d68a636697916df8ef073aa2c2);
+        
+    
+    var color_map_c9ab6d33d0244ab3320f5302db387477 = {};
+
+    
+    color_map_c9ab6d33d0244ab3320f5302db387477.color = d3.scale.threshold()
+              .domain([0.0, 0.02309808143518748, 0.04619616287037496, 0.06929424430556244, 0.09239232574074992, 0.1154904071759374, 0.13858848861112488, 0.16168657004631237, 0.18478465148149983, 0.2078827329166873, 0.2309808143518748, 0.2540788957870623, 0.27717697722224977, 0.30027505865743725, 0.32337314009262474, 0.3464712215278122, 0.36956930296299967, 0.39266738439818716, 0.4157654658333746, 0.4388635472685621, 0.4619616287037496, 0.48505971013893706, 0.5081577915741246, 0.531255873009312, 0.5543539544444995, 0.577452035879687, 0.6005501173148745, 0.6236481987500619, 0.6467462801852495, 0.6698443616204368, 0.6929424430556244, 0.7160405244908118, 0.7391386059259993, 0.7622366873611869, 0.7853347687963743, 0.8084328502315619, 0.8315309316667492, 0.8546290131019367, 0.8777270945371242, 0.9008251759723117, 0.9239232574074993, 0.9470213388426867, 0.9701194202778741, 0.9932175017130616, 1.016315583148249, 1.0394136645834364, 1.062511746018624, 1.0856098274538115, 1.108707908888999, 1.1318059903241864, 1.154904071759374, 1.1780021531945615, 1.201100234629749, 1.2241983160649363, 1.2472963975001239, 1.2703944789353114, 1.293492560370499, 1.3165906418056865, 1.3396887232408736, 1.3627868046760612, 1.3858848861112487, 1.4089829675464363, 1.4320810489816236, 1.4551791304168111, 1.4782772118519987, 1.5013752932871862, 1.5244733747223738, 1.547571456157561, 1.5706695375927486, 1.5937676190279362, 1.6168657004631237, 1.6399637818983108, 1.6630618633334984, 1.686159944768686, 1.7092580262038735, 1.732356107639061, 1.7554541890742483, 1.7785522705094359, 1.8016503519446234, 1.824748433379811, 1.8478465148149985, 1.8709445962501858, 1.8940426776853734, 1.917140759120561, 1.9402388405557482, 1.9633369219909356, 1.9864350034261231, 2.0095330848613107, 2.032631166296498, 2.0557292477316857, 2.078827329166873, 2.1019254106020604, 2.125023492037248, 2.1481215734724355, 2.171219654907623, 2.1943177363428106, 2.217415817777998, 2.2405138992131852, 2.2636119806483728, 2.2867100620835603, 2.309808143518748, 2.3329062249539354, 2.356004306389123, 2.3791023878243105, 2.402200469259498, 2.4252985506946856, 2.4483966321298727, 2.4714947135650602, 2.4945927950002478, 2.5176908764354353, 2.540788957870623, 2.5638870393058104, 2.586985120740998, 2.6100832021761855, 2.633181283611373, 2.65627936504656, 2.6793774464817472, 2.702475527916935, 2.7255736093521223, 2.74867169078731, 2.7717697722224974, 2.794867853657685, 2.8179659350928725, 2.84106401652806, 2.864162097963247, 2.8872601793984347, 2.9103582608336223, 2.93345634226881, 2.9565544237039973, 2.979652505139185, 3.0027505865743724, 3.02584866800956, 3.0489467494447475, 3.0720448308799346, 3.095142912315122, 3.1182409937503097, 3.1413390751854973, 3.164437156620685, 3.1875352380558724, 3.21063331949106, 3.2337314009262474, 3.2568294823614345, 3.2799275637966216, 3.303025645231809, 3.3261237266669967, 3.3492218081021843, 3.372319889537372, 3.3954179709725594, 3.418516052407747, 3.4416141338429345, 3.464712215278122, 3.4878102967133096, 3.5109083781484967, 3.534006459583684, 3.5571045410188717, 3.5802026224540593, 3.603300703889247, 3.6263987853244344, 3.649496866759622, 3.6725949481948095, 3.695693029629997, 3.718791111065184, 3.7418891925003717, 3.764987273935559, 3.7880853553707468, 3.8111834368059343, 3.834281518241122, 3.857379599676309, 3.8804776811114965, 3.903575762546684, 3.926673843981871, 3.9497719254170587, 3.9728700068522462, 3.9959680882874338, 4.019066169722621, 4.042164251157809, 4.065262332592996, 4.088360414028184, 4.1114584954633715, 4.134556576898559, 4.157654658333746, 4.180752739768933, 4.203850821204121, 4.226948902639308, 4.250046984074496, 4.273145065509683, 4.296243146944871, 4.3193412283800585, 4.342439309815246, 4.365537391250434, 4.388635472685621, 4.411733554120809, 4.434831635555996, 4.457929716991183, 4.4810277984263704, 4.504125879861558, 4.5272239612967455, 4.550322042731933, 4.573420124167121, 4.596518205602308, 4.619616287037496, 4.642714368472683, 4.665812449907871, 4.688910531343058, 4.712008612778246, 4.735106694213433, 4.758204775648621, 4.7813028570838085, 4.804400938518996, 4.827499019954184, 4.850597101389371, 4.873695182824558, 4.896793264259745, 4.919891345694933, 4.9429894271301205, 4.966087508565308, 4.9891855900004956, 5.012283671435683, 5.035381752870871, 5.058479834306058, 5.081577915741246, 5.104675997176433, 5.127774078611621, 5.150872160046808, 5.173970241481996, 5.1970683229171835, 5.220166404352371, 5.2432644857875585, 5.266362567222746, 5.289460648657934, 5.31255873009312, 5.335656811528307, 5.3587548929634945, 5.381852974398682, 5.40495105583387, 5.428049137269057, 5.451147218704245, 5.474245300139432, 5.49734338157462, 5.520441463009807, 5.543539544444995, 5.566637625880182, 5.58973570731537, 5.6128337887505575, 5.635931870185745, 5.659029951620933, 5.68212803305612, 5.705226114491308, 5.728324195926494, 5.751422277361682, 5.774520358796869, 5.797618440232057, 5.8207165216672445, 5.843814603102432, 5.86691268453762, 5.890010765972807, 5.913108847407995, 5.936206928843182, 5.95930501027837, 5.982403091713557, 6.005501173148745, 6.028599254583932, 6.05169733601912, 6.0747954174543075, 6.097893498889495, 6.120991580324683, 6.144089661759869, 6.167187743195057, 6.190285824630244, 6.213383906065432, 6.236481987500619, 6.259580068935807, 6.2826781503709945, 6.305776231806182, 6.32887431324137, 6.351972394676557, 6.375070476111745, 6.398168557546932, 6.42126663898212, 6.444364720417307, 6.467462801852495, 6.490560883287682, 6.513658964722869, 6.536757046158057, 6.559855127593243, 6.582953209028431, 6.606051290463618, 6.629149371898806, 6.6522474533339935, 6.675345534769181, 6.698443616204369, 6.721541697639556, 6.744639779074744, 6.767737860509931, 6.790835941945119, 6.813934023380306, 6.837032104815494, 6.860130186250681, 6.883228267685869, 6.9063263491210565, 6.929424430556244, 6.952522511991432, 6.975620593426619, 6.998718674861806, 7.021816756296993, 7.044914837732181, 7.068012919167368, 7.091111000602556, 7.1142090820377435, 7.137307163472931, 7.160405244908119, 7.183503326343306, 7.206601407778494, 7.229699489213681, 7.252797570648869, 7.275895652084056, 7.298993733519244, 7.322091814954431, 7.345189896389619, 7.3682879778248065, 7.391386059259994, 7.414484140695181, 7.437582222130368, 7.460680303565556, 7.483778385000743, 7.506876466435931, 7.529974547871118, 7.553072629306306, 7.5761707107414935, 7.599268792176681, 7.622366873611869, 7.645464955047056, 7.668563036482244, 7.69166111791743, 7.714759199352618, 7.737857280787805, 7.760955362222993, 7.7840534436581805, 7.807151525093368, 7.830249606528555, 7.853347687963742, 7.87644576939893, 7.899543850834117, 7.922641932269305, 7.9457400137044925, 7.96883809513968, 7.9919361765748675, 8.015034258010056, 8.038132339445243, 8.06123042088043, 8.084328502315618, 8.107426583750804, 8.130524665185993, 8.15362274662118, 8.176720828056368, 8.199818909491555, 8.222916990926743, 8.24601507236193, 8.269113153797118, 8.292211235232305, 8.315309316667491, 8.33840739810268, 8.361505479537866, 8.384603560973055, 8.407701642408242, 8.43079972384343, 8.453897805278617, 8.476995886713805, 8.500093968148992, 8.52319204958418, 8.546290131019367, 8.569388212454555, 8.592486293889742, 8.61558437532493, 8.638682456760117, 8.661780538195305, 8.684878619630492, 8.70797670106568, 8.731074782500867, 8.754172863936056, 8.777270945371242, 8.80036902680643, 8.823467108241617, 8.846565189676806, 8.869663271111992, 8.89276135254718, 8.915859433982366, 8.938957515417554, 8.962055596852741, 8.98515367828793, 9.008251759723116, 9.031349841158304, 9.054447922593491, 9.07754600402868, 9.100644085463866, 9.123742166899055, 9.146840248334241, 9.16993832976943, 9.193036411204616, 9.216134492639805, 9.239232574074991, 9.26233065551018, 9.285428736945367, 9.308526818380555, 9.331624899815742, 9.35472298125093, 9.377821062686117, 9.400919144121305, 9.424017225556492, 9.44711530699168, 9.470213388426867, 9.493311469862054, 9.516409551297242, 9.539507632732429, 9.562605714167617, 9.585703795602804, 9.608801877037992, 9.631899958473179, 9.654998039908367, 9.678096121343554, 9.701194202778742, 9.724292284213927, 9.747390365649116, 9.770488447084302, 9.79358652851949, 9.816684609954677, 9.839782691389866, 9.862880772825052, 9.885978854260241, 9.909076935695428, 9.932175017130616, 9.955273098565803, 9.978371180000991, 10.001469261436178, 10.024567342871366, 10.047665424306553, 10.070763505741741, 10.093861587176928, 10.116959668612116, 10.140057750047303, 10.163155831482491, 10.186253912917678, 10.209351994352867, 10.232450075788053, 10.255548157223242, 10.278646238658428, 10.301744320093617, 10.324842401528803, 10.347940482963992, 10.371038564399178, 10.394136645834367, 10.417234727269554, 10.440332808704742, 10.463430890139929, 10.486528971575117, 10.509627053010304, 10.532725134445492, 10.555823215880679, 10.578921297315867, 10.602019378751052, 10.62511746018624, 10.648215541621427, 10.671313623056614, 10.694411704491802, 10.717509785926989, 10.740607867362177, 10.763705948797364, 10.786804030232553, 10.80990211166774, 10.833000193102928, 10.856098274538114, 10.879196355973303, 10.90229443740849, 10.925392518843678, 10.948490600278864, 10.971588681714053, 10.99468676314924, 11.017784844584428, 11.040882926019615, 11.063981007454803, 11.08707908888999, 11.110177170325178, 11.133275251760365, 11.156373333195553, 11.17947141463074, 11.202569496065928, 11.225667577501115, 11.248765658936303, 11.27186374037149, 11.294961821806679, 11.318059903241865, 11.341157984677054, 11.36425606611224, 11.387354147547429, 11.410452228982615, 11.433550310417802, 11.456648391852989, 11.479746473288177, 11.502844554723364, 11.525942636158552])
+              .range(['#ffffb2ff', '#ffffb2ff', '#ffffb1ff', '#fffeb0ff', '#fffeafff', '#fffdafff', '#fffdaeff', '#fffdadff', '#fffcadff', '#fffcacff', '#fffbabff', '#fffbabff', '#fffbaaff', '#fffaa9ff', '#fffaa9ff', '#fff9a8ff', '#fff9a7ff', '#fff9a6ff', '#fff8a6ff', '#fff8a5ff', '#fff7a4ff', '#fff7a4ff', '#fff6a3ff', '#fff6a2ff', '#fff6a2ff', '#fff5a1ff', '#fff5a0ff', '#fff4a0ff', '#fff49fff', '#fff49eff', '#fff39dff', '#fff39dff', '#fff29cff', '#fff29bff', '#fff29bff', '#fff19aff', '#fff199ff', '#fff099ff', '#fff098ff', '#ffef97ff', '#ffef97ff', '#ffef96ff', '#ffee95ff', '#ffee94ff', '#ffed94ff', '#ffed93ff', '#ffed92ff', '#ffec92ff', '#ffec91ff', '#ffeb90ff', '#ffeb90ff', '#ffeb8fff', '#ffea8eff', '#ffea8eff', '#ffe98dff', '#ffe98cff', '#ffe98bff', '#ffe88bff', '#ffe88aff', '#ffe789ff', '#ffe789ff', '#ffe688ff', '#ffe687ff', '#ffe687ff', '#ffe586ff', '#ffe585ff', '#ffe485ff', '#ffe484ff', '#ffe483ff', '#ffe382ff', '#ffe382ff', '#ffe281ff', '#ffe280ff', '#ffe280ff', '#ffe17fff', '#ffe17eff', '#ffe07eff', '#ffe07dff', '#ffdf7cff', '#ffdf7cff', '#ffdf7bff', '#ffde7aff', '#ffde79ff', '#ffdd79ff', '#ffdd78ff', '#ffdd77ff', '#ffdc77ff', '#ffdc76ff', '#ffdb75ff', '#ffdb75ff', '#ffdb74ff', '#ffda73ff', '#ffda73ff', '#ffd972ff', '#ffd971ff', '#ffd970ff', '#ffd870ff', '#ffd86fff', '#ffd76eff', '#ffd76eff', '#ffd66dff', '#ffd66cff', '#ffd66cff', '#ffd56bff', '#ffd56aff', '#ffd46aff', '#ffd469ff', '#ffd468ff', '#ffd367ff', '#ffd367ff', '#ffd266ff', '#ffd265ff', '#ffd265ff', '#ffd164ff', '#ffd163ff', '#ffd063ff', '#ffd062ff', '#ffcf61ff', '#ffcf61ff', '#ffcf60ff', '#ffce5fff', '#ffce5eff', '#ffcd5eff', '#ffcd5dff', '#ffcd5cff', '#fecc5cff', '#fecc5cff', '#fecb5bff', '#fecb5bff', '#feca5bff', '#feca5bff', '#fec95aff', '#fec95aff', '#fec85aff', '#fec859ff', '#fec759ff', '#fec759ff', '#fec659ff', '#fec658ff', '#fec558ff', '#fec558ff', '#fec458ff', '#fec457ff', '#fec357ff', '#fec357ff', '#fec257ff', '#fec256ff', '#fec156ff', '#fec156ff', '#fec056ff', '#febf55ff', '#febf55ff', '#febe55ff', '#febe55ff', '#febd54ff', '#febd54ff', '#febc54ff', '#febc54ff', '#febb53ff', '#febb53ff', '#feba53ff', '#feba53ff', '#feb952ff', '#feb952ff', '#feb852ff', '#feb851ff', '#feb751ff', '#feb751ff', '#feb651ff', '#feb650ff', '#feb550ff', '#feb550ff', '#feb450ff', '#feb44fff', '#feb34fff', '#feb34fff', '#feb24fff', '#feb24eff', '#feb14eff', '#feb14eff', '#feb04eff', '#feb04dff', '#feaf4dff', '#feaf4dff', '#feae4dff', '#feae4cff', '#fead4cff', '#fead4cff', '#feac4cff', '#feac4bff', '#feab4bff', '#feab4bff', '#feaa4bff', '#feaa4aff', '#fea94aff', '#fea94aff', '#fea84aff', '#fea849ff', '#fea749ff', '#fea749ff', '#fea648ff', '#fea648ff', '#fea548ff', '#fea548ff', '#fea447ff', '#fea447ff', '#fea347ff', '#fea347ff', '#fea246ff', '#fea246ff', '#fea146ff', '#fea146ff', '#fea045ff', '#fea045ff', '#fe9f45ff', '#fe9f45ff', '#fe9e44ff', '#fe9e44ff', '#fe9d44ff', '#fe9d44ff', '#fe9c43ff', '#fe9c43ff', '#fe9b43ff', '#fe9a43ff', '#fe9a42ff', '#fe9942ff', '#fe9942ff', '#fe9842ff', '#fe9841ff', '#fe9741ff', '#fe9741ff', '#fe9640ff', '#fe9640ff', '#fe9540ff', '#fe9540ff', '#fe943fff', '#fe943fff', '#fe933fff', '#fe933fff', '#fe923eff', '#fe923eff', '#fe913eff', '#fe913eff', '#fe903dff', '#fe903dff', '#fe8f3dff', '#fe8f3dff', '#fe8e3cff', '#fe8e3cff', '#fd8d3cff', '#fd8d3cff', '#fd8c3bff', '#fd8b3bff', '#fd8b3bff', '#fd8a3bff', '#fd893aff', '#fd893aff', '#fd883aff', '#fd873aff', '#fc873aff', '#fc8639ff', '#fc8539ff', '#fc8539ff', '#fc8439ff', '#fc8338ff', '#fc8338ff', '#fc8238ff', '#fc8238ff', '#fc8138ff', '#fb8037ff', '#fb8037ff', '#fb7f37ff', '#fb7e37ff', '#fb7e36ff', '#fb7d36ff', '#fb7c36ff', '#fb7c36ff', '#fb7b36ff', '#fb7a35ff', '#fa7a35ff', '#fa7935ff', '#fa7835ff', '#fa7834ff', '#fa7734ff', '#fa7634ff', '#fa7634ff', '#fa7534ff', '#fa7433ff', '#f97433ff', '#f97333ff', '#f97233ff', '#f97232ff', '#f97132ff', '#f97032ff', '#f97032ff', '#f96f31ff', '#f96e31ff', '#f96e31ff', '#f86d31ff', '#f86c31ff', '#f86c30ff', '#f86b30ff', '#f86a30ff', '#f86a30ff', '#f8692fff', '#f8682fff', '#f8682fff', '#f7672fff', '#f7662fff', '#f7662eff', '#f7652eff', '#f7642eff', '#f7642eff', '#f7632dff', '#f7622dff', '#f7622dff', '#f7612dff', '#f6612dff', '#f6602cff', '#f65f2cff', '#f65f2cff', '#f65e2cff', '#f65d2bff', '#f65d2bff', '#f65c2bff', '#f65b2bff', '#f55b2aff', '#f55a2aff', '#f5592aff', '#f5592aff', '#f5582aff', '#f55729ff', '#f55729ff', '#f55629ff', '#f55529ff', '#f55528ff', '#f45428ff', '#f45328ff', '#f45328ff', '#f45228ff', '#f45127ff', '#f45127ff', '#f45027ff', '#f44f27ff', '#f44f26ff', '#f44e26ff', '#f34d26ff', '#f34d26ff', '#f34c26ff', '#f34b25ff', '#f34b25ff', '#f34a25ff', '#f34925ff', '#f34924ff', '#f34824ff', '#f24724ff', '#f24724ff', '#f24624ff', '#f24523ff', '#f24523ff', '#f24423ff', '#f24323ff', '#f24322ff', '#f24222ff', '#f24122ff', '#f14122ff', '#f14021ff', '#f14021ff', '#f13f21ff', '#f13e21ff', '#f13e21ff', '#f13d20ff', '#f13c20ff', '#f13c20ff', '#f03b20ff', '#f03a20ff', '#ef3a20ff', '#ee3920ff', '#ed3920ff', '#ec3820ff', '#eb3820ff', '#ea3820ff', '#e93720ff', '#e93720ff', '#e83620ff', '#e73620ff', '#e63520ff', '#e53520ff', '#e43420ff', '#e33420ff', '#e23320ff', '#e13320ff', '#e03220ff', '#e03221ff', '#df3121ff', '#de3121ff', '#dd3021ff', '#dc3021ff', '#db2f21ff', '#da2f21ff', '#d92f21ff', '#d82e21ff', '#d72e21ff', '#d72d21ff', '#d62d21ff', '#d52c21ff', '#d42c21ff', '#d32b21ff', '#d22b21ff', '#d12a21ff', '#d02a21ff', '#cf2921ff', '#ce2921ff', '#ce2821ff', '#cd2822ff', '#cc2722ff', '#cb2722ff', '#ca2622ff', '#c92622ff', '#c82522ff', '#c72522ff', '#c62522ff', '#c52422ff', '#c52422ff', '#c42322ff', '#c32322ff', '#c22222ff', '#c12222ff', '#c02122ff', '#bf2122ff', '#be2022ff', '#bd2022ff', '#bc1f22ff', '#bb1f22ff', '#bb1e23ff', '#ba1e23ff', '#b91d23ff', '#b81d23ff', '#b71c23ff', '#b61c23ff', '#b51c23ff', '#b41b23ff', '#b31b23ff', '#b21a23ff', '#b21a23ff', '#b11923ff', '#b01923ff', '#af1823ff', '#ae1823ff', '#ad1723ff', '#ac1723ff', '#ab1623ff', '#aa1623ff', '#a91523ff', '#a91523ff', '#a81424ff', '#a71424ff', '#a61324ff', '#a51324ff', '#a41224ff', '#a31224ff', '#a21224ff', '#a11124ff', '#a01124ff', '#a01024ff', '#9f1024ff', '#9e0f24ff', '#9d0f24ff', '#9c0e24ff', '#9b0e24ff', '#9a0d24ff', '#990d24ff', '#980c24ff', '#970c24ff', '#970b24ff', '#960b24ff', '#950a25ff', '#940a25ff', '#930925ff', '#920925ff', '#910925ff', '#900825ff', '#8f0825ff', '#8e0725ff', '#8e0725ff', '#8d0625ff', '#8c0625ff', '#8b0525ff', '#8a0525ff', '#890425ff', '#880425ff', '#870325ff', '#860325ff', '#850225ff', '#850225ff', '#840125ff', '#830126ff', '#820026ff', '#810026ff', '#800026ff']);
+    
+
+    color_map_c9ab6d33d0244ab3320f5302db387477.x = d3.scale.linear()
+              .domain([0.0, 11.525942636158552])
+              .range([0, 450 - 50]);
+
+    color_map_c9ab6d33d0244ab3320f5302db387477.legend = L.control({position: 'topright'});
+    color_map_c9ab6d33d0244ab3320f5302db387477.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_c9ab6d33d0244ab3320f5302db387477.legend.addTo(map_1b1177d68a636697916df8ef073aa2c2);
+
+    color_map_c9ab6d33d0244ab3320f5302db387477.xAxis = d3.svg.axis()
+        .scale(color_map_c9ab6d33d0244ab3320f5302db387477.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([0.0, 2.881485659039638, 5.762971318079276, 8.644456977118914, 11.525942636158552]);
+
+    color_map_c9ab6d33d0244ab3320f5302db387477.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_c9ab6d33d0244ab3320f5302db387477.g = color_map_c9ab6d33d0244ab3320f5302db387477.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_c9ab6d33d0244ab3320f5302db387477.g.selectAll("rect")
+        .data(color_map_c9ab6d33d0244ab3320f5302db387477.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_c9ab6d33d0244ab3320f5302db387477.x(color_map_c9ab6d33d0244ab3320f5302db387477.color.domain()[i - 1]) : color_map_c9ab6d33d0244ab3320f5302db387477.x.range()[0],
+            x1: i < color_map_c9ab6d33d0244ab3320f5302db387477.color.domain().length ? color_map_c9ab6d33d0244ab3320f5302db387477.x(color_map_c9ab6d33d0244ab3320f5302db387477.color.domain()[i]) : color_map_c9ab6d33d0244ab3320f5302db387477.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_c9ab6d33d0244ab3320f5302db387477.g.call(color_map_c9ab6d33d0244ab3320f5302db387477.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("Matching places (%)");
+    
+            var feature_group_5775500d4567854fb070351d195fcbf5 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_41b1670052d5b3faa8c95cbad83a88ae = L.heatLayer(
+                [[53.21674, 7.760559, 0.06944444444444449], [53.124759, 8.091046, 0.06944444444444449], [53.392032, 7.560309, 0.06944444444444449], [53.401328, 7.603827, 0.06944444444444449], [53.390173, 7.622843, 0.06944444444444449], [53.382841, 7.527137, 0.06944444444444449], [53.562842, 7.339961, 0.06944444444444449], [53.406936, 7.43444, 0.06944444444444449], [53.389941, 7.514304, 0.06944444444444449], [53.381762, 7.730353, 0.06944444444444449], [53.429613, 7.758071, 0.06944444444444449], [53.424808, 7.70319, 0.06944444444444449], [53.127678, 7.743408, 0.06944444444444449], [53.018261, 8.034471, 0.06944444444444449], [53.084155, 7.802519, 0.06944444444444449], [53.250568, 7.650177, 0.06944444444444449], [53.269129, 7.669743, 0.06944444444444449], [53.327219, 7.558195, 0.06944444444444449], [53.330694, 7.511759, 0.06944444444444449], [53.318847, 7.518782, 0.06944444444444449], [53.314314, 7.485564, 0.06944444444444449], [53.33779, 7.557533, 0.06944444444444449], [53.162538, 7.621537, 0.06944444444444449], [53.14022, 7.637278, 0.06944444444444449], [53.13993, 7.619279, 0.06944444444444449], [53.123923, 7.551176, 0.06944444444444449], [53.31375, 7.839762, 0.06944444444444449], [53.271499, 7.697147, 0.06944444444444449], [53.35669, 7.812752, 0.06944444444444449], [53.242423, 7.733098, 0.06944444444444449], [53.10675, 7.416814, 0.06944444444444449], [53.100608, 7.452042, 0.06944444444444449], [53.106793, 8.141015, 0.06944444444444449], [53.109658, 8.147656, 0.06944444444444449], [53.607327, 7.593172, 0.06944444444444449]],
+                {
+  "minOpacity": 0.25,
+  "maxZoom": 6,
+  "radius": 14,
+  "blur": 16,
+}
+            );
+        
+    
+            heat_map_41b1670052d5b3faa8c95cbad83a88ae.addTo(feature_group_5775500d4567854fb070351d195fcbf5);
+        
+    
+            var feature_group_e66ed6e2144bdf6f2d28d70fcec0a0ee = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_08cbe884e9edca3bad6bdfcef566ba34_pointToLayer(feature, latlng) {
+            var opts = {
+  "stroke": true,
+  "color": "#c0392b",
+  "weight": 1,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#c0392b",
+  "fillOpacity": 0.7,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 4,
+};
+            
+            return new L.CircleMarker(latlng, opts)
+        }
+
+        function geo_json_08cbe884e9edca3bad6bdfcef566ba34_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_08cbe884e9edca3bad6bdfcef566ba34 = L.geoJson(null, {
+                onEachFeature: geo_json_08cbe884e9edca3bad6bdfcef566ba34_onEachFeature,
+            
+                pointToLayer: geo_json_08cbe884e9edca3bad6bdfcef566ba34_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_08cbe884e9edca3bad6bdfcef566ba34_add (data) {
+            geo_json_08cbe884e9edca3bad6bdfcef566ba34
+                .addData(data);
+        }
+            geo_json_08cbe884e9edca3bad6bdfcef566ba34_add({"features": [{"geometry": {"coordinates": [7.760559, 53.21674], "type": "Point"}, "properties": {"district": "Ammerland", "kfz_code": "WST", "municipality": "Apen", "name": "Augustfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.091046, 53.124759], "type": "Point"}, "properties": {"district": "Ammerland", "kfz_code": "WST", "municipality": "Edewecht", "name": "Friedrichsfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.560309, 53.392032], "type": "Point"}, "properties": {"district": "Aurich", "kfz_code": "AUR", "municipality": "Gro\u00dfefehn", "name": "Mittegro\u00dfefehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.603827, 53.401328], "type": "Point"}, "properties": {"district": "Aurich", "kfz_code": "AUR", "municipality": "Gro\u00dfefehn", "name": "Ostgro\u00dfefehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.622843, 53.390173], "type": "Point"}, "properties": {"district": "Aurich", "kfz_code": "AUR", "municipality": "Gro\u00dfefehn", "name": "Spetzerfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.527137, 53.382841], "type": "Point"}, "properties": {"district": "Aurich", "kfz_code": "AUR", "municipality": "Gro\u00dfefehn", "name": "Westgro\u00dfefehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.339961, 53.562842], "type": "Point"}, "properties": {"district": "Aurich", "kfz_code": "AUR", "municipality": "Gro\u00dfheide", "name": "Berumerfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.43444, 53.406936], "type": "Point"}, "properties": {"district": "Aurich", "kfz_code": "AUR", "municipality": "Ihlow", "name": "Ihlowerfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.514304, 53.389941], "type": "Point"}, "properties": {"district": "Aurich", "kfz_code": "AUR", "municipality": "Ihlow", "name": "L\u00fcbbertsfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.730353, 53.381762], "type": "Point"}, "properties": {"district": "Aurich", "kfz_code": "AUR", "municipality": "Wiesmoor", "name": "Hinrichsfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.758071, 53.429613], "type": "Point"}, "properties": {"district": "Aurich", "kfz_code": "AUR", "municipality": "Wiesmoor", "name": "Wiesederfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.70319, 53.424808], "type": "Point"}, "properties": {"district": "Aurich", "kfz_code": "AUR", "municipality": "Wiesmoor", "name": "Wilhelmsfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.743408, 53.127678], "type": "Point"}, "properties": {"district": "Cloppenburg", "kfz_code": "CLP", "municipality": "Bar\u00dfel", "name": "Elisabethfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.034471, 53.018261], "type": "Point"}, "properties": {"district": "Cloppenburg", "kfz_code": "CLP", "municipality": "B\u00f6sel", "name": "Kartzfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.802519, 53.084155], "type": "Point"}, "properties": {"district": "Cloppenburg", "kfz_code": "CLP", "municipality": "Friesoythe", "name": "Kamperfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.650177, 53.250568], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Filsum", "name": "Busboomsfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.669743, 53.269129], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Filsum", "name": "Lammertsfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.558195, 53.327219], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Hesel", "name": "Beningafehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.511759, 53.330694], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Moormerland", "name": "Boekzetelerfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.518782, 53.318847], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Moormerland", "name": "Jheringsfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.485564, 53.314314], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Moormerland", "name": "Warsingsfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.557533, 53.33779], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Neukamperfehn", "name": "Neukamperfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.621537, 53.162538], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Ostrhauderfehn", "name": "Holterfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.637278, 53.14022], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Ostrhauderfehn", "name": "Idafehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.619279, 53.13993], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Ostrhauderfehn", "name": "Ostrhauderfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.551176, 53.123923], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Rhauderfehn", "name": "Westrhauderfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.839762, 53.31375], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Uplengen", "name": "Meinersfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.697147, 53.271499], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Uplengen", "name": "Nordgeorgsfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.812752, 53.35669], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Uplengen", "name": "Oltmannsfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.733098, 53.242423], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Uplengen", "name": "S\u00fcdgeorgsfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.416814, 53.10675], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Westoverledingen", "name": "V\u00f6llenerfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.452042, 53.100608], "type": "Point"}, "properties": {"district": "Leer", "kfz_code": "LER", "municipality": "Westoverledingen", "name": "V\u00f6llenerk\u00f6nigsfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.141015, 53.106793], "type": "Point"}, "properties": {"district": "Oldenburg", "kfz_code": "OL", "municipality": "Wardenburg", "name": "S\u00fcd Moslesfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.147656, 53.109658], "type": "Point"}, "properties": {"district": "Oldenburg (Oldb)", "kfz_code": "OL", "municipality": "Oldenburg (Oldb)", "name": "Nord Moslesfehn", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.593172, 53.607327], "type": "Point"}, "properties": {"district": "Wittmund", "kfz_code": "WTM", "municipality": "Moorweg", "name": "Wagnersfehn", "state": "Niedersachsen"}, "type": "Feature"}], "type": "FeatureCollection"});
+        geo_json_08cbe884e9edca3bad6bdfcef566ba34.setStyle(function(feature) {return feature.properties.style;});
+
+        
+    
+    geo_json_08cbe884e9edca3bad6bdfcef566ba34.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["name", "kfz_code"];
+    let aliases = ["Name", "Plate"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+    geo_json_08cbe884e9edca3bad6bdfcef566ba34.bindPopup(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["name", "municipality", "district", "state", "kfz_code"];
+    let aliases = ["Name", "Municipality", "Landkreis", "Bundesland", "Plate"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+            
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "className": "foliumpopup",
+});
+                     
+    
+            geo_json_08cbe884e9edca3bad6bdfcef566ba34.addTo(feature_group_e66ed6e2144bdf6f2d28d70fcec0a0ee);
+        
+    
+            var layer_control_c37d4d2ff98ae0e51a0df8050d4b699a_layers = {
+                base_layers : {
+                },
+                overlays :  {
+                    "Share per hexagon" : feature_group_b813b1255420cde6747fd378c7f31bb2,
+                    "Heatmap of matches" : feature_group_5775500d4567854fb070351d195fcbf5,
+                    "Points" : feature_group_e66ed6e2144bdf6f2d28d70fcec0a0ee,
+                },
+            };
+            let layer_control_c37d4d2ff98ae0e51a0df8050d4b699a = L.control.layers(
+                layer_control_c37d4d2ff98ae0e51a0df8050d4b699a_layers.base_layers,
+                layer_control_c37d4d2ff98ae0e51a0df8050d4b699a_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_1b1177d68a636697916df8ef073aa2c2);
+
+        
+    
+            map_1b1177d68a636697916df8ef073aa2c2.fitBounds(
+                [[53.018261, 7.339961], [53.607327, 8.147656]],
+                {}
+            );
+        
+</script>
+</html>

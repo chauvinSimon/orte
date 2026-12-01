@@ -1,0 +1,43 @@
+
+792 of 45858 places match 'ing$' (1.7 %)
+
+Per Bundesland
+                 state  matches  places  share_%
+                Bayern      711   10189      7.0
+    Schleswig-Holstein       23    2168      1.1
+   Nordrhein-Westfalen       21    4830      0.4
+       Rheinland-Pfalz        8    3145      0.3
+         Niedersachsen        8    5562      0.1
+Mecklenburg-Vorpommern        4    2349      0.2
+               Sachsen        4    2543      0.2
+     Baden-Württemberg        4    4605      0.1
+           Brandenburg        3    2572      0.1
+             Thüringen        3    2340      0.1
+                Bremen        1      31      3.2
+                Hessen        1    2776      0.0
+        Sachsen-Anhalt        1    2227      0.0
+
+Per Landkreis (20 of 108 with matches)
+         district kfz  state  matches  places  share_%
+             Cham CHA Bayern       47     259     18.1
+        Rosenheim  RO Bayern       44     196     22.4
+       Deggendorf DEG Bayern       40     130     30.8
+       Traunstein  TS Bayern       40     167     24.0
+           Passau  PA Bayern       38     218     17.4
+  Straubing-Bogen  SR Bayern       37     167     22.2
+       Regensburg   R Bayern       34     219     15.5
+           Erding  ED Bayern       29     110     26.4
+Dingolfing-Landau DGF Bayern       28     127     22.0
+        Eichstätt  EI Bayern       22     156     14.1
+        Ebersberg EBE Bayern       21      63     33.3
+        Starnberg STA Bayern       19      62     30.6
+Landsberg am Lech  LL Bayern       17      88     19.3
+         Freising  FS Bayern       17     126     13.5
+          Kelheim KEH Bayern       17     134     12.7
+        Altötting  AÖ Bayern       16      57     28.1
+Aichach-Friedberg AIC Bayern       16     127     12.6
+Weilheim-Schongau  WM Bayern       15      94     16.0
+       Rottal-Inn PAN Bayern       14     161      8.7
+   Mühldorf a.Inn  MÜ Bayern       13      94     13.8
+
+Map saved to output/maps/ing.html

@@ -1,0 +1,42 @@
+
+177 of 45858 places match '^Bad ' (0.4 %)
+
+Per Bundesland
+                 state  matches  places  share_%
+                Bayern       35   10189      0.3
+     Baden-Württemberg       30    4605      0.7
+         Niedersachsen       22    5562      0.4
+                Hessen       19    2776      0.7
+   Nordrhein-Westfalen       17    4830      0.4
+             Thüringen       13    2340      0.6
+       Rheinland-Pfalz       13    3145      0.4
+               Sachsen        8    2543      0.3
+        Sachsen-Anhalt        7    2227      0.3
+           Brandenburg        6    2572      0.2
+    Schleswig-Holstein        4    2168      0.2
+Mecklenburg-Vorpommern        3    2349      0.1
+
+Per Landkreis (20 of 120 with matches)
+               district kfz               state  matches  places  share_%
+                   Calw  CW   Baden-Württemberg        4     116      3.4
+              Osnabrück  OS       Niedersachsen        4     227      1.8
+                 Passau  PA              Bayern        4     218      1.8
+          Rhön-Grabfeld NES              Bayern        3     111      2.7
+          Bad Kissingen  KG              Bayern        3     121      2.5
+              Ahrweiler  AW     Rheinland-Pfalz        3     137      2.2
+          Bad Kreuznach  KH     Rheinland-Pfalz        3     134      2.2
+          Wetteraukreis  FB              Hessen        3     148      2.0
+              Heilbronn  HN   Baden-Württemberg        3     154      1.9
+        Minden-Lübbecke  MI Nordrhein-Westfalen        3     180      1.7
+              Göttingen  GÖ       Niedersachsen        3     188      1.6
+                  Soest  SO Nordrhein-Westfalen        3     184      1.6
+           Ortenaukreis  OG   Baden-Württemberg        3     202      1.5
+              Rosenheim  RO              Bayern        3     196      1.5
+ Garmisch-Partenkirchen GAP              Bayern        2      53      3.8
+Bad Tölz-Wolfratshausen TÖL              Bayern        2      87      2.3
+              Paderborn  PB Nordrhein-Westfalen        2      92      2.2
+              Göppingen  GP   Baden-Württemberg        2      89      2.2
+  Unstrut-Hainich-Kreis  UH           Thüringen        2      92      2.2
+              Karlsruhe  KA   Baden-Württemberg        2     105      1.9
+
+Map saved to output/maps/bad.html

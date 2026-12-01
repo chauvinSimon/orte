@@ -1,0 +1,40 @@
+
+385 of 45858 places match 'rod[ea]$' (0.8 %)
+
+Per Bundesland
+                 state  matches  places  share_%
+             Thüringen      119    2340      5.1
+         Niedersachsen       84    5562      1.5
+                Hessen       78    2776      2.8
+        Sachsen-Anhalt       72    2227      3.2
+               Sachsen       15    2543      0.6
+   Nordrhein-Westfalen        9    4830      0.2
+Mecklenburg-Vorpommern        3    2349      0.1
+    Schleswig-Holstein        2    2168      0.1
+                Bayern        2   10189      0.0
+           Brandenburg        1    2572      0.0
+
+Per Landkreis (20 of 77 with matches)
+                district kfz          state  matches  places  share_%
+               Eichsfeld EIC      Thüringen       32     130     24.6
+     Werra-Meißner-Kreis ESW         Hessen       28     133     21.1
+        Mansfeld-Südharz MSH Sachsen-Anhalt       26     162     16.0
+           Wartburgkreis WAK      Thüringen       23     166     13.9
+               Göttingen  GÖ  Niedersachsen       21     188     11.2
+                    Harz  HZ Sachsen-Anhalt       20     137     14.6
+      Schwalm-Eder-Kreis  HR         Hessen       19     243      7.8
+      Hersfeld-Rotenburg HEF         Hessen       18     161     11.2
+              Nordhausen NDH      Thüringen       16      83     19.3
+                Northeim NOM  Niedersachsen       15     163      9.2
+         Burgenlandkreis BLK Sachsen-Anhalt       15     272      5.5
+           Weimarer Land  AP      Thüringen        8     153      5.2
+Braunschweig (kreisfrei)  BS  Niedersachsen        7      37     18.9
+         Kyffhäuserkreis KYF      Thüringen        7     103      6.8
+                  Goslar  GS  Niedersachsen        6      68      8.8
+               Helmstedt  HE  Niedersachsen        6      75      8.0
+   Unstrut-Hainich-Kreis  UH      Thüringen        6      92      6.5
+                   Gotha GTH      Thüringen        6      96      6.2
+            Wolfenbüttel  WF  Niedersachsen        6     106      5.7
+         Region Hannover   H  Niedersachsen        6     289      2.1
+
+Map saved to output/maps/rode_roda.html

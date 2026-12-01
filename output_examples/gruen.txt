@@ -1,0 +1,27 @@
+
+113 of 45858 places match 'grün$' (0.2 %)
+
+Per Bundesland
+    state  matches  places  share_%
+  Sachsen       62    2543      2.4
+   Bayern       39   10189      0.4
+Thüringen       12    2340      0.5
+
+Per Landkreis (14 of 14 with matches)
+                  district kfz     state  matches  places  share_%
+             Vogtlandkreis   V   Sachsen       49     244     20.1
+                       Hof  HO    Bayern       20     157     12.7
+                   Zwickau   Z   Sachsen        9     174      5.2
+Wunsiedel i.Fichtelgebirge WUN    Bayern        6      85      7.1
+          Saale-Orla-Kreis SOK Thüringen        6     182      3.3
+             Tirschenreuth TIR    Bayern        5     157      3.2
+                     Greiz GRZ Thüringen        5     190      2.6
+           Erzgebirgskreis ERZ   Sachsen        4     195      2.1
+                   Kronach  KC    Bayern        3     107      2.8
+     Neustadt a.d.Waldnaab NEW    Bayern        2     170      1.2
+                  Kulmbach  KU    Bayern        1     137      0.7
+       Saalfeld-Rudolstadt SLF Thüringen        1     180      0.6
+                      Cham CHA    Bayern        1     259      0.4
+                  Bayreuth  BT    Bayern        1     245      0.4
+
+Map saved to output/maps/gruen.html

@@ -1,0 +1,33 @@
+
+237 of 45858 places match 'reuth$' (0.5 %)
+
+Per Bundesland
+    state  matches  places  share_%
+   Bayern      222   10189      2.2
+Thüringen       11    2340      0.5
+  Sachsen        4    2543      0.2
+
+Per Landkreis (20 of 41 with matches)
+                  district kfz     state  matches  places  share_%
+             Tirschenreuth TIR    Bayern       44     157     28.0
+                  Bayreuth  BT    Bayern       30     245     12.2
+     Neustadt a.d.Waldnaab NEW    Bayern       26     170     15.3
+                       Hof  HO    Bayern       24     157     15.3
+                  Kulmbach  KU    Bayern       21     137     15.3
+                 Forchheim  FO    Bayern        8     156      5.1
+                   Bamberg  BA    Bayern        7     239      2.9
+Wunsiedel i.Fichtelgebirge WUN    Bayern        6      85      7.1
+        Erlangen-Höchstadt ERH    Bayern        6     107      5.6
+                      Roth  RH    Bayern        6     179      3.4
+               Lichtenfels LIF    Bayern        5     115      4.3
+           Amberg-Sulzbach  AS    Bayern        5     199      2.5
+          Saale-Orla-Kreis SOK Thüringen        4     182      2.2
+                    Passau  PA    Bayern        4     218      1.8
+                  Miesbach  MB    Bayern        3      60      5.0
+                 Sonneberg SON Thüringen        3      66      4.5
+                   Ansbach  AN    Bayern        3     427      0.7
+      Bayreuth (kreisfrei)  BT    Bayern        2      19     10.5
+    Ingolstadt (kreisfrei)  IN    Bayern        2      25      8.0
+          Freyung-Grafenau FRG    Bayern        2     136      1.5
+
+Map saved to output/maps/reuth.html

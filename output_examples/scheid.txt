@@ -1,0 +1,35 @@
+
+202 of 45858 places match 'scheid$' (0.4 %)
+
+Per Bundesland
+              state  matches  places  share_%
+    Rheinland-Pfalz      103    3145      3.3
+Nordrhein-Westfalen       84    4830      1.7
+             Hessen        7    2776      0.3
+           Saarland        5     394      1.3
+             Bayern        3   10189      0.0
+
+Per Landkreis (20 of 40 with matches)
+                  district kfz               state  matches  places  share_%
+   Eifelkreis Bitburg-Prüm BIT     Rheinland-Pfalz       36     283     12.7
+          Rhein-Sieg-Kreis  SU Nordrhein-Westfalen       28     269     10.4
+                   Neuwied  NR     Rheinland-Pfalz       17     135     12.6
+          Märkischer Kreis  MK Nordrhein-Westfalen       13     170      7.6
+                Euskirchen  EU Nordrhein-Westfalen       13     208      6.2
+       Bernkastel-Wittlich WIL     Rheinland-Pfalz       10     159      6.3
+                 Ahrweiler  AW     Rheinland-Pfalz        8     137      5.8
+      Oberbergischer Kreis  GM Nordrhein-Westfalen        7     220      3.2
+           Westerwaldkreis  WW     Rheinland-Pfalz        7     229      3.1
+               Vulkaneifel DAU     Rheinland-Pfalz        6     149      4.0
+Rheinisch-Bergischer Kreis  GL Nordrhein-Westfalen        5     109      4.6
+      Rhein-Hunsrück-Kreis SIM     Rheinland-Pfalz        5     180      2.8
+            Trier-Saarburg  TR     Rheinland-Pfalz        4     170      2.4
+        Schwalm-Eder-Kreis  HR              Hessen        4     243      1.6
+       Städteregion Aachen  AC Nordrhein-Westfalen        3     119      2.5
+      Solingen (kreisfrei)  SG Nordrhein-Westfalen        2      13     15.4
+                  Mettmann  ME Nordrhein-Westfalen        2      47      4.3
+                St. Wendel WND            Saarland        2      69      2.9
+         Ennepe-Ruhr-Kreis  EN Nordrhein-Westfalen        2      76      2.6
+              Mainz-Bingen  MZ     Rheinland-Pfalz        2      84      2.4
+
+Map saved to output/maps/scheid.html

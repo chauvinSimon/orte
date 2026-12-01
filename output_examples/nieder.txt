@@ -1,0 +1,43 @@
+
+472 of 45858 places match '^Nieder' (1.0 %)
+
+Per Bundesland
+                 state  matches  places  share_%
+                Hessen       95    2776      3.4
+       Rheinland-Pfalz       88    3145      2.8
+                Bayern       76   10189      0.7
+   Nordrhein-Westfalen       68    4830      1.4
+               Sachsen       52    2543      2.0
+     Baden-Württemberg       30    4605      0.7
+             Thüringen       21    2340      0.9
+         Niedersachsen       15    5562      0.3
+           Brandenburg        8    2572      0.3
+              Saarland        7     394      1.8
+        Sachsen-Anhalt        7    2227      0.3
+    Schleswig-Holstein        3    2168      0.1
+Mecklenburg-Vorpommern        2    2349      0.1
+
+Per Landkreis (20 of 180 with matches)
+                 district kfz               state  matches  places  share_%
+  Eifelkreis Bitburg-Prüm BIT     Rheinland-Pfalz       11     283      3.9
+      Siegen-Wittgenstein  SI Nordrhein-Westfalen        9     171      5.3
+                  Zwickau   Z             Sachsen        9     174      5.2
+       Marburg-Biedenkopf  MR              Hessen        9     184      4.9
+         Rhein-Sieg-Kreis  SU Nordrhein-Westfalen        9     269      3.3
+            Mittelsachsen  FG             Sachsen        9     308      2.9
+    Rheingau-Taunus-Kreis RÜD              Hessen        8     118      6.8
+                  Neuwied  NR     Rheinland-Pfalz        8     135      5.9
+          Straubing-Bogen  SR              Bayern        8     167      4.8
+                  Görlitz  GR             Sachsen        8     211      3.8
+         Limburg-Weilburg  LM              Hessen        7     114      6.1
+            Wetteraukreis  FB              Hessen        7     148      4.7
+          Lahn-Dill-Kreis LDK              Hessen        7     149      4.7
+Altenkirchen (Westerwald)  AK     Rheinland-Pfalz        7     154      4.5
+     Rhein-Hunsrück-Kreis SIM     Rheinland-Pfalz        7     180      3.9
+                 Landshut  LA              Bayern        7     187      3.7
+       Hochsauerlandkreis HSK Nordrhein-Westfalen        7     200      3.5
+        Main-Kinzig-Kreis MKK              Hessen        6     156      3.8
+          Vogelsbergkreis  VB              Hessen        6     183      3.3
+          Erzgebirgskreis ERZ             Sachsen        6     195      3.1
+
+Map saved to output/maps/nieder.html
