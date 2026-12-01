@@ -7,6 +7,16 @@ All German settlements from official data, with Landkreis, number plate code and
 | `orte.py` | Download the data, build the dataset, search by name or position. |
 | `placemap.py` | Search names by regex, print stats and draw a map. |
 
+## Example
+
+|                                                   ![berg.gif](media/berg.gif)                                                   | 
+|:-----------------------------------------------------------------------------------------------------------------------------------------------:| 
+| *Example of places ending with `-berg`.* |
+
+See other examples in [output_examples](output_examples):
+- Download and open the `.html` to see the map.
+- Look at statistics in the `.txt` file.
+
 ## Setup
 
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/). Run this once in the project folder:
