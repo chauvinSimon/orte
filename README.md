@@ -145,7 +145,7 @@ uv run placemap.py '^Unter'          # compare with the next one
 uv run placemap.py '^Nieder'
 
 # Multiple
-python placemap.py 'ow$' 'bek$' 'ham$' 'ing$' 'ried$' 'reuth$' 'leben$' 'stedt$' 'ingen$' 'weiler$' 'hofen$' 'stetten$' 'bronn$'  'rod$' 'agen$' 'storf$' 'um$' 'moor$' 'rath$' 'hoven$' 'scheid$' 'kirchen$' 'walde$' 'schwitz$' 'büll$' 'büttel$' 'koog$' '(fehn|vehn)$' 'grün$' 'rode$' 'roda$' 'nitz$' 'litz$' 'by$'
+python placemap.py 'ow$' 'bek$' 'ham$' 'ing$' 'ried$' 'reuth$' 'leben$' 'stedt$' 'ingen$' 'weiler$' 'hofen$' 'stetten$' 'bronn$'  'rod$' 'agen$' 'storf$' 'um$' 'moor$' 'rath$' 'hoven$' 'scheid$' 'walde$' 'schwitz$' 'büll$' 'büttel$' 'koog$' '(fehn|vehn)$' 'grün$' 'rode$' 'roda$' 'nitz$' 'litz$' 'by$'
 ```
 
 ## Data licence

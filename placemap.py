@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import re
 from pathlib import Path
 
@@ -189,6 +190,33 @@ def add_density(group: folium.FeatureGroup, hits: pd.DataFrame, colour: str) -> 
             max_zoom=6, gradient=gradient).add_to(group)
 
 
+def add_toggle_button(m: folium.Map, group_names: list[str]) -> None:
+    """Button under the layer control: hide all regex layers, or show them all again."""
+    script = f"""
+window.addEventListener('load', function () {{
+  var map = {m.get_name()};
+  var names = {json.dumps(group_names)};
+  var Toggle = L.Control.extend({{
+    onAdd: function () {{
+      var b = L.DomUtil.create('button');
+      b.textContent = 'Toggle all';
+      b.style.cssText = 'padding:4px 10px;cursor:pointer;background:#fff;' +
+        'border:2px solid rgba(0,0,0,0.2);border-radius:4px;font:12px sans-serif';
+      L.DomEvent.disableClickPropagation(b);
+      b.onclick = function () {{
+        var groups = names.map(function (n) {{ return window[n]; }});
+        var anyOn = groups.some(function (g) {{ return map.hasLayer(g); }});
+        groups.forEach(function (g) {{ anyOn ? map.removeLayer(g) : map.addLayer(g); }});
+      }};
+      return b;
+    }}
+  }});
+  new Toggle({{position: 'topright'}}).addTo(map);
+}});
+"""
+    m.get_root().script.add_child(folium.Element(script))
+
+
 def make_map(groups: dict[str, pd.DataFrame], out: Path, df: pd.DataFrame | None = None,
              hex_km: float = 20, min_places: int = 5, share: bool = False) -> None:
     """Save the map. groups maps each regex to its matching places."""
@@ -196,6 +224,7 @@ def make_map(groups: dict[str, pd.DataFrame], out: Path, df: pd.DataFrame | None
     m = folium.Map(location=[51.2, 10.4], zoom_start=6, tiles=None, prefer_canvas=True)
     folium.TileLayer(TILES, attr=ATTRIBUTION, max_zoom=18, control=False).add_to(m)
 
+    toggled: list[str] = []  # regex layers only, the hidden share layers are left alone
     # Colours follow the argument order, the layer control lists the largest first
     coloured = [(p, h, PALETTE[i % len(PALETTE)]) for i, (p, h) in enumerate(groups.items())]
     for pattern, hits, colour in sorted(coloured, key=lambda t: len(t[1]), reverse=True):
@@ -207,8 +236,10 @@ def make_map(groups: dict[str, pd.DataFrame], out: Path, df: pd.DataFrame | None
         group = folium.FeatureGroup(name=layer_name(label, colour, len(hits))).add_to(m)
         add_density(group, hits, colour)
         add_points(group, hits, label, colour)
+        toggled.append(group.get_name())
 
     folium.LayerControl(collapsed=False).add_to(m)
+    add_toggle_button(m, toggled)
     allhits = pd.concat(groups.values())
     m.fit_bounds([[float(allhits.latitude.min()), float(allhits.longitude.min())],
                   [float(allhits.latitude.max()), float(allhits.longitude.max())]])
