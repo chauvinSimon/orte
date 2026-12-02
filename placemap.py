@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Map all German places whose name matches a regex, with counts per state and district.
+"""Map all German places whose name matches one or more regexes.
 
   python placemap.py 'berg$'
-  python placemap.py '(ing|ham)$' --top 30
+  python placemap.py 'berg$' 'ham$' 'ing$' 'dorf$'     # one colour per regex
   python placemap.py -i 'berg' --csv
   python placemap.py -- '-berg$'      # use -- if the regex starts with a dash
-  python placemap.py 'ingen$' --hex-km 10
+  python placemap.py 'ingen$' --share --hex-km 10      # add the hexagon share layer
 
-Map layers (switch them at the top right):
+Map layers (switch them at the top right, one entry per regex with a coloured dot):
+  Regex    transparent density overlay plus every matching place with details
+           (shown by default)
   Share    hexagons coloured by the percentage of local places that match
-  Heatmap  where matching places are concentrated (absolute numbers)
-  Points   every matching place with details
+           (only with --share, hidden until you tick it)
 """
 from __future__ import annotations
 
@@ -30,6 +31,30 @@ TILES = ("https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web_grau/"
          "default/WEBMERCATOR/{z}/{y}/{x}.png")
 ATTRIBUTION = ("&copy; BKG (dl-de/by-2-0), <a href='https://sgx.geodatenzentrum.de/"
                "web_public/gdz/datenquellen/Datenquellen_TopPlusOpen.html'>data sources</a>")
+PALETTE = ["#e6194b", "#4363d8", "#3cb44b", "#f58231", "#911eb4",
+           "#008080", "#f032e6", "#9a6324", "#808000", "#000075"]
+
+
+def rgba(colour: str, alpha: float) -> str:
+    r, g, b = (int(colour[i:i + 2], 16) for i in (1, 3, 5))
+    return f"rgba({r},{g},{b},{alpha})"
+
+
+def display_label(pattern: str) -> str:
+    """'witz$' -> '-witz', '^Bad' -> 'Bad-', anything else stays as typed."""
+    if pattern.startswith("^") and not pattern.endswith("$"):
+        return pattern[1:] + "-"
+    if pattern.endswith("$") and not pattern.startswith("^"):
+        return "-" + pattern[:-1]
+    return pattern
+
+
+def layer_name(label: str, colour: str, count: int | None = None, suffix: str = "") -> str:
+    """Layer control entry with a coloured dot (Leaflet renders the name as HTML)."""
+    dot = (f"<span style='display:inline-block;width:10px;height:10px;border-radius:50%;"
+           f"background:{colour};margin:0 4px 0 2px'></span>")
+    extra = f" ({count})" if count is not None else ""
+    return f"{dot}{html.escape(label)}{extra}{suffix}"
 
 
 def load(path: Path) -> pd.DataFrame:
@@ -96,20 +121,20 @@ def hex_bins(df: pd.DataFrame, mask: pd.Series, width_km: float) -> pd.DataFrame
     return t
 
 
-def add_share_layer(m: folium.Map, df: pd.DataFrame, mask: pd.Series,
-                    width_km: float, min_places: int) -> bool:
-    """Return False if there is nothing to show."""
+def add_share_layer(m: folium.Map, df: pd.DataFrame, mask: pd.Series, label: str,
+                    colour: str, width_km: float, min_places: int) -> None:
+    """Hexagon layer for one regex (hidden by default)."""
     t = hex_bins(df, mask, width_km)
     t = t[(t.matches > 0) & (t.places >= min_places)]
     if t.empty:
-        print("No hexagon is large enough for the share layer. "
+        print(f"No hexagon is large enough for the share layer of {label!r}. "
               "Try a larger --hex-km or a smaller --min-places.")
-        return False
+        return
     # Cap the scale at the 95th percentile so that outliers do not wash out the rest
     top = max(float(t.share.quantile(0.95)), 1.0)
     colours = LinearColormap(["#ffffb2", "#fecc5c", "#fd8d3c", "#f03b20", "#800026"],
                              vmin=0, vmax=top)
-    colours.caption = "Matching places (%)"
+    colours.caption = f"{label}: matching places (%)"
     angles = np.radians(np.arange(30, 390, 60))
     to_geo = Transformer.from_crs("EPSG:25832", "EPSG:4326", always_xy=True)
     features = []
@@ -123,7 +148,8 @@ def add_share_layer(m: folium.Map, df: pd.DataFrame, mask: pd.Series,
             "properties": {"colour": colours(min(c.share, top)),
                            "label": f"{c.matches} of {c.places} places ({c.share:.1f} %)"},
         })
-    group = folium.FeatureGroup(name="Share per hexagon").add_to(m)
+    group = folium.FeatureGroup(name=layer_name(label, colour, suffix=" (share)"),
+                                show=False).add_to(m)
     folium.GeoJson(
         {"type": "FeatureCollection", "features": features},
         style_function=lambda f: {"fillColor": f["properties"]["colour"], "color": "#666",
@@ -131,65 +157,80 @@ def add_share_layer(m: folium.Map, df: pd.DataFrame, mask: pd.Series,
         tooltip=folium.GeoJsonTooltip(fields=["label"], aliases=[""], labels=False),
     ).add_to(group)
     colours.add_to(m)
-    return True
 
 
-def make_map(hits: pd.DataFrame, out: Path, df: pd.DataFrame | None = None,
-             hex_km: float = 20, min_places: int = 5) -> None:
-    """Save the map. Pass all places as df to get the share layer too."""
+def add_points(group: folium.FeatureGroup, hits: pd.DataFrame, label: str,
+               colour: str) -> None:
     fields = ["name", "municipality", "district", "state", "kfz_code"]
     labels = ["Name", "Municipality", "Landkreis", "Bundesland", "Plate"]
     features = [{
         "type": "Feature",
         "geometry": {"type": "Point", "coordinates": [float(r.longitude), float(r.latitude)]},
-        "properties": {f: html.escape(str(getattr(r, f))) for f in fields},
+        "properties": {f: html.escape(str(getattr(r, f))) for f in fields} | {"regex": label},
     } for r in hits.itertuples()]
+    folium.GeoJson(
+        {"type": "FeatureCollection", "features": features},
+        marker=folium.CircleMarker(radius=4, weight=1, color=colour,
+                                   fill=True, fill_color=colour, fill_opacity=0.7),
+        tooltip=folium.GeoJsonTooltip(fields=["name", "kfz_code"], aliases=["Name", "Plate"]),
+        popup=folium.GeoJsonPopup(fields=["regex"] + fields, aliases=["Regex"] + labels),
+    ).add_to(group)
 
-    # Official BKG background map: no API key, works when opened from disk
-    m = folium.Map(location=[51.2, 10.4], zoom_start=6, tiles=None, prefer_canvas=True)
-    folium.TileLayer(TILES, attr=ATTRIBUTION, max_zoom=18, control=False).add_to(m)
-    has_share = False
-    if df is not None:
-        # Same index selects the matches within all places
-        mask = pd.Series(df.index.isin(hits.index), index=df.index)
-        has_share = add_share_layer(m, df, mask, hex_km, min_places)
 
-    heat = folium.FeatureGroup(name="Heatmap of matches", show=not has_share).add_to(m)
-    # Scale the weights so that dense areas turn red in the country-wide view
+def add_density(group: folium.FeatureGroup, hits: pd.DataFrame, colour: str) -> None:
+    """Transparent heat overlay that fades from clear to the regex colour."""
+    # Scale the weights so that dense areas saturate in the country-wide view
     busy = hex_bins(hits, pd.Series(True, index=hits.index), 25).matches.quantile(0.95)
     weighted = hits[["latitude", "longitude"]].astype(float).assign(
         weight=min(1.0, 1.0 / float(busy)))
-    HeatMap(weighted.values.tolist(), radius=14, blur=16, min_opacity=0.25,
-            max_zoom=6).add_to(heat)
+    gradient = {0.0: rgba(colour, 0), 0.3: rgba(colour, 0.25),
+                0.7: rgba(colour, 0.55), 1.0: rgba(colour, 0.85)}
+    HeatMap(weighted.values.tolist(), radius=14, blur=16, min_opacity=0.05,
+            max_zoom=6, gradient=gradient).add_to(group)
 
-    points = folium.FeatureGroup(name="Points", show=False).add_to(m)
-    folium.GeoJson(
-        {"type": "FeatureCollection", "features": features},
-        marker=folium.CircleMarker(radius=4, weight=1, color="#c0392b",
-                                   fill=True, fill_opacity=0.7),
-        tooltip=folium.GeoJsonTooltip(fields=["name", "kfz_code"], aliases=["Name", "Plate"]),
-        popup=folium.GeoJsonPopup(fields=fields, aliases=labels),
-    ).add_to(points)
+
+def make_map(groups: dict[str, pd.DataFrame], out: Path, df: pd.DataFrame | None = None,
+             hex_km: float = 20, min_places: int = 5, share: bool = False) -> None:
+    """Save the map. groups maps each regex to its matching places."""
+    # Official BKG background map: no API key, works when opened from disk
+    m = folium.Map(location=[51.2, 10.4], zoom_start=6, tiles=None, prefer_canvas=True)
+    folium.TileLayer(TILES, attr=ATTRIBUTION, max_zoom=18, control=False).add_to(m)
+
+    for i, (pattern, hits) in enumerate(groups.items()):
+        colour = PALETTE[i % len(PALETTE)]
+        label = display_label(pattern)
+        if share and df is not None:
+            mask = pd.Series(df.index.isin(hits.index), index=df.index)
+            add_share_layer(m, df, mask, label, colour, hex_km, min_places)
+        # One entry per regex: density and points switch on and off together
+        group = folium.FeatureGroup(name=layer_name(label, colour, len(hits))).add_to(m)
+        add_density(group, hits, colour)
+        add_points(group, hits, label, colour)
+
     folium.LayerControl(collapsed=False).add_to(m)
-    m.fit_bounds([[float(hits.latitude.min()), float(hits.longitude.min())],
-                  [float(hits.latitude.max()), float(hits.longitude.max())]])
+    allhits = pd.concat(groups.values())
+    m.fit_bounds([[float(allhits.latitude.min()), float(allhits.longitude.min())],
+                  [float(allhits.latitude.max()), float(allhits.longitude.max())]])
     out.parent.mkdir(parents=True, exist_ok=True)
     m.save(str(out))
 
 
-def file_stem(pattern: str) -> str:
-    return re.sub(r"[^\w]+", "_", pattern).strip("_") or "regex"
+def file_stem(patterns: list[str]) -> str:
+    stem = "__".join(re.sub(r"[^\w]+", "_", p).strip("_") or "regex" for p in patterns)
+    return stem[:80]
 
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("regex", help="regular expression, in single quotes")
+    ap.add_argument("regex", nargs="+", help="one or more regular expressions, in single quotes")
     ap.add_argument("-i", "--ignore-case", action="store_true")
     ap.add_argument("--file", type=Path, default=Path("output/places.parquet"))
-    ap.add_argument("--out", type=Path, help="HTML file (default: output/map_<regex>.html)")
+    ap.add_argument("--out", type=Path, help="HTML file (default: output/map_<regexes>.html)")
     ap.add_argument("--top", type=int, default=20,
-                    help="number of Landkreise to print, 0 = all")
+                    help="number of Landkreise to print per regex, 0 = all")
+    ap.add_argument("--share", action="store_true",
+                    help="also add the hexagon share layer (hidden by default)")
     ap.add_argument("--hex-km", type=float, default=20, help="hexagon width in km")
     ap.add_argument("--min-places", type=int, default=5,
                     help="hide hexagons with fewer places in total")
@@ -197,31 +238,41 @@ def main(argv=None) -> None:
     a = ap.parse_args(argv)
     if a.hex_km <= 0:
         ap.error("--hex-km must be positive")
+    if len(a.regex) > len(PALETTE):
+        print(f"Note: more than {len(PALETTE)} regexes, colours will repeat.")
 
     df = load(a.file)
-    mask = match(df, a.regex, a.ignore_case)
-    hits = df[mask]
-    if hits.empty:
-        raise SystemExit(f"No place name matches {a.regex!r}.")
+    groups, all_states, all_districts = {}, [], []
+    for pattern in a.regex:
+        mask = match(df, pattern, a.ignore_case)
+        hits = df[mask]
+        if hits.empty:
+            print(f"\nNo place name matches {pattern!r}, skipped.")
+            continue
+        groups[pattern] = hits
+        states, districts = stats(df, mask)
+        print(f"\n=== {pattern!r}: {len(hits)} of {len(df)} places "
+              f"({100 * len(hits) / len(df):.1f} %)")
+        print("\nPer Bundesland")
+        print(states.to_string(index=False))
+        shown = districts if a.top <= 0 else districts.head(a.top)
+        print(f"\nPer Landkreis ({len(shown)} of {len(districts)} with matches)")
+        print(shown.to_string(index=False))
+        all_states.append(states.assign(regex=pattern))
+        all_districts.append(districts.assign(regex=pattern))
+    if not groups:
+        raise SystemExit("No place name matches any of the regexes.")
 
-    states, districts = stats(df, mask)
-    print(f"\n{len(hits)} of {len(df)} places match {a.regex!r} "
-          f"({100 * len(hits) / len(df):.1f} %)")
-    print("\nPer Bundesland")
-    print(states.to_string(index=False))
-    shown = districts if a.top <= 0 else districts.head(a.top)
-    print(f"\nPer Landkreis ({len(shown)} of {len(districts)} with matches)")
-    print(shown.to_string(index=False))
-
-    out = a.out or a.file.parent / f"map_{file_stem(a.regex)}.html"
-    make_map(hits, out, df, a.hex_km, a.min_places)
+    out = a.out or a.file.parent / f"map_{file_stem(list(groups))}.html"
+    make_map(groups, out, df, a.hex_km, a.min_places, a.share)
     print(f"\nMap saved to {out}")
 
     if a.csv:
         base = out.with_suffix("")
-        hits.to_csv(f"{base}_places.csv", index=False)
-        states.to_csv(f"{base}_states.csv", index=False)
-        districts.to_csv(f"{base}_districts.csv", index=False)  # always all rows
+        pd.concat([h.assign(regex=p) for p, h in groups.items()]).to_csv(
+            f"{base}_places.csv", index=False)
+        pd.concat(all_states).to_csv(f"{base}_states.csv", index=False)
+        pd.concat(all_districts).to_csv(f"{base}_districts.csv", index=False)  # all rows
         print(f"CSV files saved as {base}_*.csv")
 
 
