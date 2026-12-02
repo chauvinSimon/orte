@@ -25,17 +25,17 @@ SUFFIXES = {
 
     "burg$": "Althochdeutsch burg, mittelhochdeutsch burc. Bedeutet befestigter Ort, Burg oder befestigte Siedlung. Ursprünglich eine Befestigung bzw. ein geschützter Siedlungsplatz.",
 
-    "agen$": "Keine eindeutig belegte, eigenständige deutsche Ortsnamenendung mit einer einheitlichen Bedeutung. Kann Bestandteil längerer Namenbestandteile sein, beispielsweise von -hagen. Ohne konkrete Ortsnamen und historische Schreibweisen ist eine eigenständige Herkunftszuweisung nicht seriös möglich.",
-
     "weiler$": "Aus lateinisch villare, abgeleitet von villa. Bedeutet ursprünglich zu einem Landgut gehörende Siedlung bzw. Gehöftgruppe. Über das Althochdeutsche ins Deutsche gelangt.",
+
+    "hagen$": "Althochdeutsch hagan bzw. mittelhochdeutsch hagen. Bedeutet ursprünglich eingefriedetes, umhegtes oder abgegrenztes Gelände, häufig eine umzäunte Siedlung oder ein geschützter Wohnplatz. Verwandt mit Hag (Hecke, Einfriedung). In manchen Fällen kann auch eine Rodungs- oder Waldsiedlung gemeint sein.",
+
+    "witz$": "Slawischer Ursprung, insbesondere aus dem Altsorbischen. Geht häufig auf die Endung -ovici bzw. -ici zurück. Ursprünglich eine patronymische bzw. kollektive Bezeichnung: 'die Leute, Nachkommen oder Angehörigen des ...'. Der erste Namenbestandteil ist häufig ein Personenname. Nicht mit dem deutschen Wort 'Witz' verwandt.",
 
     "nitz$": "Häufig eine eingedeutschte Form slawischer Ortsnamenbestandteile, insbesondere aus altsorbischen Formen auf -nica. Die konkrete Bedeutung hängt vom zugrunde liegenden slawischen Wortstamm ab. Nicht pauschal mit 'Dorf' übersetzbar.",
 
     "stadt$": "Althochdeutsch stat, mittelhochdeutsch stat. Ursprünglich Stätte, Platz oder Wohnstätte. Ab dem Mittelalter zunehmend Bezeichnung einer Siedlung bzw. einer rechtlich privilegierten Bürgersiedlung.",
 
     "rode$": "Althochdeutsch bzw. mittelhochdeutsch roden. Bedeutet durch Rodung gewonnenes Land. Bezeichnet eine Siedlung, die durch das Entfernen von Wald zur landwirtschaftlichen Nutzung entstanden ist.",
-
-    # "eben$": "Althochdeutsch ëbanōti bzw. mittelhochdeutsch eben. Bezieht sich auf eine ebene, flache oder wenig geneigte Landschaft. Die konkrete Ortsnamenbildung ist vom jeweiligen Namen abhängig; keine allgemein gültige Siedlungsendung.",
 
     "kirchen$": "Althochdeutsch kirihha, mittelhochdeutsch kirche. Bedeutet Kirche. Bezeichnet einen Ort, dessen Namensgebung mit einer Kirche, einem kirchlichen Zentrum oder einer kirchlichen Einrichtung verbunden ist.",
 
@@ -77,9 +77,7 @@ SUFFIXES = {
 
     "bek$": "Niederdeutsch bek bzw. beke. Bedeutet Bach oder kleiner Wasserlauf. Verwandt mit mittelniederdeutschen Formen für Bach und Fließgewässer.",
 
-    "land$": "Althochdeutsch lant, mittelhochdeutsch lant. Bedeutet Land, Gebiet oder Landschaft. Als Ortsnamenbestandteil verweist es auf ein bestimmtes Gebiet oder eine territoriale Landschaftsbezeichnung.",
-
-    "schwitz$": "Keine eigenständige, allgemein belegte deutsche Ortsnamenendung. Häufig ist -schwitz Bestandteil slawisch geprägter Namen auf -witz bzw. -ovici. Das slawische Suffix -ovici bezeichnet ursprünglich eine Personengruppe bzw. die Nachkommen oder Angehörigen einer Person. Die genaue Zerlegung hängt vom konkreten Namen ab.",
+    # "land$": "Althochdeutsch lant, mittelhochdeutsch lant. Bedeutet Land, Gebiet oder Landschaft. Als Ortsnamenbestandteil verweist es auf ein bestimmtes Gebiet oder eine territoriale Landschaftsbezeichnung.",
 
     "by$": "Altnordisch bzw. skandinavisch bý, dänisch by. Bedeutet Dorf, Siedlung oder Wohnort. In deutschen Ortsnamen besonders in Schleswig-Holstein und im ehemals dänisch beeinflussten norddeutschen Raum anzutreffen.",
 
@@ -91,3 +89,5 @@ SUFFIXES = {
 
     "koog$": "Niederdeutsch bzw. norddeutsch Koog, verwandt mit niederländisch koog. Bezeichnet durch Deiche und Entwässerung dem Meer abgewonnenes Land. Typisch für die Marschlandschaften an der Nordseeküste."
 }
+
+print("python placemap.py " + " ".join([f'"{s}"' for s in SUFFIXES]))
