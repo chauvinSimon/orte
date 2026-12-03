@@ -151,3 +151,4 @@ python placemap.py 'ow$' 'bek$' 'ham$' 'ing$' 'ried$' 'reuth$' 'leben$' 'stedt$'
 ## Data licence
 
 Place data and background map: © Bundesamt für Kartographie und Geodäsie, [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0). The plate code data also comes from the Kraftfahrt-Bundesamt. The build script converts the coordinates and joins the two datasets.
+

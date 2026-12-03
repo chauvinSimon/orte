@@ -6,6 +6,12 @@
   python placeanim.py --seed 7                # other random examples
   python placeanim.py --mode accumulate       # earlier suffixes stay as faint dots
   python placeanim.py --png-dir frames        # PNG frames instead of an MP4
+  python placeanim.py --no-video              # only export the slides as PNG images
+  python placeanim.py --title 'Wo liegt\nwas?'  # other title for the intro slide
+
+The video starts with an intro slide (title, short text, mosaic of all suffix maps).
+Every slide is also saved as PNG in --slides-dir (default output/slides): 00_intro.png,
+01_<suffix>.png and so on, and a last one with all suffixes together.
 
 suffixes.py holds a dict SUFFIXES = {regex: explanation}. Its order is the order in the
 video, the explanation is shown below the big suffix. Regexes given on the command line
@@ -29,6 +35,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.colors import to_rgba
 import pandas as pd
 from pyproj import Transformer
 
@@ -47,6 +54,18 @@ DPI = 150
 EXPLANATION_SIZE, EXPLANATION_SPACING = 11, 1.4
 CHAR_WIDTH = 0.602  # width of a monospace character in units of the font size
 plt.rcParams["font.family"] = "monospace"
+
+INTRO_TITLE = "Was Ortsnamen\nverraten"
+INTRO_TITLE_SIZE, INTRO_TEXT_SIZE = 46, 12.5
+INTRO_TEXT = (  # paragraphs are separated by a blank line; {n} is the number of suffixes
+    "Viele Orte in Deutschland enden gleich: auf -ow, -ing, -dorf oder -büttel.\n\n"
+    "Diese Endungen sind kein Zufall. Sie erzählen, wer hier einmal gesiedelt hat, "
+    "und sie liegen oft in ganz bestimmten Regionen.\n\n"
+    "In diesem Video: {n} Endungen. Zu jeder die Bedeutung, ein paar Beispiele "
+    "und alle Orte auf der Karte.")
+FOOTER = ("© github.com/chauvinSimon/orte",
+          "Daten: © BKG (dl-de/by-2-0), KFZ250: auch Kraftfahrt-Bundesamt")
+MAP_PAD = 15  # kilometres around Germany
 
 
 def display_label(pattern: str) -> str:
@@ -106,6 +125,75 @@ def pick_examples(hits: pd.DataFrame, k: int, rng: np.random.Generator) -> list[
     return chosen
 
 
+def slug(label: str) -> str:
+    """File name part: '-büll' -> 'buell', '-fehn / -vehn' -> 'fehn_vehn'."""
+    table = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss",
+                           "Ä": "Ae", "Ö": "Oe", "Ü": "Ue"})
+    return re.sub(r"[^\w]+", "_", label.translate(table)).strip("_").lower() or "slide"
+
+
+def add_footer(fig, height: int) -> None:
+    fig.text(0.05, 48 / height, FOOTER[0], fontsize=9, color=COPYRIGHT, va="center")
+    fig.text(0.05, 24 / height, FOOTER[1], fontsize=8, color=MUTED, va="center")
+
+
+def render_intro(df: pd.DataFrame, steps: list, colours: list, width: int, height: int,
+                 title: str) -> np.ndarray:
+    """Intro slide as RGBA array: title, short text and a mosaic with the map of every suffix."""
+    n = len(steps)
+    span = 0.90 * width
+    fig = plt.figure(figsize=(width / DPI, height / DPI), dpi=DPI, facecolor=BACKGROUND)
+    fig.text(0.05, 1 - 50 / height, title, fontsize=INTRO_TITLE_SIZE, color=TEXT,
+             weight="bold", va="top", linespacing=1.15)
+    body_top = 50 + (title.count("\n") + 1) * INTRO_TITLE_SIZE * 1.15 * DPI / 72 + 50
+
+    columns = int(span / (CHAR_WIDTH * INTRO_TEXT_SIZE * DPI / 72))
+    body = "\n\n".join(textwrap.fill(p, columns)
+                       for p in INTRO_TEXT.format(n=n).split("\n\n"))
+    fig.text(0.05, 1 - body_top / height, body, fontsize=INTRO_TEXT_SIZE, color=EXPLANATION,
+             va="top", linespacing=EXPLANATION_SPACING)
+    body_px = (body.count("\n") + 1) * INTRO_TEXT_SIZE * EXPLANATION_SPACING * DPI / 72
+
+    # Mosaic: choose the number of columns that makes the maps as large as possible
+    top = body_top + body_px + 45
+    grid_w, grid_h = span, height - 100 - top
+    xmin, xmax = df.x.min() - MAP_PAD, df.x.max() + MAP_PAD
+    ymin, ymax = df.y.min() - MAP_PAD, df.y.max() + MAP_PAD
+    aspect = (xmax - xmin) / (ymax - ymin)
+    label_px, gap = 26, 8
+    best = None
+    for cols in range(2, 17):
+        rows = math.ceil(n / cols)
+        cw, ch = grid_w / cols, grid_h / rows
+        mw = min(cw - gap, (ch - label_px - gap) * aspect)
+        if best is None or mw > best[0]:
+            best = (mw, cols, cw, ch)
+    mw, cols, cw, ch = best
+    mh = mw / aspect
+    labels = [display_label(p) for p, _ in steps]
+    label_size = min(8.5, 0.95 * cw / (CHAR_WIDTH * max(map(len, labels)) * DPI / 72))
+    silhouette = df.iloc[::3]
+
+    for i, (_, hits) in enumerate(steps):
+        x0 = 0.05 * width + (i % cols) * cw
+        y0 = top + (i // cols) * ch
+        fig.text((x0 + cw / 2) / width, 1 - (y0 + label_px / 2) / height, labels[i],
+                 fontsize=label_size, color=colours[i], ha="center", va="center")
+        ax = fig.add_axes([(x0 + (cw - mw) / 2) / width, 1 - (y0 + label_px + mh) / height,
+                           mw / width, mh / height], facecolor=BACKGROUND)
+        ax.axis("off")
+        ax.set_xlim(xmin, xmax)
+        ax.set_ylim(ymin, ymax)
+        ax.scatter(silhouette.x, silhouette.y, s=0.2, c=DOTS, linewidths=0)
+        ax.scatter(hits.x, hits.y, s=0.8, color=[colours[i]], linewidths=0)
+
+    add_footer(fig, height)
+    fig.canvas.draw()
+    image = np.asarray(fig.canvas.buffer_rgba()).copy()
+    plt.close(fig)
+    return image
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -123,6 +211,14 @@ def main(argv=None) -> None:
                     help="seconds for the final build-up of all clouds")
     ap.add_argument("--final-hold", type=float, default=3.0,
                     help="seconds to hold the final overview")
+    ap.add_argument("--intro-seconds", type=float, default=6.0,
+                    help="seconds for the intro slide in the video, 0 = no intro")
+    ap.add_argument("--title", default=INTRO_TITLE,
+                    help="title of the intro slide, '\\n' starts a new line")
+    ap.add_argument("--slides-dir", type=Path, default=Path("output/slides"),
+                    help="folder for the slides as PNG images")
+    ap.add_argument("--no-slides", action="store_true", help="do not export the slides")
+    ap.add_argument("--no-video", action="store_true", help="only export the slides")
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--width", type=int, default=1080, help="video width in pixels")
     ap.add_argument("--ratio", type=float, default=16 / 9, help="height divided by width")
@@ -131,7 +227,7 @@ def main(argv=None) -> None:
         ap.error("--seconds-per must be at least --fade, and --fade must be positive")
     if a.build_seconds <= 0:
         ap.error("--build-seconds must be positive")
-    if a.png_dir is None and shutil.which("ffmpeg") is None:
+    if a.png_dir is None and not a.no_video and shutil.which("ffmpeg") is None:
         raise SystemExit("ffmpeg not found. Install it (for example 'sudo apt install ffmpeg') "
                          "or use --png-dir to write PNG frames.")
 
@@ -187,9 +283,8 @@ def main(argv=None) -> None:
                        (height - map_top - map_bottom) / height], facecolor=BACKGROUND)
     ax.set_aspect("equal", adjustable="box", anchor="C")
     ax.axis("off")
-    pad = 15
-    ax.set_xlim(df.x.min() - pad, df.x.max() + pad)
-    ax.set_ylim(df.y.min() - pad, df.y.max() + pad)
+    ax.set_xlim(df.x.min() - MAP_PAD, df.x.max() + MAP_PAD)
+    ax.set_ylim(df.y.min() - MAP_PAD, df.y.max() + MAP_PAD)
     ax.scatter(df.x, df.y, s=1.5, c=DOTS, linewidths=0, zorder=0)  # silhouette of Germany
 
     order = sorted(range(n), key=lambda i: -len(steps[i][1]))  # small groups on top
@@ -214,10 +309,7 @@ def main(argv=None) -> None:
              for r in range(ROWS) for c in range(COLUMNS)]
     lands = [text(xs[c], from_bottom(name_px[r] - 27), 9, MUTED, va="center")
              for r in range(ROWS) for c in range(COLUMNS)]
-    fig.text(0.05, from_bottom(48), "© github.com/chauvinSimon/orte", fontsize=9,
-             color=COPYRIGHT, va="center")
-    fig.text(0.05, from_bottom(24), "Daten: © BKG (dl-de/by-2-0), KFZ250: auch Kraftfahrt-Bundesamt",
-             fontsize=8, color=MUTED, va="center")
+    add_footer(fig, height)
     caption_items = [title, explanation, count, progress, header, *names, *lands]
 
     def show_details(i: int | None) -> None:
@@ -267,12 +359,34 @@ def main(argv=None) -> None:
                 count.set_text(f"{german(cumulative[-1])} Orte")
                 progress.set_text("")
 
+    title_text = a.title.replace("\\n", "\n")
+    use_intro = a.intro_seconds > 0 and not a.no_video
+    intro = None
+    if use_intro or not a.no_slides:
+        intro = render_intro(df, steps, colours, width, height, title_text)
+
+    if not a.no_slides:  # every slide as image: intro, one per suffix, all together
+        a.slides_dir.mkdir(parents=True, exist_ok=True)
+        plt.imsave(a.slides_dir / "00_intro.png", intro)
+        moments = [(f"{i + 1:02d}_{slug(display_label(p))}", i * a.seconds_per + a.fade)
+                   for i, (p, _) in enumerate(steps)]
+        moments.append((f"{n + 1:02d}_alle", n * a.seconds_per + a.build_seconds + BUILD_FADE))
+        for stem, t in moments:
+            draw_frame(t)
+            fig.canvas.draw()
+            plt.imsave(a.slides_dir / f"{stem}.png", np.asarray(fig.canvas.buffer_rgba()))
+        print(f"{len(moments) + 1} slides saved to {a.slides_dir}")
+    if a.no_video:
+        return
+
     duration = n * a.seconds_per + a.build_seconds + BUILD_FADE + a.final_hold
     frames = math.ceil(duration * a.fps)
+    intro_frames = round(a.intro_seconds * a.fps) if use_intro else 0
     draw_frame(0)
     fig.canvas.draw()
     h, w = np.asarray(fig.canvas.buffer_rgba()).shape[:2]
-    print(f"{n} suffixes, {frames} frames at {w}x{h}, {frames / a.fps:.0f} s")
+    print(f"{n} suffixes, {frames + intro_frames} frames at {w}x{h}, "
+          f"{(frames + intro_frames) / a.fps:.0f} s")
 
     proc = None
     if a.png_dir is None:
@@ -285,15 +399,28 @@ def main(argv=None) -> None:
     else:
         a.png_dir.mkdir(parents=True, exist_ok=True)
 
+    written = 0
+
+    def emit(buf: np.ndarray) -> None:
+        nonlocal written
+        if proc:
+            proc.stdin.write(np.ascontiguousarray(buf).tobytes())
+        else:
+            plt.imsave(a.png_dir / f"frame_{written:05d}.png", buf)
+        written += 1
+
+    # Intro: fades in from and out to the background, the same image in between
+    background = np.array(to_rgba(BACKGROUND)) * 255
+    fade_frames = max(1, int(0.4 * a.fps))
+    for k in range(intro_frames):
+        f = min(ease((k + 1) / fade_frames), ease((intro_frames - k) / fade_frames))
+        emit(intro if f >= 1 else (intro * f + background * (1 - f)).astype(np.uint8))
+
     step = max(1, frames // 20)
     for k in range(frames):
         draw_frame(k / a.fps)
         fig.canvas.draw()
-        buf = np.asarray(fig.canvas.buffer_rgba())
-        if proc:
-            proc.stdin.write(buf.tobytes())
-        else:
-            plt.imsave(a.png_dir / f"frame_{k:05d}.png", buf)
+        emit(np.asarray(fig.canvas.buffer_rgba()))
         if k % step == 0:
             print(f"  {100 * k // frames} %")
     if proc:
