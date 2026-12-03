@@ -228,6 +228,7 @@ def make_map(groups: dict[str, pd.DataFrame], out: Path, df: pd.DataFrame | None
     # Colours follow the argument order, the layer control lists the largest first
     coloured = [(p, h, PALETTE[i % len(PALETTE)]) for i, (p, h) in enumerate(groups.items())]
     for pattern, hits, colour in sorted(coloured, key=lambda t: len(t[1]), reverse=True):
+        # print(pattern)
         label = display_label(pattern)
         if share and df is not None:
             mask = pd.Series(df.index.isin(hits.index), index=df.index)
