@@ -2,11 +2,7 @@
 
 All German settlements from official data, with Landkreis, number plate code and GPS position.
 
-| File | Purpose |
-| --- | --- |
-| `orte.py` | Download the data, build the dataset, search by name or position. |
-| `placemap.py` | Search names by regex, print stats and draw a OSM map (html file). |
-| `placeanim.py` | Search names by regex, create slides and a video. |
+Ideal to analyse the endings of the place names for instance.
 
 ## Example
 
@@ -14,13 +10,24 @@ All German settlements from official data, with Landkreis, number plate code and
 |:-----------------------------------------------------------------------------------------------------------------------------------------------:| 
 | *html page created from the command `python placemap.py "ow$" "weiler$"  "leben$" "ham$" "grün$"  "bek$" "by$" "fehn$" "koog$"`.* |
 
-|                                                   ![youtube.com](media/teaser_video.png)                                                   | 
-|:-----------------------------------------------------------------------------------------------------------------------------------------------:| 
-| *Example of generated maps -> click to watch the generated video.* |
+
+| [![Example of generated maps](media/teaser_video.png)](https://www.youtube.com/watch?v=Xfp489yp5BE) |
+|:---:|
+| *Example of generated maps. Click to watch the video.* |
+
 
 See other examples in [output_examples](output_examples):
 - Download and open the `.html` to see the map.
 - Look at statistics in the `.txt` file.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `orte.py` | Download the data, build the dataset, search by name or position. |
+| `placemap.py` | Search names by regex, print stats and draw a OSM map (html file). |
+| `placeanim.py` | Search names by regex, create slides and a video. |
+
 
 ## Setup
 
