@@ -13,7 +13,7 @@ Ideal to analyse the endings of the place names for instance.
 
 | [![Example of generated maps](media/teaser_video.png)](https://www.youtube.com/watch?v=Xfp489yp5BE) |
 |:---:|
-| *Example of generated maps. Click to watch the video.* |
+| *Example of generated maps. Click to watch the video (preferably in HD).* |
 
 
 See other examples in [output_examples](output_examples):
