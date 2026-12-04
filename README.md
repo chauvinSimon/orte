@@ -5,13 +5,18 @@ All German settlements from official data, with Landkreis, number plate code and
 | File | Purpose |
 | --- | --- |
 | `orte.py` | Download the data, build the dataset, search by name or position. |
-| `placemap.py` | Search names by regex, print stats and draw a map. |
+| `placemap.py` | Search names by regex, print stats and draw a OSM map (html file). |
+| `placeanim.py` | Search names by regex, create slides and a video. |
 
 ## Example
 
-|                                                   ![berg.gif](media/berg.gif)                                                   | 
+|                                                   ![example.gif](media/example.gif)                                                   | 
 |:-----------------------------------------------------------------------------------------------------------------------------------------------:| 
-| *Example of places ending with `-berg`.* |
+| *html page created from the command `python placemap.py "ow$" "weiler$"  "leben$" "ham$" "grün$"  "bek$" "by$" "fehn$" "koog$"`.* |
+
+|                                                   ![youtube.com](media/teaser_video.png)                                                   | 
+|:-----------------------------------------------------------------------------------------------------------------------------------------------:| 
+| *Example of generated maps -> click to watch the generated video.* |
 
 See other examples in [output_examples](output_examples):
 - Download and open the `.html` to see the map.
@@ -145,10 +150,9 @@ uv run placemap.py '^Unter'          # compare with the next one
 uv run placemap.py '^Nieder'
 
 # Multiple
-python placemap.py 'ow$' 'bek$' 'ham$' 'ing$' 'ried$' 'reuth$' 'leben$' 'stedt$' 'ingen$' 'weiler$' 'hofen$' 'stetten$' 'bronn$'  'rod$' 'agen$' 'storf$' 'um$' 'moor$' 'rath$' 'hoven$' 'scheid$' 'walde$' 'schwitz$' 'büll$' 'büttel$' 'koog$' '(fehn|vehn)$' 'grün$' 'rode$' 'roda$' 'nitz$' 'litz$' 'by$'
+python placemap.py  "weiler$"  "leben$" "ham$" "grün$"  "bek$" "by$" "fehn$" "koog$" "ow$"
 ```
 
 ## Data licence
 
 Place data and background map: © Bundesamt für Kartographie und Geodäsie, [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0). The plate code data also comes from the Kraftfahrt-Bundesamt. The build script converts the coordinates and joins the two datasets.
-

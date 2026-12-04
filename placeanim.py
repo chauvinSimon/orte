@@ -64,7 +64,7 @@ INTRO_TEXT = (  # paragraphs are separated by a blank line; {n} is the number of
     "In diesem Video: {n} Endungen. Zu jeder die Bedeutung, ein paar Beispiele "
     "und alle Orte auf der Karte.")
 FOOTER = ("© github.com/chauvinSimon/orte",
-          "Daten: © BKG (dl-de/by-2-0), KFZ250: auch Kraftfahrt-Bundesamt")
+          "Daten bearbeitet aus: GN250 und KFZ250 © BKG (2026), dl-de/by-2-0.")
 MAP_PAD = 15  # kilometres around Germany
 
 
