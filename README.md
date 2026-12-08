@@ -158,8 +158,11 @@ uv run placemap.py '^Nieder'
 
 # Multiple
 python placemap.py  "weiler$"  "leben$" "ham$" "grün$"  "bek$" "by$" "fehn$" "koog$" "ow$"
+python placemap.py "(rhein|Rhein)$" "Main$" "Donau$"
 ```
 
 ## Data licence
 
 Place data and background map: © Bundesamt für Kartographie und Geodäsie, [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0). The plate code data also comes from the Kraftfahrt-Bundesamt. The build script converts the coordinates and joins the two datasets.
+
+python placemap.py "Rhein$" "Elbe$" "Donau$" "Main$" "Weser$" "Saale$" "Spree$" "Ems$" "Neckar$" "Havel$" "Werra$" "Leine$" "Isar$" "Aller$" "Lahn$" "Mosel$" "Weiße$" "Altmühl$" "Lippe$" "Ruhr$" 

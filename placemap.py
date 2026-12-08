@@ -283,6 +283,8 @@ def main(argv=None) -> None:
             print(f"\nNo place name matches {pattern!r}, skipped.")
             continue
         groups[pattern] = hits
+        for name in hits["name"].tolist():
+            print(f"{name:>30}")
         states, districts = stats(df, mask)
         print(f"\n=== {pattern!r}: {len(hits)} of {len(df)} places "
               f"({100 * len(hits) / len(df):.1f} %)")
