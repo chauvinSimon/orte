@@ -7,6 +7,7 @@ SUFFIXES = {
     "ingen$": "Germanisches Zugehörigkeitssuffix -ing. Bedeutet ursprünglich 'bei den Leuten des ...', häufig abgeleitet von einem Personennamen.",
     "heim$": "Althochdeutsch heim. Bedeutet Wohnstätte, Heimat oder Aufenthaltsort.",
     "au$": "Althochdeutsch ouwa. Bedeutet feuchtes Gelände, Wiese oder Flussinsel.",
+    "a$": "...",
     "ow$": "Slawisches Suffix -ov. Bezeichnet Zugehörigkeit oder Besitz, meist abhängig vom jeweiligen Namenstamm bzw. Personennamen.",
     "ing$": "Germanisches Zugehörigkeitssuffix -ing. Bezeichnet ursprünglich eine Personengruppe, häufig abgeleitet von einem Personennamen.",
     "feld$": "Althochdeutsch feld. Bedeutet offenes, ebenes oder landwirtschaftlich genutztes Land.",
