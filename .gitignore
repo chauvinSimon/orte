@@ -3,3 +3,7 @@ output
 .venv
 .idea
 __pycache__
+dach/data
+dach/output
+dach/places_dach.csv
+dach/places_dach.parquet

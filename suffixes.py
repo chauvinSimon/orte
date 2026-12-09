@@ -42,6 +42,7 @@ SUFFIXES = {
     "roda$": "Variante von -rode. Von roden und bedeutet durch Abholzung gewonnenes Land oder eine daraus entstandene Siedlung.",
     "bronn$": "Althochdeutsch brunno. Bedeutet Quelle oder Brunnen.",
     "heide$": "Althochdeutsch heida. Bedeutet offenes, unbebautes und meist niedrig bewachsenes Land.",
+    "kofen$": "",
     "loh$": "Althochdeutsch bzw. mittelhochdeutsch loh. Bedeutet Wald, Gehölz oder bewaldete Lichtung.",
     "rod$": "Kurzform von -rode. Von roden und bedeutet durch Abholzung gewonnenes Land.",
     "büttel$": "Niederdeutsch/altsächsisch. Bedeutet etwa 'Haus und Hof' oder 'Siedlungsgebiet'; Herkunft und Alter sind in der Forschung umstritten.",
@@ -53,12 +54,13 @@ SUFFIXES = {
     "fehn$": "Niederdeutsch Vehn bzw. niederländisch veen. Bedeutet Moor oder Torfmoor; bezeichnet häufig durch Entwässerung und Torfabbau entstandene Siedlungen.",
     "weier$": "Althochdeutsch wīwāri bzw. mittelhochdeutsch wīer, aus lateinisch vīvārium. Bedeutet Weiher, Fischteich oder Tiergehege.",
     "(rhein|Rhein)$": "Zusammenhang mit dem Rhein (Fluss)",
-    # "Donau$": "Zusammenhang mit dem Donau (Fluss)",
-    # "Main$": "Zusammenhang mit dem Main (Fluss)",
+    "Donau$": "Zusammenhang mit dem Donau (Fluss)",
+    "Main$": "Zusammenhang mit dem Main (Fluss)",
     "bruck$": "Althochdeutsch brucca, mittelhochdeutsch brücke. Bedeutet Brücke oder Übergang über ein Gewässer.",
     "siel$": "Niederdeutsch Siel. Bedeutet Entwässerungsschleuse oder Durchlass im Deich, durch den Wasser ins Meer abgeleitet wird.",
     "koog$": "Niederdeutsch Koog. Bedeutet durch Deiche und Entwässerung dem Meer abgewonnenes Land.",
 }
+
 
 # order = [
 # ]
