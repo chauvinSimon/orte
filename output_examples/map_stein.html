@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_88cd2ac2c0caed86d6e5b1109ca67128 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumpopup {
+                            margin: auto;
+                        }
+                       .foliumpopup table{
+                            margin: auto;
+                        }
+                        .foliumpopup tr{
+                            text-align: left;
+                        }
+                        .foliumpopup th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_88cd2ac2c0caed86d6e5b1109ca67128" ></div>
+        
+</body>
+<script>
+    
+    
+window.addEventListener('load', function () {
+  var map = map_88cd2ac2c0caed86d6e5b1109ca67128;
+  var names = ["feature_group_b39179036f090e5d0b6e3d61059d130a"];
+  var Toggle = L.Control.extend({
+    onAdd: function () {
+      var b = L.DomUtil.create('button');
+      b.textContent = 'Toggle all';
+      b.style.cssText = 'padding:4px 10px;cursor:pointer;background:#fff;' +
+        'border:2px solid rgba(0,0,0,0.2);border-radius:4px;font:12px sans-serif';
+      L.DomEvent.disableClickPropagation(b);
+      b.onclick = function () {
+        var groups = names.map(function (n) { return window[n]; });
+        var anyOn = groups.some(function (g) { return map.hasLayer(g); });
+        groups.forEach(function (g) { anyOn ? map.removeLayer(g) : map.addLayer(g); });
+      };
+      return b;
+    }
+  });
+  new Toggle({position: 'topright'}).addTo(map);
+});
+    
+            var map_88cd2ac2c0caed86d6e5b1109ca67128 = L.map(
+                "map_88cd2ac2c0caed86d6e5b1109ca67128",
+                {
+                    center: [51.2, 10.4],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_bb62e7b9167272e1020ab003812487ec = L.tileLayer(
+                "https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web_grau/default/WEBMERCATOR/{z}/{y}/{x}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; BKG (dl-de/by-2-0), \u003ca href=\u0027https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/Datenquellen_TopPlusOpen.html\u0027\u003edata sources\u003c/a\u003e",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_bb62e7b9167272e1020ab003812487ec.addTo(map_88cd2ac2c0caed86d6e5b1109ca67128);
+        
+    
+            var feature_group_b39179036f090e5d0b6e3d61059d130a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_824afebaad510d21447db3e3504d99b9 = L.heatLayer(
+                [[48.416145, 9.921863, 0.3333333333333333], [48.417469, 9.911656, 0.3333333333333333], [48.258589, 9.558379, 0.3333333333333333], [48.241602, 9.544232, 0.3333333333333333], [48.806283, 8.222055, 0.3333333333333333], [48.5755, 8.878184, 0.3333333333333333], [48.633755, 9.048067, 0.3333333333333333], [48.694143, 8.688747, 0.3333333333333333], [49.031392, 8.821868, 0.3333333333333333], [48.538941, 9.516626, 0.3333333333333333], [48.560959, 8.224007, 0.3333333333333333], [48.556609, 9.679776, 0.3333333333333333], [48.61541, 9.857252, 0.3333333333333333], [48.705936, 9.885871, 0.3333333333333333], [48.724263, 10.392364, 0.3333333333333333], [49.040994, 9.313798, 0.3333333333333333], [49.058771, 9.280442, 0.3333333333333333], [49.095993, 9.380173, 0.3333333333333333], [49.205365, 9.582512, 0.3333333333333333], [49.08108, 8.392996, 0.3333333333333333], [49.038615, 9.119678, 0.3333333333333333], [47.660841, 7.538752, 0.3333333333333333], [47.681581, 7.808922, 0.3333333333333333], [47.642233, 7.752164, 0.3333333333333333], [49.545858, 9.705274, 0.3333333333333333], [49.358569, 9.047086, 0.3333333333333333], [48.907463, 9.964322, 0.3333333333333333], [48.763031, 10.382742, 0.3333333333333333], [48.876983, 8.677648, 0.3333333333333333], [48.820636, 9.348085, 0.3333333333333333], [49.316469, 8.884019, 0.3333333333333333], [49.020038, 9.942917, 0.3333333333333333], [49.070628, 10.207151, 0.3333333333333333], [49.355852, 9.888963, 0.3333333333333333], [48.112358, 9.25893, 0.3333333333333333], [48.078166, 9.115326, 0.3333333333333333], [48.327774, 9.179474, 0.3333333333333333], [48.607584, 11.018783, 0.3333333333333333], [49.447456, 11.79389, 0.3333333333333333], [49.607345, 11.633198, 0.3333333333333333], [49.556102, 11.645173, 0.3333333333333333], [50.054595, 9.069734, 0.3333333333333333], [49.963469, 11.100329, 0.3333333333333333], [49.682387, 11.418135, 0.3333333333333333], [49.69694, 11.392783, 0.3333333333333333], [49.634416, 11.418813, 0.3333333333333333], [49.975459, 11.267466, 0.3333333333333333], [49.770946, 11.408159, 0.3333333333333333], [47.72216, 12.850291, 0.3333333333333333], [49.217448, 12.834079, 0.3333333333333333], [49.206616, 12.592939, 0.3333333333333333], [49.097184, 12.486605, 0.3333333333333333], [49.229506, 12.990237, 0.3333333333333333], [49.179201, 12.495188, 0.3333333333333333], [49.127854, 12.666362, 0.3333333333333333], [49.422201, 12.615455, 0.3333333333333333], [49.094835, 12.356068, 0.3333333333333333], [50.152982, 10.895833, 0.3333333333333333], [50.272772, 11.061769, 0.3333333333333333], [48.715685, 13.146311, 0.3333333333333333], [48.701085, 13.164903, 0.3333333333333333], [48.719772, 10.549275, 0.3333333333333333], [48.716829, 10.594111, 0.3333333333333333], [48.657789, 10.301133, 0.3333333333333333], [48.730811, 10.723705, 0.3333333333333333], [48.884922, 10.47642, 0.3333333333333333], [48.897937, 11.648267, 0.3333333333333333], [48.872714, 11.074724, 0.3333333333333333], [48.89342, 11.162075, 0.3333333333333333], [48.787599, 11.665805, 0.3333333333333333], [48.824753, 11.072522, 0.3333333333333333], [48.352704, 12.182027, 0.3333333333333333], [49.617391, 11.065614, 0.3333333333333333], [49.700997, 11.256863, 0.3333333333333333], [49.770226, 11.33677, 0.3333333333333333], [49.737385, 11.268227, 0.3333333333333333], [49.660459, 11.32105, 0.3333333333333333], [49.851986, 11.25146, 0.3333333333333333], [50.17235, 10.733755, 0.3333333333333333], [50.141517, 10.781049, 0.3333333333333333], [50.409729, 11.767247, 0.3333333333333333], [50.343685, 11.566712, 0.3333333333333333], [50.37577, 11.737288, 0.3333333333333333], [50.355973, 11.855881, 0.3333333333333333], [50.277606, 11.740779, 0.3333333333333333], [50.273156, 11.607903, 0.3333333333333333], [50.183969, 11.921937, 0.3333333333333333], [48.940788, 11.861126, 0.3333333333333333], [50.512013, 11.367795, 0.3333333333333333], [50.114516, 11.383541, 0.3333333333333333], [50.194919, 11.558983, 0.3333333333333333], [50.10147, 10.999853, 0.3333333333333333], [50.042148, 11.204922, 0.3333333333333333], [49.978736, 9.966942, 0.3333333333333333], [50.041254, 9.516827, 0.3333333333333333], [47.714495, 11.962588, 0.3333333333333333], [47.749791, 11.68412, 0.3333333333333333], [48.241755, 12.36415, 0.3333333333333333], [48.247024, 12.379088, 0.3333333333333333], [49.113736, 11.51371, 0.3333333333333333], [49.400995, 11.458173, 0.3333333333333333], [49.039995, 11.6154, 0.3333333333333333], [49.771303, 12.07515, 0.3333333333333333], [49.733133, 12.069512, 0.3333333333333333], [49.645547, 12.409987, 0.3333333333333333], [49.734054, 12.206976, 0.3333333333333333], [49.641547, 12.264987, 0.3333333333333333], [49.836027, 12.151226, 0.3333333333333333], [49.487427, 11.112799, 0.3333333333333333], [49.596327, 11.523338, 0.3333333333333333], [49.587518, 11.423136, 0.3333333333333333], [49.629907, 11.330849, 0.3333333333333333], [47.48045, 10.406525, 0.3333333333333333], [47.449379, 10.239691, 0.3333333333333333], [47.577323, 10.258428, 0.3333333333333333], [48.719796, 13.330344, 0.3333333333333333], [48.518185, 13.717752, 0.3333333333333333], [49.122223, 13.202433, 0.3333333333333333], [48.950789, 13.143093, 0.3333333333333333], [49.041634, 13.202717, 0.3333333333333333], [49.095313, 12.268534, 0.3333333333333333], [49.030615, 12.098911, 0.3333333333333333], [49.152004, 12.172686, 0.3333333333333333], [49.100384, 12.175406, 0.3333333333333333], [49.189352, 11.191942, 0.3333333333333333], [49.292699, 10.973596, 0.3333333333333333], [49.355128, 11.145608, 0.3333333333333333], [49.185296, 12.312667, 0.3333333333333333], [49.39787, 12.307256, 0.3333333333333333], [49.524289, 12.417036, 0.3333333333333333], [49.378731, 12.467758, 0.3333333333333333], [49.959871, 10.426838, 0.3333333333333333], [49.069434, 12.612422, 0.3333333333333333], [49.831622, 12.332939, 0.3333333333333333], [47.75718, 12.462445, 0.3333333333333333], [47.866152, 12.632747, 0.3333333333333333], [47.867084, 10.203158, 0.3333333333333333], [49.075691, 10.831258, 0.3333333333333333], [48.966395, 11.057299, 0.3333333333333333], [50.105743, 12.102803, 0.3333333333333333], [50.072917, 12.055085, 0.3333333333333333], [52.933103, 14.036613, 0.3333333333333333], [51.559592, 13.418736, 0.3333333333333333], [52.518723, 13.648045, 0.3333333333333333], [52.56697, 13.969467, 0.3333333333333333], [52.446693, 13.865306, 0.3333333333333333], [53.287719, 12.353477, 0.3333333333333333], [51.573947, 14.473474, 0.3333333333333333], [49.898597, 8.677155, 0.3333333333333333], [50.681602, 9.854059, 0.3333333333333333], [50.1896, 8.480262, 0.3333333333333333], [51.446845, 9.414625, 0.3333333333333333], [50.492087, 8.38119, 0.3333333333333333], [50.610142, 8.243064, 0.3333333333333333], [50.622962, 8.291548, 0.3333333333333333], [50.760561, 8.410968, 0.3333333333333333], [50.579763, 8.491383, 0.3333333333333333], [50.35353, 9.310105, 0.3333333333333333], [50.319977, 9.298332, 0.3333333333333333], [50.140815, 8.39728, 0.3333333333333333], [50.913872, 8.466525, 0.3333333333333333], [50.831742, 8.959618, 0.3333333333333333], [50.743989, 8.734908, 0.3333333333333333], [49.740245, 8.91716, 0.3333333333333333], [50.107064, 7.937811, 0.3333333333333333], [50.191175, 8.057164, 0.3333333333333333], [50.267022, 8.233505, 0.3333333333333333], [50.220898, 8.270744, 0.3333333333333333], [50.993151, 9.059838, 0.3333333333333333], [50.955095, 9.484943, 0.3333333333333333], [51.235739, 9.312719, 0.3333333333333333], [50.56244, 9.348663, 0.3333333333333333], [50.576648, 9.192283, 0.3333333333333333], [51.180416, 9.788166, 0.3333333333333333], [50.0643, 8.153886, 0.3333333333333333], [50.044647, 8.196194, 0.3333333333333333], [53.948741, 11.099247, 0.3333333333333333], [51.9974, 10.223283, 0.3333333333333333], [51.749312, 10.215139, 0.3333333333333333], [51.352442, 9.63949, 0.3333333333333333], [52.077696, 9.559552, 0.3333333333333333], [51.953165, 9.851328, 0.3333333333333333], [51.946485, 9.408921, 0.3333333333333333], [53.222135, 8.993871, 0.3333333333333333], [52.072799, 6.918547, 0.3333333333333333], [50.69362, 6.430808, 0.3333333333333333], [51.406052, 7.226223, 0.3333333333333333], [51.370555, 7.384535, 0.3333333333333333], [51.398867, 8.923345, 0.3333333333333333], [51.302676, 8.130022, 0.3333333333333333], [51.151133, 6.420891, 0.3333333333333333], [50.962131, 7.504585, 0.3333333333333333], [51.094952, 8.020072, 0.3333333333333333], [51.498993, 8.569515, 0.3333333333333333], [51.075832, 6.639609, 0.3333333333333333], [51.145199, 6.667015, 0.3333333333333333], [50.985166, 8.463315, 0.3333333333333333], [50.77848, 8.040974, 0.3333333333333333], [51.442787, 8.353834, 0.3333333333333333], [50.883049, 6.11658, 0.3333333333333333], [51.226768, 6.326234, 0.3333333333333333], [50.46862, 7.081367, 0.3333333333333333], [50.887375, 7.761223, 0.3333333333333333], [50.785901, 7.799926, 0.3333333333333333], [49.605463, 8.237635, 0.3333333333333333], [49.813506, 7.958787, 0.3333333333333333], [49.477923, 8.178891, 0.3333333333333333], [49.56387, 8.249704, 0.3333333333333333], [49.352178, 7.935377, 0.3333333333333333], [49.354129, 8.016718, 0.3333333333333333], [49.587296, 8.205002, 0.3333333333333333], [49.804839, 7.540679, 0.3333333333333333], [49.799431, 7.047109, 0.3333333333333333], [49.697297, 7.159844, 0.3333333333333333], [49.78073, 7.337804, 0.3333333333333333], [49.689518, 7.294395, 0.3333333333333333], [49.713356, 7.312126, 0.3333333333333333], [49.747991, 7.27366, 0.3333333333333333], [50.110347, 7.241189, 0.3333333333333333], [49.607632, 7.874733, 0.3333333333333333], [49.576942, 7.84193, 0.3333333333333333], [49.975225, 6.196143, 0.3333333333333333], [49.507307, 8.332219, 0.3333333333333333], [49.445296, 7.957826, 0.3333333333333333], [49.440609, 7.975037, 0.3333333333333333], [49.445736, 7.551119, 0.3333333333333333], [50.347094, 7.615345, 0.3333333333333333], [50.359367, 7.617423, 0.3333333333333333], [49.583693, 7.606193, 0.3333333333333333], [49.211249, 8.081026, 0.3333333333333333], [49.872587, 8.337848, 0.3333333333333333], [50.477546, 7.350736, 0.3333333333333333], [50.603044, 7.592514, 0.3333333333333333], [50.343768, 7.973636, 0.3333333333333333], [50.300468, 7.607337, 0.3333333333333333], [50.311658, 7.602262, 0.3333333333333333], [49.283387, 8.394503, 0.3333333333333333], [49.156922, 7.883724, 0.3333333333333333], [49.192059, 7.852592, 0.3333333333333333], [50.221958, 6.659875, 0.3333333333333333], [50.622185, 7.950003, 0.3333333333333333], [49.530773, 7.17131, 0.3333333333333333], [50.83152, 12.835869, 0.3333333333333333], [50.499583, 13.028733, 0.3333333333333333], [50.703144, 13.058801, 0.3333333333333333], [50.670652, 13.200552, 0.3333333333333333], [50.65634, 13.067596, 0.3333333333333333], [51.114501, 14.78244, 0.3333333333333333], [51.016426, 12.572905, 0.3333333333333333], [50.801948, 13.533996, 0.3333333333333333], [50.901215, 13.212226, 0.3333333333333333], [51.008928, 13.340937, 0.3333333333333333], [50.801723, 13.795642, 0.3333333333333333], [50.78369, 13.822852, 0.3333333333333333], [50.816878, 13.812183, 0.3333333333333333], [50.88565, 14.112643, 0.3333333333333333], [50.979682, 14.110821, 0.3333333333333333], [50.934367, 13.862512, 0.3333333333333333], [50.85673, 14.036704, 0.3333333333333333], [51.039877, 13.439983, 0.3333333333333333], [50.661991, 12.670997, 0.3333333333333333], [51.672224, 12.339511, 0.3333333333333333], [51.278688, 11.466774, 0.3333333333333333], [51.501203, 11.95478, 0.3333333333333333], [51.853464, 10.987124, 0.3333333333333333], [51.685556, 10.785318, 0.3333333333333333], [52.033214, 10.668355, 0.3333333333333333], [52.290227, 12.073817, 0.3333333333333333], [51.621091, 10.947276, 0.3333333333333333], [54.223327, 10.836937, 0.3333333333333333], [54.10563, 10.816351, 0.3333333333333333], [54.293148, 10.888426, 0.3333333333333333], [54.416789, 9.930113, 0.3333333333333333], [50.86399, 12.253483, 0.3333333333333333], [50.88243, 10.4547, 0.3333333333333333], [50.902019, 12.196776, 0.3333333333333333], [50.76826, 10.851142, 0.3333333333333333], [50.755402, 11.176306, 0.3333333333333333], [50.849184, 11.603008, 0.3333333333333333], [50.448007, 11.640131, 0.3333333333333333], [50.775345, 11.886852, 0.3333333333333333], [50.671482, 11.556516, 0.3333333333333333], [50.40216, 11.697603, 0.3333333333333333], [50.417996, 11.049468, 0.3333333333333333], [50.815769, 10.349155, 0.3333333333333333]],
+                {
+  "minOpacity": 0.05,
+  "maxZoom": 6,
+  "radius": 14,
+  "blur": 16,
+  "gradient": {
+  0.0: "rgba(230,25,75,0)",
+  0.3: "rgba(230,25,75,0.25)",
+  0.7: "rgba(230,25,75,0.55)",
+  1.0: "rgba(230,25,75,0.85)",
+},
+}
+            );
+        
+    
+            heat_map_824afebaad510d21447db3e3504d99b9.addTo(feature_group_b39179036f090e5d0b6e3d61059d130a);
+        
+    
+        function geo_json_5bb8927cf4b708fa53bc79a0c1535790_pointToLayer(feature, latlng) {
+            var opts = {
+  "stroke": true,
+  "color": "#e6194b",
+  "weight": 1,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#e6194b",
+  "fillOpacity": 0.7,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 4,
+};
+            
+            return new L.CircleMarker(latlng, opts)
+        }
+
+        function geo_json_5bb8927cf4b708fa53bc79a0c1535790_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_5bb8927cf4b708fa53bc79a0c1535790 = L.geoJson(null, {
+                onEachFeature: geo_json_5bb8927cf4b708fa53bc79a0c1535790_onEachFeature,
+            
+                pointToLayer: geo_json_5bb8927cf4b708fa53bc79a0c1535790_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_5bb8927cf4b708fa53bc79a0c1535790_add (data) {
+            geo_json_5bb8927cf4b708fa53bc79a0c1535790
+                .addData(data);
+        }
+            geo_json_5bb8927cf4b708fa53bc79a0c1535790_add({"features": [{"geometry": {"coordinates": [9.921863, 48.416145], "type": "Point"}, "properties": {"district": "Alb-Donau-Kreis", "kfz_code": "UL", "municipality": "Blaustein", "name": "Ehrenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.911656, 48.417469], "type": "Point"}, "properties": {"district": "Alb-Donau-Kreis", "kfz_code": "UL", "municipality": "Blaustein", "name": "Klingenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.558379, 48.258589], "type": "Point"}, "properties": {"district": "Alb-Donau-Kreis", "kfz_code": "UL", "municipality": "Lauterach", "name": "Reichenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.544232, 48.241602], "type": "Point"}, "properties": {"district": "Alb-Donau-Kreis", "kfz_code": "UL", "municipality": "Rechtenstein", "name": "Rechtenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.222055, 48.806283], "type": "Point"}, "properties": {"district": "Baden-Baden", "kfz_code": "BAD", "municipality": "Baden-Baden", "name": "Haueneberstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.878184, 48.5755], "type": "Point"}, "properties": {"district": "B\u00f6blingen", "kfz_code": "BB", "municipality": "Herrenberg", "name": "G\u00fcltstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.048067, 48.633755], "type": "Point"}, "properties": {"district": "B\u00f6blingen", "kfz_code": "BB", "municipality": "Weil im Sch\u00f6nbuch", "name": "Breitenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.688747, 48.694143], "type": "Point"}, "properties": {"district": "Calw", "kfz_code": "CW", "municipality": "Bad Teinach-Zavelstein", "name": "Zavelstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.821868, 49.031392], "type": "Point"}, "properties": {"district": "Enzkreis", "kfz_code": "PF", "municipality": "Knittlingen", "name": "Freudenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.516626, 48.538941], "type": "Point"}, "properties": {"district": "Esslingen", "kfz_code": "ES", "municipality": "Lenningen", "name": "Krebsstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.224007, 48.560959], "type": "Point"}, "properties": {"district": "Freudenstadt", "kfz_code": "FDS", "municipality": "Baiersbronn", "name": "Ruhestein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.679776, 48.556609], "type": "Point"}, "properties": {"district": "G\u00f6ppingen", "kfz_code": "GP", "municipality": "Drackenstein", "name": "Drackenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.857252, 48.61541], "type": "Point"}, "properties": {"district": "G\u00f6ppingen", "kfz_code": "GP", "municipality": "Geislingen an der Steige", "name": "Weiler ob Helfenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.885871, 48.705936], "type": "Point"}, "properties": {"district": "G\u00f6ppingen", "kfz_code": "GP", "municipality": "Lauterstein", "name": "Wei\u00dfenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [10.392364, 48.724263], "type": "Point"}, "properties": {"district": "Heidenheim", "kfz_code": "HDH", "municipality": "Dischingen", "name": "Katzenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.313798, 49.040994], "type": "Point"}, "properties": {"district": "Heilbronn", "kfz_code": "HN", "municipality": "Beilstein", "name": "Beilstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.280442, 49.058771], "type": "Point"}, "properties": {"district": "Heilbronn", "kfz_code": "HN", "municipality": "Ilsfeld", "name": "Auenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.380173, 49.095993], "type": "Point"}, "properties": {"district": "Heilbronn", "kfz_code": "HN", "municipality": "L\u00f6wenstein", "name": "L\u00f6wenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.582512, 49.205365], "type": "Point"}, "properties": {"district": "Hohenlohekreis", "kfz_code": "K\u00dcN", "municipality": "Neuenstein", "name": "Neuenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.392996, 49.08108], "type": "Point"}, "properties": {"district": "Karlsruhe", "kfz_code": "KA", "municipality": "Eggenstein-Leopoldshafen", "name": "Eggenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.119678, 49.038615], "type": "Point"}, "properties": {"district": "Ludwigsburg", "kfz_code": "LB", "municipality": "B\u00f6nnigheim", "name": "Hohenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [7.538752, 47.660841], "type": "Point"}, "properties": {"district": "L\u00f6rrach", "kfz_code": "L\u00d6", "municipality": "Efringen-Kirchen", "name": "Istein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [7.808922, 47.681581], "type": "Point"}, "properties": {"district": "L\u00f6rrach", "kfz_code": "L\u00d6", "municipality": "Schopfheim", "name": "Enkenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [7.752164, 47.642233], "type": "Point"}, "properties": {"district": "L\u00f6rrach", "kfz_code": "L\u00d6", "municipality": "Steinen", "name": "H\u00f6llstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.705274, 49.545858], "type": "Point"}, "properties": {"district": "Main-Tauber-Kreis", "kfz_code": "TBB", "municipality": "Lauda-K\u00f6nigshofen", "name": "Beckstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.047086, 49.358569], "type": "Point"}, "properties": {"district": "Neckar-Odenwald-Kreis", "kfz_code": "MOS", "municipality": "Obrigheim", "name": "M\u00f6rtelstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.964322, 48.907463], "type": "Point"}, "properties": {"district": "Ostalbkreis", "kfz_code": "AA", "municipality": "Abtsgm\u00fcnd", "name": "W\u00f6llstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [10.382742, 48.763031], "type": "Point"}, "properties": {"district": "Ostalbkreis", "kfz_code": "AA", "municipality": "Neresheim", "name": "Hohlenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.677648, 48.876983], "type": "Point"}, "properties": {"district": "Pforzheim", "kfz_code": "PF", "municipality": "Pforzheim", "name": "Dillwei\u00dfenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.348085, 48.820636], "type": "Point"}, "properties": {"district": "Rems-Murr-Kreis", "kfz_code": "WN", "municipality": "Waiblingen", "name": "Beinstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.884019, 49.316469], "type": "Point"}, "properties": {"district": "Rhein-Neckar-Kreis", "kfz_code": "HD", "municipality": "Neidenstein", "name": "Neidenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.942917, 49.020038], "type": "Point"}, "properties": {"district": "Schw\u00e4bisch Hall", "kfz_code": "SHA", "municipality": "B\u00fchlerzell", "name": "Holenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [10.207151, 49.070628], "type": "Point"}, "properties": {"district": "Schw\u00e4bisch Hall", "kfz_code": "SHA", "municipality": "Fichtenau", "name": "Wildenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.888963, 49.355852], "type": "Point"}, "properties": {"district": "Schw\u00e4bisch Hall", "kfz_code": "SHA", "municipality": "Schrozberg", "name": "Bartenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.25893, 48.112358], "type": "Point"}, "properties": {"district": "Sigmaringen", "kfz_code": "SIG", "municipality": "Bingen", "name": "Hornstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.115326, 48.078166], "type": "Point"}, "properties": {"district": "Sigmaringen", "kfz_code": "SIG", "municipality": "Sigmaringen", "name": "Gutenstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [9.179474, 48.327774], "type": "Point"}, "properties": {"district": "Zollernalbkreis", "kfz_code": "BL", "municipality": "Burladingen", "name": "Stetten unter Holstein", "regex": "-stein", "state": "Baden-W\u00fcrttemberg"}, "type": "Feature"}, {"geometry": {"coordinates": [11.018783, 48.607584], "type": "Point"}, "properties": {"district": "Aichach-Friedberg", "kfz_code": "AIC", "municipality": "P\u00f6ttmes", "name": "Reicherstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.79389, 49.447456], "type": "Point"}, "properties": {"district": "Amberg", "kfz_code": "AM", "municipality": "Amberg", "name": "Fuchsstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.633198, 49.607345], "type": "Point"}, "properties": {"district": "Amberg-Sulzbach", "kfz_code": "AS", "municipality": "K\u00f6nigstein", "name": "K\u00f6nigstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.645173, 49.556102], "type": "Point"}, "properties": {"district": "Amberg-Sulzbach", "kfz_code": "AS", "municipality": "Neukirchen b.Sulzbach-Rosenberg", "name": "Holnstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [9.069734, 50.054595], "type": "Point"}, "properties": {"district": "Aschaffenburg", "kfz_code": "AB", "municipality": "Alzenau", "name": "H\u00f6rstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.100329, 49.963469], "type": "Point"}, "properties": {"district": "Bamberg", "kfz_code": "BA", "municipality": "Sche\u00dflitz", "name": "K\u00fcbelstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.418135, 49.682387], "type": "Point"}, "properties": {"district": "Bayreuth", "kfz_code": "BT", "municipality": "Betzenstein", "name": "Betzenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.392783, 49.69694], "type": "Point"}, "properties": {"district": "Bayreuth", "kfz_code": "BT", "municipality": "Betzenstein", "name": "Leupoldstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.418813, 49.634416], "type": "Point"}, "properties": {"district": "Bayreuth", "kfz_code": "BT", "municipality": "Betzenstein", "name": "Riegelstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.267466, 49.975459], "type": "Point"}, "properties": {"district": "Bayreuth", "kfz_code": "BT", "municipality": "Hollfeld", "name": "Kr\u00f6gelstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.408159, 49.770946], "type": "Point"}, "properties": {"district": "Bayreuth", "kfz_code": "BT", "municipality": "Pottenstein", "name": "Pottenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.850291, 47.72216], "type": "Point"}, "properties": {"district": "Berchtesgadener Land", "kfz_code": "BGL", "municipality": "Bad Reichenhall", "name": "Karlstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.834079, 49.217448], "type": "Point"}, "properties": {"district": "Cham", "kfz_code": "CHA", "municipality": "Bad K\u00f6tzting", "name": "Liebenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.592939, 49.206616], "type": "Point"}, "properties": {"district": "Cham", "kfz_code": "CHA", "municipality": "Cham", "name": "Thierlstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.486605, 49.097184], "type": "Point"}, "properties": {"district": "Cham", "kfz_code": "CHA", "municipality": "Falkenstein", "name": "Falkenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.990237, 49.229506], "type": "Point"}, "properties": {"district": "Cham", "kfz_code": "CHA", "municipality": "Neukirchen b.Hl.Blut", "name": "Kolmstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.495188, 49.179201], "type": "Point"}, "properties": {"district": "Cham", "kfz_code": "CHA", "municipality": "Roding", "name": "Regenpeilstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.666362, 49.127854], "type": "Point"}, "properties": {"district": "Cham", "kfz_code": "CHA", "municipality": "Traitsching", "name": "Sattelpeilnstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.615455, 49.422201], "type": "Point"}, "properties": {"district": "Cham", "kfz_code": "CHA", "municipality": "Treffelstein", "name": "Treffelstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.356068, 49.094835], "type": "Point"}, "properties": {"district": "Cham", "kfz_code": "CHA", "municipality": "Wald", "name": "Siegenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.895833, 50.152982], "type": "Point"}, "properties": {"district": "Coburg", "kfz_code": "CO", "municipality": "Itzgrund", "name": "Schottenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.061769, 50.272772], "type": "Point"}, "properties": {"district": "Coburg", "kfz_code": "CO", "municipality": "R\u00f6dental", "name": "Spittelstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [13.146311, 48.715685], "type": "Point"}, "properties": {"district": "Deggendorf", "kfz_code": "DEG", "municipality": "Iggensbach", "name": "Gstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [13.164903, 48.701085], "type": "Point"}, "properties": {"district": "Deggendorf", "kfz_code": "DEG", "municipality": "Iggensbach", "name": "Sch\u00f6llnstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.549275, 48.719772], "type": "Point"}, "properties": {"district": "Dillingen a.d.Donau", "kfz_code": "DLG", "municipality": "Bissingen", "name": "Diemantstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.594111, 48.716829], "type": "Point"}, "properties": {"district": "Dillingen a.d.Donau", "kfz_code": "DLG", "municipality": "Bissingen", "name": "Hochstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.301133, 48.657789], "type": "Point"}, "properties": {"district": "Dillingen a.d.Donau", "kfz_code": "DLG", "municipality": "Syrgenstein", "name": "Syrgenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.723705, 48.730811], "type": "Point"}, "properties": {"district": "Donau-Ries", "kfz_code": "DON", "municipality": "Donauw\u00f6rth", "name": "W\u00f6rnitzstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.47642, 48.884922], "type": "Point"}, "properties": {"district": "Donau-Ries", "kfz_code": "DON", "municipality": "Wallerstein", "name": "Wallerstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.648267, 48.897937], "type": "Point"}, "properties": {"district": "Eichst\u00e4tt", "kfz_code": "EI", "municipality": "Altmannstein", "name": "Altmannstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.074724, 48.872714], "type": "Point"}, "properties": {"district": "Eichst\u00e4tt", "kfz_code": "EI", "municipality": "Dollnstein", "name": "Dollnstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.162075, 48.89342], "type": "Point"}, "properties": {"district": "Eichst\u00e4tt", "kfz_code": "EI", "municipality": "Eichst\u00e4tt", "name": "Marienstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.665805, 48.787599], "type": "Point"}, "properties": {"district": "Eichst\u00e4tt", "kfz_code": "EI", "municipality": "Pf\u00f6rring", "name": "Wackerstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.072522, 48.824753], "type": "Point"}, "properties": {"district": "Eichst\u00e4tt", "kfz_code": "EI", "municipality": "Wellheim", "name": "Konstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.182027, 48.352704], "type": "Point"}, "properties": {"district": "Erding", "kfz_code": "ED", "municipality": "Taufkirchen (Vils)", "name": "Hubenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.065614, 49.617391], "type": "Point"}, "properties": {"district": "Erlangen-H\u00f6chstadt", "kfz_code": "ERH", "municipality": "Marloffstein", "name": "Marloffstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.256863, 49.700997], "type": "Point"}, "properties": {"district": "Forchheim", "kfz_code": "FO", "municipality": "Egloffstein", "name": "Egloffstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.33677, 49.770226], "type": "Point"}, "properties": {"district": "Forchheim", "kfz_code": "FO", "municipality": "G\u00f6\u00dfweinstein", "name": "G\u00f6\u00dfweinstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.268227, 49.737385], "type": "Point"}, "properties": {"district": "Forchheim", "kfz_code": "FO", "municipality": "G\u00f6\u00dfweinstein", "name": "Wichsenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.32105, 49.660459], "type": "Point"}, "properties": {"district": "Forchheim", "kfz_code": "FO", "municipality": "Hiltpoltstein", "name": "Hiltpoltstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.25146, 49.851986], "type": "Point"}, "properties": {"district": "Forchheim", "kfz_code": "FO", "municipality": "Wiesenttal", "name": "W\u00fcstenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.733755, 50.17235], "type": "Point"}, "properties": {"district": "Ha\u00dfberge", "kfz_code": "HAS", "municipality": "Maroldsweisach", "name": "Altenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.781049, 50.141517], "type": "Point"}, "properties": {"district": "Ha\u00dfberge", "kfz_code": "HAS", "municipality": "Pfarrweisach", "name": "Lichtenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.767247, 50.409729], "type": "Point"}, "properties": {"district": "Hof", "kfz_code": "HO", "municipality": "Berg", "name": "Rudolphstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.566712, 50.343685], "type": "Point"}, "properties": {"district": "Hof", "kfz_code": "HO", "municipality": "Geroldsgr\u00fcn", "name": "Silberstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.737288, 50.37577], "type": "Point"}, "properties": {"district": "Hof", "kfz_code": "HO", "municipality": "Issigau", "name": "Reitzenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.855881, 50.355973], "type": "Point"}, "properties": {"district": "Hof", "kfz_code": "HO", "municipality": "K\u00f6ditz", "name": "Saalenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.740779, 50.277606], "type": "Point"}, "properties": {"district": "Hof", "kfz_code": "HO", "municipality": "Schauenstein", "name": "Schauenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.607903, 50.273156], "type": "Point"}, "properties": {"district": "Hof", "kfz_code": "HO", "municipality": "Schwarzenbach a.Wald", "name": "Schwarzenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.921937, 50.183969], "type": "Point"}, "properties": {"district": "Hof", "kfz_code": "HO", "municipality": "Schwarzenbach a.d.Saale", "name": "Hallerstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.861126, 48.940788], "type": "Point"}, "properties": {"district": "Kelheim", "kfz_code": "KEH", "municipality": "Ihrlerstein", "name": "Ihrlerstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.367795, 50.512013], "type": "Point"}, "properties": {"district": "Kronach", "kfz_code": "KC", "municipality": "Ludwigsstadt", "name": "Lauenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.383541, 50.114516], "type": "Point"}, "properties": {"district": "Kulmbach", "kfz_code": "KU", "municipality": "Mainleus", "name": "Wernstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.558983, 50.194919], "type": "Point"}, "properties": {"district": "Kulmbach", "kfz_code": "KU", "municipality": "Presseck", "name": "Wildenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.999853, 50.10147], "type": "Point"}, "properties": {"district": "Lichtenfels", "kfz_code": "LIF", "municipality": "Bad Staffelstein", "name": "Bad Staffelstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.204922, 50.042148], "type": "Point"}, "properties": {"district": "Lichtenfels", "kfz_code": "LIF", "municipality": "Weismain", "name": "Arnstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [9.966942, 49.978736], "type": "Point"}, "properties": {"district": "Main-Spessart", "kfz_code": "MSP", "municipality": "Arnstein", "name": "Arnstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [9.516827, 50.041254], "type": "Point"}, "properties": {"district": "Main-Spessart", "kfz_code": "MSP", "municipality": "Partenstein", "name": "Partenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.962588, 47.714495], "type": "Point"}, "properties": {"district": "Miesbach", "kfz_code": "MB", "municipality": "Fischbachau", "name": "Birkenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.68412, 47.749791], "type": "Point"}, "properties": {"district": "Miesbach", "kfz_code": "MB", "municipality": "Waakirchen", "name": "Marienstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.36415, 48.241755], "type": "Point"}, "properties": {"district": "M\u00fchldorf a.Inn", "kfz_code": "M\u00dc", "municipality": "Heldenstein", "name": "Heldenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.379088, 48.247024], "type": "Point"}, "properties": {"district": "M\u00fchldorf a.Inn", "kfz_code": "M\u00dc", "municipality": "Heldenstein", "name": "Niederheldenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.51371, 49.113736], "type": "Point"}, "properties": {"district": "Neumarkt i.d.OPf.", "kfz_code": "NM", "municipality": "Berching", "name": "Holnstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.458173, 49.400995], "type": "Point"}, "properties": {"district": "Neumarkt i.d.OPf.", "kfz_code": "NM", "municipality": "Berg b.Neumarkt i.d.OPf.", "name": "H\u00e4uselstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.6154, 49.039995], "type": "Point"}, "properties": {"district": "Neumarkt i.d.OPf.", "kfz_code": "NM", "municipality": "Dietfurt a.d.Altm\u00fchl", "name": "Wildenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.07515, 49.771303], "type": "Point"}, "properties": {"district": "Neustadt a.d.Waldnaab", "kfz_code": "NEW", "municipality": "Kirchendemenreuth", "name": "Altenparkstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.069512, 49.733133], "type": "Point"}, "properties": {"district": "Neustadt a.d.Waldnaab", "kfz_code": "NEW", "municipality": "Parkstein", "name": "Parkstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.409987, 49.645547], "type": "Point"}, "properties": {"district": "Neustadt a.d.Waldnaab", "kfz_code": "NEW", "municipality": "Pleystein", "name": "Pleystein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.206976, 49.734054], "type": "Point"}, "properties": {"district": "Neustadt a.d.Waldnaab", "kfz_code": "NEW", "municipality": "St\u00f6rnstein", "name": "St\u00f6rnstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.264987, 49.641547], "type": "Point"}, "properties": {"district": "Neustadt a.d.Waldnaab", "kfz_code": "NEW", "municipality": "Vohenstrau\u00df", "name": "Roggenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.151226, 49.836027], "type": "Point"}, "properties": {"district": "Neustadt a.d.Waldnaab", "kfz_code": "NEW", "municipality": "Windischeschenbach", "name": "Bernstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.112799, 49.487427], "type": "Point"}, "properties": {"district": "N\u00fcrnberg", "kfz_code": "N", "municipality": "N\u00fcrnberg", "name": "Ziegelstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.523338, 49.596327], "type": "Point"}, "properties": {"district": "N\u00fcrnberger Land", "kfz_code": "LAU", "municipality": "Hartenstein", "name": "Hartenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.423136, 49.587518], "type": "Point"}, "properties": {"district": "N\u00fcrnberger Land", "kfz_code": "LAU", "municipality": "Kirchensittenbach", "name": "Hohenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.330849, 49.629907], "type": "Point"}, "properties": {"district": "N\u00fcrnberger Land", "kfz_code": "LAU", "municipality": "Simmelsdorf", "name": "Winterstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.406525, 47.48045], "type": "Point"}, "properties": {"district": "Oberallg\u00e4u", "kfz_code": "OA", "municipality": "Bad Hindelang", "name": "Hinterstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.239691, 47.449379], "type": "Point"}, "properties": {"district": "Oberallg\u00e4u", "kfz_code": "OA", "municipality": "Obermaiselstein", "name": "Obermaiselstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.258428, 47.577323], "type": "Point"}, "properties": {"district": "Oberallg\u00e4u", "kfz_code": "OA", "municipality": "Rettenberg", "name": "Untermaiselstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [13.330344, 48.719796], "type": "Point"}, "properties": {"district": "Passau", "kfz_code": "PA", "municipality": "F\u00fcrstenstein", "name": "F\u00fcrstenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [13.717752, 48.518185], "type": "Point"}, "properties": {"district": "Passau", "kfz_code": "PA", "municipality": "Untergriesbach", "name": "Jochenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [13.202433, 49.122223], "type": "Point"}, "properties": {"district": "Regen", "kfz_code": "REG", "municipality": "Bayerisch Eisenstein", "name": "Bayerisch Eisenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [13.143093, 48.950789], "type": "Point"}, "properties": {"district": "Regen", "kfz_code": "REG", "municipality": "Regen", "name": "Wei\u00dfenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [13.202717, 49.041634], "type": "Point"}, "properties": {"district": "Regen", "kfz_code": "REG", "municipality": "Zwiesel", "name": "Rabenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.268534, 49.095313], "type": "Point"}, "properties": {"district": "Regensburg", "kfz_code": "R", "municipality": "Bernhardswald", "name": "Adlmannstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.098911, 49.030615], "type": "Point"}, "properties": {"district": "Regensburg", "kfz_code": "R", "municipality": "Regensburg", "name": "Steinweg-Pfaffenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.172686, 49.152004], "type": "Point"}, "properties": {"district": "Regensburg", "kfz_code": "R", "municipality": "Regenstauf", "name": "Karlstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.175406, 49.100384], "type": "Point"}, "properties": {"district": "Regensburg", "kfz_code": "R", "municipality": "Wenzenbach", "name": "Hauzenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.191942, 49.189352], "type": "Point"}, "properties": {"district": "Roth", "kfz_code": "RH", "municipality": "Hilpoltstein", "name": "Hilpoltstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.973596, 49.292699], "type": "Point"}, "properties": {"district": "Roth", "kfz_code": "RH", "municipality": "Kammerstein", "name": "Kammerstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.145608, 49.355128], "type": "Point"}, "properties": {"district": "Roth", "kfz_code": "RH", "municipality": "Wendelstein", "name": "Wendelstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.312667, 49.185296], "type": "Point"}, "properties": {"district": "Schwandorf", "kfz_code": "SAD", "municipality": "Nittenau", "name": "Bodenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.307256, 49.39787], "type": "Point"}, "properties": {"district": "Schwandorf", "kfz_code": "SAD", "municipality": "Schwarzhofen", "name": "Zangenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.417036, 49.524289], "type": "Point"}, "properties": {"district": "Schwandorf", "kfz_code": "SAD", "municipality": "Teunz", "name": "Wildstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.467758, 49.378731], "type": "Point"}, "properties": {"district": "Schwandorf", "kfz_code": "SAD", "municipality": "Thanstein", "name": "Thanstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.426838, 49.959871], "type": "Point"}, "properties": {"district": "Schweinfurt", "kfz_code": "SW", "municipality": "Donnersdorf", "name": "Falkenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.612422, 49.069434], "type": "Point"}, "properties": {"district": "Straubing-Bogen", "kfz_code": "SR", "municipality": "Stallwang", "name": "Sch\u00f6nstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.332939, 49.831622], "type": "Point"}, "properties": {"district": "Tirschenreuth", "kfz_code": "TIR", "municipality": "Pl\u00f6\u00dfberg", "name": "Liebenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.462445, 47.75718], "type": "Point"}, "properties": {"district": "Traunstein", "kfz_code": "TS", "municipality": "Marquartstein", "name": "Marquartstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.632747, 47.866152], "type": "Point"}, "properties": {"district": "Traunstein", "kfz_code": "TS", "municipality": "Traunstein", "name": "Traunstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.203158, 47.867084], "type": "Point"}, "properties": {"district": "Unterallg\u00e4u", "kfz_code": "MN", "municipality": "Bad Gr\u00f6nenbach", "name": "Rothenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.831258, 49.075691], "type": "Point"}, "properties": {"district": "Wei\u00dfenburg-Gunzenhausen", "kfz_code": "WUG", "municipality": "Theilenhofen", "name": "Wachstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [11.057299, 48.966395], "type": "Point"}, "properties": {"district": "Wei\u00dfenburg-Gunzenhausen", "kfz_code": "WUG", "municipality": "Wei\u00dfenburg i.Bay.", "name": "Rothenstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.102803, 50.105743], "type": "Point"}, "properties": {"district": "Wunsiedel i.Fichtelgebirge", "kfz_code": "WUN", "municipality": "Thierstein", "name": "Thierstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [12.055085, 50.072917], "type": "Point"}, "properties": {"district": "Wunsiedel i.Fichtelgebirge", "kfz_code": "WUN", "municipality": "Wunsiedel", "name": "Bernstein", "regex": "-stein", "state": "Bayern"}, "type": "Feature"}, {"geometry": {"coordinates": [14.036613, 52.933103], "type": "Point"}, "properties": {"district": "Barnim", "kfz_code": "BAR", "municipality": "Parsteinsee", "name": "Parstein", "regex": "-stein", "state": "Brandenburg"}, "type": "Feature"}, {"geometry": {"coordinates": [13.418736, 51.559592], "type": "Point"}, "properties": {"district": "Elbe-Elster", "kfz_code": "EE", "municipality": "Uebigau-Wahrenbr\u00fcck", "name": "Rothstein", "regex": "-stein", "state": "Brandenburg"}, "type": "Feature"}, {"geometry": {"coordinates": [13.648045, 52.518723], "type": "Point"}, "properties": {"district": "M\u00e4rkisch-Oderland", "kfz_code": "MOL", "municipality": "Hoppegarten", "name": "Birkenstein", "regex": "-stein", "state": "Brandenburg"}, "type": "Feature"}, {"geometry": {"coordinates": [13.969467, 52.56697], "type": "Point"}, "properties": {"district": "M\u00e4rkisch-Oderland", "kfz_code": "MOL", "municipality": "Strausberg", "name": "Hohenstein", "regex": "-stein", "state": "Brandenburg"}, "type": "Feature"}, {"geometry": {"coordinates": [13.865306, 52.446693], "type": "Point"}, "properties": {"district": "Oder-Spree", "kfz_code": "LOS", "municipality": "Gr\u00fcnheide (Mark)", "name": "Finkenstein", "regex": "-stein", "state": "Brandenburg"}, "type": "Feature"}, {"geometry": {"coordinates": [12.353477, 53.287719], "type": "Point"}, "properties": {"district": "Ostprignitz-Ruppin", "kfz_code": "OPR", "municipality": "Wittstock/Dosse", "name": "Freyenstein", "regex": "-stein", "state": "Brandenburg"}, "type": "Feature"}, {"geometry": {"coordinates": [14.473474, 51.573947], "type": "Point"}, "properties": {"district": "Spree-Nei\u00dfe", "kfz_code": "SPN", "municipality": "Spremberg", "name": "Graustein", "regex": "-stein", "state": "Brandenburg"}, "type": "Feature"}, {"geometry": {"coordinates": [8.677155, 49.898597], "type": "Point"}, "properties": {"district": "Darmstadt", "kfz_code": "DA", "municipality": "Darmstadt", "name": "Kranichstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.854059, 50.681602], "type": "Point"}, "properties": {"district": "Fulda", "kfz_code": "FD", "municipality": "N\u00fcsttal", "name": "Haselstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.480262, 50.1896], "type": "Point"}, "properties": {"district": "Hochtaunuskreis", "kfz_code": "HG", "municipality": "K\u00f6nigstein im Taunus", "name": "Falkenstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.414625, 51.446845], "type": "Point"}, "properties": {"district": "Kassel", "kfz_code": "KS", "municipality": "Grebenstein", "name": "Grebenstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.38119, 50.492087], "type": "Point"}, "properties": {"district": "Lahn-Dill-Kreis", "kfz_code": "LDK", "municipality": "Braunfels", "name": "Philippstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.243064, 50.610142], "type": "Point"}, "properties": {"district": "Lahn-Dill-Kreis", "kfz_code": "LDK", "municipality": "Greifenstein", "name": "Beilstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.291548, 50.622962], "type": "Point"}, "properties": {"district": "Lahn-Dill-Kreis", "kfz_code": "LDK", "municipality": "Greifenstein", "name": "Greifenstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.410968, 50.760561], "type": "Point"}, "properties": {"district": "Lahn-Dill-Kreis", "kfz_code": "LDK", "municipality": "Siegbach", "name": "Tringenstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.491383, 50.579763], "type": "Point"}, "properties": {"district": "Lahn-Dill-Kreis", "kfz_code": "LDK", "municipality": "Wetzlar", "name": "Hermannstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.310105, 50.35353], "type": "Point"}, "properties": {"district": "Main-Kinzig-Kreis", "kfz_code": "MKK", "municipality": "Birstein", "name": "Birstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.298332, 50.319977], "type": "Point"}, "properties": {"district": "Main-Kinzig-Kreis", "kfz_code": "MKK", "municipality": "Brachttal", "name": "Hellstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.39728, 50.140815], "type": "Point"}, "properties": {"district": "Main-Taunus-Kreis", "kfz_code": "MTK", "municipality": "Eppstein", "name": "Eppstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.466525, 50.913872], "type": "Point"}, "properties": {"district": "Marburg-Biedenkopf", "kfz_code": "MR", "municipality": "Biedenkopf", "name": "Breidenstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.959618, 50.831742], "type": "Point"}, "properties": {"district": "Marburg-Biedenkopf", "kfz_code": "MR", "municipality": "Kirchhain", "name": "Langenstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.734908, 50.743989], "type": "Point"}, "properties": {"district": "Marburg-Biedenkopf", "kfz_code": "MR", "municipality": "Weimar (Lahn)", "name": "Argenstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.91716, 49.740245], "type": "Point"}, "properties": {"district": "Odenwaldkreis", "kfz_code": "ERB", "municipality": "Brombachtal", "name": "B\u00f6llstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.937811, 50.107064], "type": "Point"}, "properties": {"district": "Rheingau-Taunus-Kreis", "kfz_code": "R\u00dcD", "municipality": "Heidenrod", "name": "Geroldstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.057164, 50.191175], "type": "Point"}, "properties": {"district": "Rheingau-Taunus-Kreis", "kfz_code": "R\u00dcD", "municipality": "Hohenstein", "name": "Burg-Hohenstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.233505, 50.267022], "type": "Point"}, "properties": {"district": "Rheingau-Taunus-Kreis", "kfz_code": "R\u00dcD", "municipality": "H\u00fcnstetten", "name": "Wallrabenstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.270744, 50.220898], "type": "Point"}, "properties": {"district": "Rheingau-Taunus-Kreis", "kfz_code": "R\u00dcD", "municipality": "Idstein", "name": "Idstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.059838, 50.993151], "type": "Point"}, "properties": {"district": "Schwalm-Eder-Kreis", "kfz_code": "HR", "municipality": "Gilserberg", "name": "Sch\u00f6nstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.484943, 50.955095], "type": "Point"}, "properties": {"district": "Schwalm-Eder-Kreis", "kfz_code": "HR", "municipality": "Kn\u00fcllwald", "name": "Wallenstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.312719, 51.235739], "type": "Point"}, "properties": {"district": "Schwalm-Eder-Kreis", "kfz_code": "HR", "municipality": "Niedenstein", "name": "Niedenstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.348663, 50.56244], "type": "Point"}, "properties": {"district": "Vogelsbergkreis", "kfz_code": "VB", "municipality": "Herbstein", "name": "Herbstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.192283, 50.576648], "type": "Point"}, "properties": {"district": "Vogelsbergkreis", "kfz_code": "VB", "municipality": "Ulrichstein", "name": "Ulrichstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.788166, 51.180416], "type": "Point"}, "properties": {"district": "Werra-Mei\u00dfner-Kreis", "kfz_code": "ESW", "municipality": "Hessisch Lichtenau", "name": "Hollstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.153886, 50.0643], "type": "Point"}, "properties": {"district": "Wiesbaden", "kfz_code": "WI", "municipality": "Wiesbaden", "name": "Frauenstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.196194, 50.044647], "type": "Point"}, "properties": {"district": "Wiesbaden", "kfz_code": "WI", "municipality": "Wiesbaden", "name": "Schierstein", "regex": "-stein", "state": "Hessen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.099247, 53.948741], "type": "Point"}, "properties": {"district": "Nordwestmecklenburg", "kfz_code": "NWM", "municipality": "Kl\u00fctz", "name": "K\u00fchlenstein", "regex": "-stein", "state": "Mecklenburg-Vorpommern"}, "type": "Feature"}, {"geometry": {"coordinates": [10.223283, 51.9974], "type": "Point"}, "properties": {"district": "Goslar", "kfz_code": "GS", "municipality": "Langelsheim", "name": "Bodenstein", "regex": "-stein", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.215139, 51.749312], "type": "Point"}, "properties": {"district": "G\u00f6ttingen", "kfz_code": "G\u00d6", "municipality": "Osterode am Harz", "name": "Katzenstein", "regex": "-stein", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.63949, 51.352442], "type": "Point"}, "properties": {"district": "G\u00f6ttingen", "kfz_code": "G\u00d6", "municipality": "Staufenberg", "name": "Sichelnstein", "regex": "-stein", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.559552, 52.077696], "type": "Point"}, "properties": {"district": "Hameln-Pyrmont", "kfz_code": "HM", "municipality": "Salzhemmendorf", "name": "Lauenstein", "regex": "-stein", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.851328, 51.953165], "type": "Point"}, "properties": {"district": "Hildesheim", "kfz_code": "HI", "municipality": "Alfeld (Leine)", "name": "Wispenstein", "regex": "-stein", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [9.408921, 51.946485], "type": "Point"}, "properties": {"district": "Holzminden", "kfz_code": "HOL", "municipality": "Ottenstein", "name": "Ottenstein", "regex": "-stein", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.993871, 53.222135], "type": "Point"}, "properties": {"district": "Osterholz", "kfz_code": "OHZ", "municipality": "Grasberg", "name": "Otterstein", "regex": "-stein", "state": "Niedersachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [6.918547, 52.072799], "type": "Point"}, "properties": {"district": "Borken", "kfz_code": "BOR", "municipality": "Ahaus", "name": "Ottenstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [6.430808, 50.69362], "type": "Point"}, "properties": {"district": "D\u00fcren", "kfz_code": "DN", "municipality": "H\u00fcrtgenwald", "name": "Bergstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.226223, 51.406052], "type": "Point"}, "properties": {"district": "Ennepe-Ruhr-Kreis", "kfz_code": "EN", "municipality": "Hattingen", "name": "Blankenstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.384535, 51.370555], "type": "Point"}, "properties": {"district": "Ennepe-Ruhr-Kreis", "kfz_code": "EN", "municipality": "Wetter (Ruhr)", "name": "Volmarstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.923345, 51.398867], "type": "Point"}, "properties": {"district": "Hochsauerlandkreis", "kfz_code": "HSK", "municipality": "Marsberg", "name": "Canstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.130022, 51.302676], "type": "Point"}, "properties": {"district": "Hochsauerlandkreis", "kfz_code": "HSK", "municipality": "Meschede", "name": "Grevenstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [6.420891, 51.151133], "type": "Point"}, "properties": {"district": "M\u00f6nchengladbach", "kfz_code": "MG", "municipality": "M\u00f6nchengladbach", "name": "Hockstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.504585, 50.962131], "type": "Point"}, "properties": {"district": "Oberbergischer Kreis", "kfz_code": "GM", "municipality": "Wiehl", "name": "Bielstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.020072, 51.094952], "type": "Point"}, "properties": {"district": "Olpe", "kfz_code": "OE", "municipality": "Lennestadt", "name": "Bilstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.569515, 51.498993], "type": "Point"}, "properties": {"district": "Paderborn", "kfz_code": "PB", "municipality": "B\u00fcren", "name": "Ringelstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [6.639609, 51.075832], "type": "Point"}, "properties": {"district": "Rhein-Kreis Neuss", "kfz_code": "NE", "municipality": "Grevenbroich", "name": "Barrenstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [6.667015, 51.145199], "type": "Point"}, "properties": {"district": "Rhein-Kreis Neuss", "kfz_code": "NE", "municipality": "Neuss", "name": "Helpenstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.463315, 50.985166], "type": "Point"}, "properties": {"district": "Siegen-Wittgenstein", "kfz_code": "SI", "municipality": "Bad Berleburg", "name": "Richstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.040974, 50.77848], "type": "Point"}, "properties": {"district": "Siegen-Wittgenstein", "kfz_code": "SI", "municipality": "Neunkirchen", "name": "Wiederstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [8.353834, 51.442787], "type": "Point"}, "properties": {"district": "Soest", "kfz_code": "SO", "municipality": "Warstein", "name": "Warstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [6.11658, 50.883049], "type": "Point"}, "properties": {"district": "St\u00e4dteregion Aachen", "kfz_code": "AC", "municipality": "Herzogenrath", "name": "Merkstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [6.326234, 51.226768], "type": "Point"}, "properties": {"district": "Viersen", "kfz_code": "VIE", "municipality": "Viersen", "name": "Mackenstein", "regex": "-stein", "state": "Nordrhein-Westfalen"}, "type": "Feature"}, {"geometry": {"coordinates": [7.081367, 50.46862], "type": "Point"}, "properties": {"district": "Ahrweiler", "kfz_code": "AW", "municipality": "Heckenbach", "name": "Beilstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.761223, 50.887375], "type": "Point"}, "properties": {"district": "Altenkirchen (Westerwald)", "kfz_code": "AK", "municipality": "Friesenhagen", "name": "Kappenstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.799926, 50.785901], "type": "Point"}, "properties": {"district": "Altenkirchen (Westerwald)", "kfz_code": "AK", "municipality": "Mittelhof", "name": "Steckenstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [8.237635, 49.605463], "type": "Point"}, "properties": {"district": "Alzey-Worms", "kfz_code": "AZ", "municipality": "Offstein", "name": "Offstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.958787, 49.813506], "type": "Point"}, "properties": {"district": "Alzey-Worms", "kfz_code": "AZ", "municipality": "W\u00f6llstein", "name": "W\u00f6llstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [8.178891, 49.477923], "type": "Point"}, "properties": {"district": "Bad D\u00fcrkheim", "kfz_code": "D\u00dcW", "municipality": "Bad D\u00fcrkheim", "name": "Ungstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [8.249704, 49.56387], "type": "Point"}, "properties": {"district": "Bad D\u00fcrkheim", "kfz_code": "D\u00dcW", "municipality": "Dirmstein", "name": "Dirmstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.935377, 49.352178], "type": "Point"}, "properties": {"district": "Bad D\u00fcrkheim", "kfz_code": "D\u00dcW", "municipality": "Elmstein", "name": "Elmstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [8.016718, 49.354129], "type": "Point"}, "properties": {"district": "Bad D\u00fcrkheim", "kfz_code": "D\u00dcW", "municipality": "Esthal", "name": "Erfenstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [8.205002, 49.587296], "type": "Point"}, "properties": {"district": "Bad D\u00fcrkheim", "kfz_code": "D\u00dcW", "municipality": "Obrigheim (Pfalz)", "name": "Colgenstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.540679, 49.804839], "type": "Point"}, "properties": {"district": "Bad Kreuznach", "kfz_code": "KH", "municipality": "Martinstein", "name": "Martinstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.047109, 49.799431], "type": "Point"}, "properties": {"district": "Bernkastel-Wittlich", "kfz_code": "WIL", "municipality": "Morbach", "name": "Hunolstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.159844, 49.697297], "type": "Point"}, "properties": {"district": "Birkenfeld", "kfz_code": "BIR", "municipality": "Hattgenstein", "name": "Hattgenstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.337804, 49.78073], "type": "Point"}, "properties": {"district": "Birkenfeld", "kfz_code": "BIR", "municipality": "Herrstein", "name": "Herrstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.294395, 49.689518], "type": "Point"}, "properties": {"district": "Birkenfeld", "kfz_code": "BIR", "municipality": "Idar-Oberstein", "name": "Hammerstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.312126, 49.713356], "type": "Point"}, "properties": {"district": "Birkenfeld", "kfz_code": "BIR", "municipality": "Idar-Oberstein", "name": "Idar-Oberstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.27366, 49.747991], "type": "Point"}, "properties": {"district": "Birkenfeld", "kfz_code": "BIR", "municipality": "Idar-Oberstein", "name": "Tiefenstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.241189, 50.110347], "type": "Point"}, "properties": {"district": "Cochem-Zell", "kfz_code": "COC", "municipality": "Beilstein", "name": "Beilstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.874733, 49.607632], "type": "Point"}, "properties": {"district": "Donnersbergkreis", "kfz_code": "KIB", "municipality": "Falkenstein", "name": "Falkenstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.84193, 49.576942], "type": "Point"}, "properties": {"district": "Donnersbergkreis", "kfz_code": "KIB", "municipality": "Winnweiler", "name": "Hochstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [6.196143, 49.975225], "type": "Point"}, "properties": {"district": "Eifelkreis Bitburg-Pr\u00fcm", "kfz_code": "BIT", "municipality": "Waldhof-Falkenstein", "name": "Waldhof-Falkenstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [8.332219, 49.507307], "type": "Point"}, "properties": {"district": "Frankenthal (Pfalz)", "kfz_code": "FT", "municipality": "Frankenthal (Pfalz)", "name": "Eppstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.957826, 49.445296], "type": "Point"}, "properties": {"district": "Kaiserslautern", "kfz_code": "KL", "municipality": "Frankenstein", "name": "Diemerstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.975037, 49.440609], "type": "Point"}, "properties": {"district": "Kaiserslautern", "kfz_code": "KL", "municipality": "Frankenstein", "name": "Frankenstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.551119, 49.445736], "type": "Point"}, "properties": {"district": "Kaiserslautern", "kfz_code": "KL", "municipality": "Ramstein-Miesenbach", "name": "Ramstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.615345, 50.347094], "type": "Point"}, "properties": {"district": "Koblenz", "kfz_code": "KO", "municipality": "Koblenz", "name": "Asterstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.617423, 50.359367], "type": "Point"}, "properties": {"district": "Koblenz", "kfz_code": "KO", "municipality": "Koblenz", "name": "Ehrenbreitstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.606193, 49.583693], "type": "Point"}, "properties": {"district": "Kusel", "kfz_code": "KUS", "municipality": "Wolfstein", "name": "Wolfstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [8.081026, 49.211249], "type": "Point"}, "properties": {"district": "Landau in der Pfalz", "kfz_code": "LD", "municipality": "Landau in der Pfalz", "name": "Godramstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [8.337848, 49.872587], "type": "Point"}, "properties": {"district": "Mainz-Bingen", "kfz_code": "MZ", "municipality": "Nierstein", "name": "Nierstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.350736, 50.477546], "type": "Point"}, "properties": {"district": "Neuwied", "kfz_code": "NR", "municipality": "Hammerstein", "name": "Hammerstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.592514, 50.603044], "type": "Point"}, "properties": {"district": "Neuwied", "kfz_code": "NR", "municipality": "Puderbach", "name": "Reichenstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.973636, 50.343768], "type": "Point"}, "properties": {"district": "Rhein-Lahn-Kreis", "kfz_code": "EMS", "municipality": "Balduinstein", "name": "Balduinstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.607337, 50.300468], "type": "Point"}, "properties": {"district": "Rhein-Lahn-Kreis", "kfz_code": "EMS", "municipality": "Lahnstein", "name": "Lahnstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.602262, 50.311658], "type": "Point"}, "properties": {"district": "Rhein-Lahn-Kreis", "kfz_code": "EMS", "municipality": "Lahnstein", "name": "Niederlahnstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [8.394503, 49.283387], "type": "Point"}, "properties": {"district": "Rhein-Pfalz-Kreis", "kfz_code": "RP", "municipality": "R\u00f6merberg", "name": "Heiligenstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.883724, 49.156922], "type": "Point"}, "properties": {"district": "S\u00fcdwestpfalz", "kfz_code": "PS", "municipality": "Darstein", "name": "Darstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.852592, 49.192059], "type": "Point"}, "properties": {"district": "S\u00fcdwestpfalz", "kfz_code": "PS", "municipality": "Hauenstein", "name": "Hauenstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [6.659875, 50.221958], "type": "Point"}, "properties": {"district": "Vulkaneifel", "kfz_code": "DAU", "municipality": "Gerolstein", "name": "Gerolstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.950003, 50.622185], "type": "Point"}, "properties": {"district": "Westerwaldkreis", "kfz_code": "WW", "municipality": "H\u00f6hn", "name": "Neuhochstein", "regex": "-stein", "state": "Rheinland-Pfalz"}, "type": "Feature"}, {"geometry": {"coordinates": [7.17131, 49.530773], "type": "Point"}, "properties": {"district": "St. Wendel", "kfz_code": "WND", "municipality": "Namborn", "name": "Hirstein", "regex": "-stein", "state": "Saarland"}, "type": "Feature"}, {"geometry": {"coordinates": [12.835869, 50.83152], "type": "Point"}, "properties": {"district": "Chemnitz", "kfz_code": "C", "municipality": "Chemnitz", "name": "Rabenstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [13.028733, 50.499583], "type": "Point"}, "properties": {"district": "Erzgebirgskreis", "kfz_code": "ERZ", "municipality": "B\u00e4renstein", "name": "B\u00e4renstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [13.058801, 50.703144], "type": "Point"}, "properties": {"district": "Erzgebirgskreis", "kfz_code": "ERZ", "municipality": "Drebach", "name": "Scharfenstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [13.200552, 50.670652], "type": "Point"}, "properties": {"district": "Erzgebirgskreis", "kfz_code": "ERZ", "municipality": "Marienberg", "name": "Niederlauterstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [13.067596, 50.65634], "type": "Point"}, "properties": {"district": "Erzgebirgskreis", "kfz_code": "ERZ", "municipality": "Wolkenstein", "name": "Wolkenstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [14.78244, 51.114501], "type": "Point"}, "properties": {"district": "G\u00f6rlitz", "kfz_code": "GR", "municipality": "Reichenbach/O.L.", "name": "Sohland a. Rotstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [12.572905, 51.016426], "type": "Point"}, "properties": {"district": "Leipzig", "kfz_code": "L", "municipality": "Frohburg", "name": "Gnandstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [13.533996, 50.801948], "type": "Point"}, "properties": {"district": "Mittelsachsen", "kfz_code": "FG", "municipality": "Frauenstein", "name": "Frauenstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [13.212226, 50.901215], "type": "Point"}, "properties": {"district": "Mittelsachsen", "kfz_code": "FG", "municipality": "Oederan", "name": "Frankenstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [13.340937, 51.008928], "type": "Point"}, "properties": {"district": "Mittelsachsen", "kfz_code": "FG", "municipality": "Reinsberg", "name": "Bieberstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [13.795642, 50.801723], "type": "Point"}, "properties": {"district": "S\u00e4chsische Schweiz-Osterzgebirge", "kfz_code": "PIR", "municipality": "Altenberg", "name": "B\u00e4renstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [13.822852, 50.78369], "type": "Point"}, "properties": {"district": "S\u00e4chsische Schweiz-Osterzgebirge", "kfz_code": "PIR", "municipality": "Altenberg", "name": "Lauenstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [13.812183, 50.816878], "type": "Point"}, "properties": {"district": "S\u00e4chsische Schweiz-Osterzgebirge", "kfz_code": "PIR", "municipality": "Glash\u00fctte", "name": "B\u00f6rnchen bei Lauenstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [14.112643, 50.88565], "type": "Point"}, "properties": {"district": "S\u00e4chsische Schweiz-Osterzgebirge", "kfz_code": "PIR", "municipality": "Gohrisch", "name": "Cunnersdorf bei K\u00f6nigstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [14.110821, 50.979682], "type": "Point"}, "properties": {"district": "S\u00e4chsische Schweiz-Osterzgebirge", "kfz_code": "PIR", "municipality": "Hohnstein", "name": "Hohnstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [13.862512, 50.934367], "type": "Point"}, "properties": {"district": "S\u00e4chsische Schweiz-Osterzgebirge", "kfz_code": "PIR", "municipality": "M\u00fcglitztal", "name": "Weesenstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [14.036704, 50.85673], "type": "Point"}, "properties": {"district": "S\u00e4chsische Schweiz-Osterzgebirge", "kfz_code": "PIR", "municipality": "Rosenthal-Bielatal", "name": "Brausenstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [13.439983, 51.039877], "type": "Point"}, "properties": {"district": "S\u00e4chsische Schweiz-Osterzgebirge", "kfz_code": "PIR", "municipality": "Wilsdruff", "name": "Blankenstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [12.670997, 50.661991], "type": "Point"}, "properties": {"district": "Zwickau", "kfz_code": "Z", "municipality": "Hartenstein", "name": "Hartenstein", "regex": "-stein", "state": "Sachsen"}, "type": "Feature"}, {"geometry": {"coordinates": [12.339511, 51.672224], "type": "Point"}, "properties": {"district": "Anhalt-Bitterfeld", "kfz_code": "ABI", "municipality": "Muldestausee", "name": "Muldenstein", "regex": "-stein", "state": "Sachsen-Anhalt"}, "type": "Feature"}, {"geometry": {"coordinates": [11.466774, 51.278688], "type": "Point"}, "properties": {"district": "Burgenlandkreis", "kfz_code": "BLK", "municipality": "Kaiserpfalz", "name": "Wendelstein", "regex": "-stein", "state": "Sachsen-Anhalt"}, "type": "Feature"}, {"geometry": {"coordinates": [11.95478, 51.501203], "type": "Point"}, "properties": {"district": "Halle (Saale)", "kfz_code": "HAL", "municipality": "Halle (Saale)", "name": "Giebichenstein", "regex": "-stein", "state": "Sachsen-Anhalt"}, "type": "Feature"}, {"geometry": {"coordinates": [10.987124, 51.853464], "type": "Point"}, "properties": {"district": "Harz", "kfz_code": "HZ", "municipality": "Halberstadt", "name": "Langenstein", "regex": "-stein", "state": "Sachsen-Anhalt"}, "type": "Feature"}, {"geometry": {"coordinates": [10.785318, 51.685556], "type": "Point"}, "properties": {"district": "Harz", "kfz_code": "HZ", "municipality": "Oberharz am Brocken", "name": "Trautenstein", "regex": "-stein", "state": "Sachsen-Anhalt"}, "type": "Feature"}, {"geometry": {"coordinates": [10.668355, 52.033214], "type": "Point"}, "properties": {"district": "Harz", "kfz_code": "HZ", "municipality": "Osterwieck", "name": "Osterode am Fallstein", "regex": "-stein", "state": "Sachsen-Anhalt"}, "type": "Feature"}, {"geometry": {"coordinates": [12.073817, 52.290227], "type": "Point"}, "properties": {"district": "Jerichower Land", "kfz_code": "JL", "municipality": "M\u00f6ckern", "name": "Brandenstein", "regex": "-stein", "state": "Sachsen-Anhalt"}, "type": "Feature"}, {"geometry": {"coordinates": [10.947276, 51.621091], "type": "Point"}, "properties": {"district": "Mansfeld-S\u00fcdharz", "kfz_code": "MSH", "municipality": "S\u00fcdharz", "name": "Breitenstein", "regex": "-stein", "state": "Sachsen-Anhalt"}, "type": "Feature"}, {"geometry": {"coordinates": [10.836937, 54.223327], "type": "Point"}, "properties": {"district": "Ostholstein", "kfz_code": "OH", "municipality": "Harmsdorf", "name": "G\u00fcldenstein", "regex": "-stein", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [10.816351, 54.10563], "type": "Point"}, "properties": {"district": "Ostholstein", "kfz_code": "OH", "municipality": "Neustadt in Holstein", "name": "Neustadt in Holstein", "regex": "-stein", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [10.888426, 54.293148], "type": "Point"}, "properties": {"district": "Ostholstein", "kfz_code": "OH", "municipality": "Oldenburg in Holstein", "name": "Oldenburg in Holstein", "regex": "-stein", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [9.930113, 54.416789], "type": "Point"}, "properties": {"district": "Rendsburg-Eckernf\u00f6rde", "kfz_code": "RD", "municipality": "Neudorf-Bornstein", "name": "Bornstein", "regex": "-stein", "state": "Schleswig-Holstein"}, "type": "Feature"}, {"geometry": {"coordinates": [12.253483, 50.86399], "type": "Point"}, "properties": {"district": "Altenburger Land", "kfz_code": "ABG", "municipality": "Posterstein", "name": "Posterstein", "regex": "-stein", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.4547, 50.88243], "type": "Point"}, "properties": {"district": "Gotha", "kfz_code": "GTH", "municipality": "Waltershausen", "name": "Winterstein", "regex": "-stein", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [12.196776, 50.902019], "type": "Point"}, "properties": {"district": "Greiz", "kfz_code": "GRZ", "municipality": "Gro\u00dfenstein", "name": "Gro\u00dfenstein", "regex": "-stein", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.851142, 50.76826], "type": "Point"}, "properties": {"district": "Ilm-Kreis", "kfz_code": "IK", "municipality": "Geratal", "name": "Liebenstein", "regex": "-stein", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.176306, 50.755402], "type": "Point"}, "properties": {"district": "Ilm-Kreis", "kfz_code": "IK", "municipality": "Stadtilm", "name": "Ehrenstein", "regex": "-stein", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.603008, 50.849184], "type": "Point"}, "properties": {"district": "Saale-Holzland-Kreis", "kfz_code": "SHK", "municipality": "Rothenstein", "name": "Rothenstein", "regex": "-stein", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.640131, 50.448007], "type": "Point"}, "properties": {"district": "Saale-Orla-Kreis", "kfz_code": "SOK", "municipality": "Bad Lobenstein", "name": "Bad Lobenstein", "regex": "-stein", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.886852, 50.775345], "type": "Point"}, "properties": {"district": "Saale-Orla-Kreis", "kfz_code": "SOK", "municipality": "Geroda", "name": "Wittchenstein", "regex": "-stein", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.556516, 50.671482], "type": "Point"}, "properties": {"district": "Saale-Orla-Kreis", "kfz_code": "SOK", "municipality": "Ranis", "name": "Brandenstein", "regex": "-stein", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.697603, 50.40216], "type": "Point"}, "properties": {"district": "Saale-Orla-Kreis", "kfz_code": "SOK", "municipality": "Rosenthal am Rennsteig", "name": "Blankenstein", "regex": "-stein", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [11.049468, 50.417996], "type": "Point"}, "properties": {"district": "Sonneberg", "kfz_code": "SON", "municipality": "Frankenblick", "name": "Rauenstein", "regex": "-stein", "state": "Th\u00fcringen"}, "type": "Feature"}, {"geometry": {"coordinates": [10.349155, 50.815769], "type": "Point"}, "properties": {"district": "Wartburgkreis", "kfz_code": "WAK", "municipality": "Bad Liebenstein", "name": "Bad Liebenstein", "regex": "-stein", "state": "Th\u00fcringen"}, "type": "Feature"}], "type": "FeatureCollection"});
+        geo_json_5bb8927cf4b708fa53bc79a0c1535790.setStyle(function(feature) {return feature.properties.style;});
+
+        
+    
+    geo_json_5bb8927cf4b708fa53bc79a0c1535790.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["name", "kfz_code"];
+    let aliases = ["Name", "Plate"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+    geo_json_5bb8927cf4b708fa53bc79a0c1535790.bindPopup(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["regex", "name", "municipality", "district", "state", "kfz_code"];
+    let aliases = ["Regex", "Name", "Municipality", "Landkreis", "Bundesland", "Plate"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+            
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "className": "foliumpopup",
+});
+                     
+    
+            geo_json_5bb8927cf4b708fa53bc79a0c1535790.addTo(feature_group_b39179036f090e5d0b6e3d61059d130a);
+        
+    
+            feature_group_b39179036f090e5d0b6e3d61059d130a.addTo(map_88cd2ac2c0caed86d6e5b1109ca67128);
+        
+    
+            var layer_control_2f4713a3627b6585f12e297e806f339d_layers = {
+                base_layers : {
+                },
+                overlays :  {
+                    "\u003cspan style=\u0027display:inline-block;width:10px;height:10px;border-radius:50%;background:#e6194b;margin:0 4px 0 2px\u0027\u003e\u003c/span\u003e-stein (285)" : feature_group_b39179036f090e5d0b6e3d61059d130a,
+                },
+            };
+            let layer_control_2f4713a3627b6585f12e297e806f339d = L.control.layers(
+                layer_control_2f4713a3627b6585f12e297e806f339d_layers.base_layers,
+                layer_control_2f4713a3627b6585f12e297e806f339d_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_88cd2ac2c0caed86d6e5b1109ca67128);
+
+        
+    
+            map_88cd2ac2c0caed86d6e5b1109ca67128.fitBounds(
+                [[47.449379, 6.11658], [54.416789, 14.78244]],
+                {}
+            );
+        
+</script>
+</html>
